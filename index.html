@@ -5,611 +5,351 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>پشمک مانگا</title>
-
 <style>
 *{box-sizing:border-box}
-body{
-  margin:0;
-  font-family:Tahoma,Arial,sans-serif;
-  color:white;
-  background:linear-gradient(145deg,#090719,#1b1035,#100b24);
-}
-header{
-  padding:18px;text-align:center;
-  font-size:25px;font-weight:bold;color:#e4a4ff;
-}
-.container{max-width:850px;margin:auto;padding:15px}
-.hero{
-  background:linear-gradient(135deg,#32145a,#17102e);
-  border:1px solid #7836bd;border-radius:22px;
-  padding:22px;text-align:center;
-  box-shadow:0 8px 30px #0005;
-}
-.hero-image{
-  width:115px;height:115px;object-fit:cover;
-  border-radius:50%;border:3px solid #d68aff;
-  box-shadow:0 0 20px #a34ce9;
-}
-h1{color:#e5a5ff;font-size:25px}
-p{line-height:1.9}
-.btn{
-  background:linear-gradient(135deg,#a344e8,#6524a5);
-  color:white;border:0;border-radius:12px;
-  padding:12px 18px;font-size:14px;
-  cursor:pointer;margin:5px;
-}
-.secondary{background:#33234b}
-.search{
-  width:100%;padding:14px;margin:18px 0;
-  border-radius:12px;border:1px solid #7439a8;
-  background:#17102e;color:white;font-size:15px;
-}
-.categories{
-  display:flex;gap:8px;overflow-x:auto;
-  padding:8px 0;margin-bottom:15px;
-}
-.categories button{
-  flex-shrink:0;background:#25163d;color:white;
-  border:1px solid #7541a5;border-radius:20px;
-  padding:9px 16px;cursor:pointer;
-}
-.categories button.active{background:#8137bd}
-.section-title{color:#e4a4ff;margin:25px 0 15px}
-.manga-grid{
-  display:grid;grid-template-columns:repeat(2,minmax(0,1fr));
-  gap:13px;
-}
-.manga-card{
-  background:#1b1430;border:1px solid #49306b;
-  border-radius:16px;overflow:hidden;padding-bottom:12px;
-}
-.cover{
-  height:145px;display:flex;align-items:center;
-  justify-content:center;font-size:27px;font-weight:bold;
-  background:linear-gradient(135deg,#54258a,#17102e);
-}
-.manga-card h3{font-size:15px;padding:0 10px}
-.manga-card p{font-size:12px;color:#cbb9df;padding:0 10px}
-.manga-card button{margin-right:8px}
-.bottom-nav{
-  position:sticky;bottom:0;background:#100b20;
-  border-top:1px solid #543278;
-  display:flex;justify-content:space-around;
-  padding:12px 4px;margin-top:30px;
-}
-.bottom-nav button{
-  background:none;border:0;color:#e3c9f5;
-  font-size:12px;cursor:pointer;
-}
-.account-modal{
-  display:none;position:fixed;inset:0;z-index:20;
-  background:#080713ee;padding:18px;overflow:auto;
-  align-items:center;justify-content:center;
-}
-.account-box{
-  width:100%;max-width:420px;margin:auto;
-  background:#17102e;border:1px solid #7836bd;
-  border-radius:20px;padding:22px;
-  box-shadow:0 0 25px #5624a555;
-}
-.account-box h2{text-align:center;color:#e5a5ff}
-.account-box input:not([type=file]){
-  width:100%;padding:13px;margin:8px 0;
-  border-radius:12px;border:1px solid #6931b4;
-  background:#0d0a1c;color:white;font-size:16px;
-}
-.account-message{
-  min-height:24px;color:#e5b7ff;
-  line-height:1.8;text-align:center;font-size:13px;
-}
-.account-actions{
-  display:flex;gap:8px;flex-wrap:wrap;
-  justify-content:center;margin-top:10px;
-}
-.profile-name{
-  font-size:23px;color:#e58aff;
-  text-align:center;margin:15px 0;
-}
-.avatar-preview{
-  width:105px;height:105px;border-radius:50%;
-  object-fit:cover;border:3px solid #d68aff;
-  display:block;margin:10px auto;
-  background:#33204d;
-}
-.avatar-placeholder{
-  width:105px;height:105px;border-radius:50%;
-  border:3px solid #d68aff;background:#33204d;
-  display:flex;align-items:center;justify-content:center;
-  margin:10px auto;font-size:40px;
-}
-.upload-label{
-  display:block;text-align:center;
-  padding:12px;background:#33234b;
-  border:1px solid #7541a5;border-radius:12px;
-  margin:10px 0;cursor:pointer;
-}
+body{margin:0;font-family:Tahoma,Arial;background:linear-gradient(145deg,#100b20,#24113e,#130d25);color:#fff;min-height:100vh}
+button,input{font:inherit}
+button{cursor:pointer;border:0}
+header{padding:18px 5%;display:flex;align-items:center;justify-content:space-between;background:#160e29;border-bottom:1px solid #55327b}
+.logo{font-size:23px;font-weight:bold;color:#d9a8ff}
+.btn{background:linear-gradient(120deg,#9b4de0,#6733b5);color:white;padding:11px 17px;border-radius:12px}
+.secondary{background:#392451;color:#fff;padding:10px 15px;border-radius:10px}
+main{max-width:1000px;margin:auto;padding:20px}
+.hero{background:linear-gradient(90deg,#24113e,#4b2470);border-radius:20px;padding:20px;display:flex;align-items:center;gap:20px;min-height:190px}
+.hero img{width:125px;height:145px;object-fit:cover;border-radius:15px}
+.hero h1{color:#e4baff}
+.section-title{color:#e0b5ff;margin:28px 0 15px}
+input{width:100%;padding:13px;border-radius:10px;border:1px solid #67458c;background:#1c1230;color:white;margin:7px 0}
+input::placeholder{color:#bba8ce}
+.search{margin-top:20px}
+.categories{display:flex;gap:9px;flex-wrap:wrap;margin:15px 0}
+.category{background:#392451;color:white;padding:9px 14px;border-radius:20px}
+.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(145px,1fr));gap:14px}
+.card{background:#211533;border:1px solid #51346d;border-radius:15px;padding:14px}
+.card h3{margin:8px 0;color:#e3c2ff}
+.card p{color:#c6b5d8;font-size:13px}
+.favorite{background:#51306e;color:white;border-radius:9px;padding:8px 10px}
+.page{display:none}
+.page.active{display:block}
+.auth-box,.profile-box{max-width:520px;margin:25px auto;background:#211533;border:1px solid #63418a;border-radius:20px;padding:22px}
+.auth-box h2,.profile-box h2{color:#e0b5ff;text-align:center}
+.tabs{display:flex;gap:10px;margin:15px 0}
+.tabs button{flex:1}
+.notice{font-size:12px;color:#c5b2d8;line-height:1.9}
+.profile-top{text-align:center;padding:15px}
+.avatar{width:115px;height:115px;border-radius:50%;object-fit:cover;border:3px solid #bd80f4;background:#392451}
+.info{background:#302044;border-radius:12px;padding:12px;margin:9px 0;overflow-wrap:anywhere}
+.info strong{color:#ddb5ff}
+.actions{display:flex;gap:9px;flex-wrap:wrap;margin-top:15px}
+.actions button{flex:1}
+.bottom{position:sticky;bottom:0;background:#160e29;border-top:1px solid #55327b;display:flex;justify-content:space-around;padding:12px}
+.bottom button{background:transparent;color:#e0b5ff}
+.empty{color:#bca9ce;text-align:center;padding:15px}
 #photoInput{display:none}
-.subscription{
-  text-align:center;background:#291940;
-  border:1px solid #7541a5;border-radius:12px;
-  padding:12px;margin:15px 0;
-}
-#reader{
-  display:none;background:#17102e;
-  padding:20px;border-radius:15px;margin-top:20px;
-}
-footer{text-align:center;color:#9e8bad;padding:25px;font-size:12px}
-@media(min-width:650px){
-  .manga-grid{grid-template-columns:repeat(4,minmax(0,1fr))}
-}
+@media(max-width:500px){.hero{gap:12px}.hero img{width:100px;height:125px}.hero h1{font-size:20px}}
 </style>
 </head>
-
 <body>
-<header>🍡 پشمک مانگا</header>
 
-<div class="container">
+<header>
+  <div class="logo">🍡 پشمک مانگا</div>
+  <button class="btn" id="headerAuth" onclick="showAuth()">ورود / ثبت‌نام</button>
+  <button class="btn" id="headerProfile" onclick="showProfile()" style="display:none">پروفایل</button>
+</header>
 
-<section class="hero">
-  <img class="hero-image"
-  src="ea1779ce8e3b1c1c4cc7aaea0a2813af.jpg"
-  alt="سوکونا">
-  <h1>به دنیای پشمک مانگا خوش اومدی!</h1>
-  <p>اینجا دنیای داستان‌ها و ماجراجویی‌های مانگاست 💜</p>
-  <button class="btn" onclick="openAccount()">ورود / ثبت‌نام</button>
-  <button class="btn secondary" onclick="showMangas()">شروع مطالعه</button>
-</section>
+<main>
+  <!-- صفحه اصلی -->
+  <section id="homePage" class="page active">
+    <div class="hero">
+      <img src="ea1779ce8e3b1c1c4cc7aaea0a2813af.jpg" alt="سوکونا">
+      <div>
+        <h1>به پشمک مانگا خوش اومدی!</h1>
+        <p>دنیای مانگاها اینجاست 💜</p>
+        <button class="btn" onclick="document.getElementById('mangaList').scrollIntoView()">دیدن مانگاها</button>
+      </div>
+    </div>
 
-<input class="search" id="searchInput"
-placeholder="🔍 اسم مانگای مورد علاقه‌ات رو بنویس..."
-oninput="filterMangas()">
+    <input class="search" id="searchBox" placeholder="جست‌وجوی مانگا..." oninput="filterManga()">
 
-<h3 class="section-title">دسته‌بندی‌ها</h3>
+    <h2 class="section-title">دسته‌بندی‌ها</h2>
+    <div class="categories">
+      <button class="category" onclick="filterCategory('همه')">همه</button>
+      <button class="category" onclick="filterCategory('اکشن')">اکشن</button>
+      <button class="category" onclick="filterCategory('فانتزی')">فانتزی</button>
+      <button class="category" onclick="filterCategory('عاشقانه')">عاشقانه</button>
+    </div>
 
-<div class="categories">
-  <button class="active" onclick="setCategory('همه',this)">همه</button>
-  <button onclick="setCategory('اکشن',this)">اکشن</button>
-  <button onclick="setCategory('فانتزی',this)">فانتزی</button>
-  <button onclick="setCategory('عاشقانه',this)">عاشقانه</button>
-  <button onclick="setCategory('ماجراجویی',this)">ماجراجویی</button>
-</div>
+    <h2 class="section-title" id="mangaList">مانگاها</h2>
+    <div class="cards" id="mangaCards">
+      <article class="card" data-name="شکارچی سایه" data-category="اکشن">
+        <h3>شکارچی سایه</h3><p>ژانر: اکشن</p>
+        <button class="favorite" onclick="toggleFavorite('شکارچی سایه')">♡ علاقه‌مندی</button>
+      </article>
+      <article class="card" data-name="افسانه اقیانوس" data-category="فانتزی">
+        <h3>افسانه اقیانوس</h3><p>ژانر: فانتزی</p>
+        <button class="favorite" onclick="toggleFavorite('افسانه اقیانوس')">♡ علاقه‌مندی</button>
+      </article>
+      <article class="card" data-name="جهان جادو" data-category="اکشن">
+        <h3>جهان جادو</h3><p>ژانر: اکشن</p>
+        <button class="favorite" onclick="toggleFavorite('جهان جادو')">♡ علاقه‌مندی</button>
+      </article>
+      <article class="card" data-name="ماه آبی" data-category="عاشقانه">
+        <h3>ماه آبی</h3><p>ژانر: عاشقانه</p>
+        <button class="favorite" onclick="toggleFavorite('ماه آبی')">♡ علاقه‌مندی</button>
+      </article>
+    </div>
+  </section>
 
-<h3 class="section-title" id="mangaHeading">مانگاها</h3>
+  <!-- صفحه ورود و ثبت‌نام -->
+  <section id="authPage" class="page">
+    <div class="auth-box">
+      <h2>ورود / ثبت‌نام 💜</h2>
+      <div class="tabs">
+        <button class="btn" onclick="setAuthMode('register')">ثبت‌نام</button>
+        <button class="secondary" onclick="setAuthMode('login')">ورود</button>
+      </div>
 
-<div class="manga-grid" id="mangaGrid">
-
-  <article class="manga-card" data-category="اکشن">
-    <div class="cover">🌑</div>
-    <h3>شکارچی سایه</h3>
-    <p>اکشن | ماجراجویی</p>
-    <button class="btn" onclick="readManga('شکارچی سایه')">مطالعه</button>
-    <button class="btn secondary favorite-btn" onclick="toggleFavorite(this,'شکارچی سایه')">♡</button>
-  </article>
-
-  <article class="manga-card" data-category="فانتزی">
-    <div class="cover">🌊</div>
-    <h3>افسانه اقیانوس</h3>
-    <p>فانتزی | ماجراجویی</p>
-    <button class="btn" onclick="readManga('افسانه اقیانوس')">مطالعه</button>
-    <button class="btn secondary favorite-btn" onclick="toggleFavorite(this,'افسانه اقیانوس')">♡</button>
-  </article>
-
-  <article class="manga-card" data-category="فانتزی">
-    <div class="cover">🔮</div>
-    <h3>جهان جادو</h3>
-    <p>فانتزی | اکشن</p>
-    <button class="btn" onclick="readManga('جهان جادو')">مطالعه</button>
-    <button class="btn secondary favorite-btn" onclick="toggleFavorite(this,'جهان جادو')">♡</button>
-  </article>
-
-  <article class="manga-card" data-category="عاشقانه">
-    <div class="cover">🌙</div>
-    <h3>ماه آبی</h3>
-    <p>عاشقانه | فانتزی</p>
-    <button class="btn" onclick="readManga('ماه آبی')">مطالعه</button>
-    <button class="btn secondary favorite-btn" onclick="toggleFavorite(this,'ماه آبی')">♡</button>
-  </article>
-
-</div>
-
-<div id="reader">
-  <h2 id="readerTitle"></h2>
-  <p>هنوز فصلی برای این مانگا اضافه نشده است.</p>
-  <button class="btn" onclick="closeReader()">بستن</button>
-</div>
-
-</div>
-
-<div class="bottom-nav">
-  <button onclick="showMangas()">⌂<br>خانه</button>
-  <button onclick="showMangas()">📚<br>مانگاها</button>
-  <button onclick="showFavorites()">♡<br>علاقه‌مندی‌ها</button>
-  <button onclick="openProfile()">♙<br>پروفایل</button>
-  <button onclick="alert('بخش اشتراک به‌زودی فعال می‌شود!')">💎<br>اشتراک</button>
-</div>
-
-<footer>ساخته شده با 💜 برای دوست‌داران مانگا | پشمک مانگا</footer>
-
-<div class="account-modal" id="accountModal">
-  <div class="account-box">
-
-    <h2 id="accountTitle">ساخت پروفایل پشمک</h2>
-
-    <div id="accountFormArea">
-      <p style="text-align:center">
-        برای ساخت پروفایل یک نام مستعار انتخاب کن.
-      </p>
-
-      <form onsubmit="registerDemo(event)">
-        <input id="nickname" type="text"
-        maxlength="24" placeholder="نام مستعار"
-        autocomplete="nickname" required>
-
-        <div class="account-actions">
-          <button class="btn" type="submit">ساخت پروفایل</button>
-          <button class="btn secondary" type="button"
-          onclick="closeAccount()">بستن</button>
-        </div>
+      <form id="registerForm">
+        <input id="regName" placeholder="نام (آزمایشی)" required>
+        <input id="regNick" placeholder="نام مستعار" required>
+        <input id="regPhone" type="tel" placeholder="شماره تلفن آزمایشی" required>
+        <input id="regEmail" type="email" placeholder="جیمیل آزمایشی" required>
+        <button class="btn" type="submit">ساخت حساب آزمایشی</button>
       </form>
+
+      <form id="loginForm" style="display:none">
+        <input id="loginPhone" type="tel" placeholder="شماره تلفن آزمایشی" required>
+        <input id="loginEmail" type="email" placeholder="جیمیل آزمایشی" required>
+        <button class="btn" type="submit">ورود به حساب</button>
+      </form>
+
+      <p class="notice">این فرم فقط برای نمایش ظاهر ورود و ثبت‌نام است. تأیید واقعی پیامک یا ایمیل انجام نمی‌شود. اطلاعات ساختگی وارد کن.</p>
+      <button class="secondary" onclick="showHome()">بازگشت</button>
+      <p id="authMessage"></p>
     </div>
+  </section>
 
-    <div id="profileArea" style="display:none">
-
-      <img id="profilePhoto" class="avatar-preview"
-      alt="عکس پروفایل" style="display:none">
-
-      <div id="profilePlaceholder" class="avatar-placeholder">👤</div>
-
-      <div class="profile-name" id="profileName"></div>
-
-      <div class="subscription" id="subscriptionStatus">
-        💎 وضعیت اشتراک: بدون اشتراک
+  <!-- صفحه جداگانه پروفایل -->
+  <section id="profilePage" class="page">
+    <div class="profile-box">
+      <div class="profile-top">
+        <img id="profileAvatar" class="avatar" alt="عکس پروفایل">
+        <h2 id="profileNick">پروفایل من</h2>
+        <button class="secondary" onclick="document.getElementById('photoInput').click()">انتخاب عکس از گالری</button>
+        <input id="photoInput" type="file" accept="image/*">
       </div>
 
-      <div class="account-actions">
-        <button class="btn" onclick="editProfile()">✏️ ویرایش پروفایل</button>
-        <button class="btn secondary" onclick="logoutDemo()">خروج از پروفایل</button>
-        <button class="btn" onclick="closeAccount()">بستن</button>
-      </div>
-    </div>
+      <h3 class="section-title">اطلاعات حساب</h3>
+      <div class="info"><strong>نام:</strong> <span id="showName"></span></div>
+      <div class="info"><strong>نام مستعار:</strong> <span id="showNick"></span></div>
+      <div class="info"><strong>شماره تلفن:</strong> <span id="showPhone"></span></div>
+      <div class="info"><strong>جیمیل:</strong> <span id="showEmail"></span></div>
+      <div class="info"><strong>وضعیت اشتراک:</strong> بدون اشتراک</div>
 
-    <div id="editArea" style="display:none">
+      <h3 class="section-title">علاقه‌مندی‌های من</h3>
+      <div id="profileFavorites" class="empty">هنوز مانگایی اضافه نکردی.</div>
 
-      <h3 style="text-align:center;color:#e5a5ff">ویرایش پروفایل</h3>
-
-      <label class="upload-label" for="photoInput">
-        🖼️ انتخاب عکس از گالری گوشی
-      </label>
-
-      <input id="photoInput" type="file"
-      accept="image/*" onchange="previewPhoto(event)">
-
-      <img id="editPhoto" class="avatar-preview"
-      alt="پیش‌نمایش عکس" style="display:none">
-
-      <div id="editPlaceholder" class="avatar-placeholder">👤</div>
-
-      <input id="editNickname" type="text"
-      maxlength="24" placeholder="نام مستعار">
-
-      <div class="account-actions">
-        <button class="btn" onclick="saveProfile()" type="button">
-          ذخیره تغییرات
-        </button>
-        <button class="btn secondary" onclick="cancelEdit()" type="button">
-          انصراف
-        </button>
-        <button class="btn secondary" onclick="removePhoto()" type="button">
-          حذف عکس
-        </button>
+      <div class="actions">
+        <button class="btn" onclick="showEdit()">ویرایش اطلاعات</button>
+        <button class="secondary" onclick="showHome()">صفحه اصلی</button>
+        <button class="secondary" onclick="logout()">خروج از حساب</button>
       </div>
 
+      <div id="editArea" style="display:none;margin-top:20px">
+        <h3 class="section-title">ویرایش پروفایل</h3>
+        <input id="editName" placeholder="نام">
+        <input id="editNick" placeholder="نام مستعار">
+        <input id="editPhone" type="tel" placeholder="شماره تلفن آزمایشی">
+        <input id="editEmail" type="email" placeholder="جیمیل آزمایشی">
+        <button class="btn" onclick="saveEdit()">ذخیره تغییرات</button>
+        <button class="secondary" onclick="hideEdit()">لغو</button>
+        <button class="secondary" onclick="deletePhoto()">حذف عکس پروفایل</button>
+      </div>
     </div>
+  </section>
+</main>
 
-    <div class="account-message" id="accountMessage"
-    aria-live="polite"></div>
-
-  </div>
-</div>
+<nav class="bottom">
+  <button onclick="showHome()">🏠 خانه</button>
+  <button onclick="showFavorites()">💜 علاقه‌مندی‌ها</button>
+  <button onclick="goProfile()">👤 پروفایل</button>
+</nav>
 
 <script>
-let currentCategory='همه';
-let favorites=[];
-let selectedPhoto=null;
+const USER_KEY = "pashmakDemoUser";
+const FAV_KEY = "pashmakFavorites";
+let currentCategory = "همه";
 
-function loadFavorites(){
-  try{
-    favorites=JSON.parse(localStorage.getItem('pashmakFavorites')||'[]');
-    if(!Array.isArray(favorites))favorites=[];
-  }catch(error){favorites=[];}
+function getUser(){
+  try{return JSON.parse(localStorage.getItem(USER_KEY))}catch(e){return null}
 }
-
-function saveFavorites(){
-  try{
-    localStorage.setItem('pashmakFavorites',JSON.stringify(favorites));
-  }catch(error){}
-}
-
-function updateFavoriteButtons(){
-  document.querySelectorAll('.favorite-btn').forEach(button=>{
-    const name=button.dataset.name;
-    button.textContent=favorites.includes(name)?'♥':'♡';
-  });
-}
-
-function getDemoUser(){
-  try{
-    return JSON.parse(localStorage.getItem('pashmakDemoUser')||'null');
-  }catch(error){return null;}
-}
-
 function saveUser(user){
   try{
-    localStorage.setItem('pashmakDemoUser',JSON.stringify(user));
+    localStorage.setItem(USER_KEY,JSON.stringify(user));
     return true;
-  }catch(error){return false;}
-}
-
-function openAccount(){
-  document.getElementById('accountModal').style.display='flex';
-  renderAccount();
-}
-
-function openProfile(){openAccount();}
-
-function closeAccount(){
-  document.getElementById('accountModal').style.display='none';
-}
-
-function renderAccount(){
-  const user=getDemoUser();
-  const form=document.getElementById('accountFormArea');
-  const profile=document.getElementById('profileArea');
-  const edit=document.getElementById('editArea');
-
-  form.style.display='none';
-  profile.style.display='none';
-  edit.style.display='none';
-  document.getElementById('accountMessage').textContent='';
-
-  if(user&&user.nickname){
-    profile.style.display='block';
-    document.getElementById('accountTitle').textContent='پروفایل من';
-    document.getElementById('profileName').textContent='سلام، '+user.nickname+'! 💜';
-
-    const photo=document.getElementById('profilePhoto');
-    const placeholder=document.getElementById('profilePlaceholder');
-
-    if(user.photo){
-      photo.src=user.photo;
-      photo.style.display='block';
-      placeholder.style.display='none';
-    }else{
-      photo.style.display='none';
-      placeholder.style.display='flex';
-    }
-
-    document.getElementById('subscriptionStatus').textContent=
-      user.subscription?'💎 اشتراک فعال':'💎 وضعیت اشتراک: بدون اشتراک';
-  }else{
-    form.style.display='block';
-    document.getElementById('accountTitle').textContent='ساخت پروفایل پشمک';
+  }catch(e){
+    alert("فضای ذخیره‌سازی کافی نیست. لطفاً عکس کوچک‌تری انتخاب کن.");
+    return false;
   }
 }
-
-function registerDemo(event){
-  event.preventDefault();
-
-  const nickname=document.getElementById('nickname').value.trim();
-
-  if(nickname.length<2){
-    document.getElementById('accountMessage').textContent=
-      'نام مستعار باید دست‌کم ۲ حرف داشته باشد.';
-    return;
-  }
-
-  if(!saveUser({nickname:nickname,photo:null,subscription:false})){
-    document.getElementById('accountMessage').textContent=
-      'ذخیره‌سازی در مرورگر در دسترس نیست.';
-    return;
-  }
-
-  document.getElementById('nickname').value='';
-  renderAccount();
-  document.getElementById('accountMessage').textContent=
-    'پروفایلت ساخته شد! خوش اومدی 💜';
+function getFavorites(){
+  try{return JSON.parse(localStorage.getItem(FAV_KEY))||[]}catch(e){return []}
 }
-
-function editProfile(){
-  const user=getDemoUser();
-  if(!user)return;
-
-  document.getElementById('accountTitle').textContent='ویرایش پروفایل';
-  document.getElementById('profileArea').style.display='none';
-  document.getElementById('editArea').style.display='block';
-  document.getElementById('editNickname').value=user.nickname;
-  selectedPhoto=user.photo||null;
-  showEditPhoto(selectedPhoto);
-  document.getElementById('accountMessage').textContent='';
+function showPage(id){
+  document.querySelectorAll(".page").forEach(p=>p.classList.remove("active"));
+  document.getElementById(id).classList.add("active");
+  window.scrollTo(0,0);
 }
-
-function showEditPhoto(photo){
-  const image=document.getElementById('editPhoto');
-  const placeholder=document.getElementById('editPlaceholder');
-
-  if(photo){
-    image.src=photo;
-    image.style.display='block';
-    placeholder.style.display='none';
-  }else{
-    image.style.display='none';
-    placeholder.style.display='flex';
-  }
+function updateHeader(){
+  const loggedIn=!!getUser();
+  document.getElementById("headerAuth").style.display=loggedIn?"none":"block";
+  document.getElementById("headerProfile").style.display=loggedIn?"block":"none";
 }
-
-function previewPhoto(event){
-  const file=event.target.files[0];
-  if(!file)return;
-
-  if(!file.type.startsWith('image/')){
-    document.getElementById('accountMessage').textContent=
-      'لطفاً یک فایل تصویری انتخاب کن.';
-    event.target.value='';
-    return;
-  }
-
-  if(file.size>2*1024*1024){
-    document.getElementById('accountMessage').textContent=
-      'حجم عکس باید کمتر از ۲ مگابایت باشد.';
-    event.target.value='';
-    return;
-  }
-
-  const reader=new FileReader();
-
-  reader.onload=function(){
-    selectedPhoto=reader.result;
-    showEditPhoto(selectedPhoto);
-    document.getElementById('accountMessage').textContent=
-      'عکس انتخاب شد؛ برای ثبت، ذخیره تغییرات را بزن.';
+function showHome(){showPage("homePage")}
+function showAuth(){
+  if(getUser()){showProfile();return}
+  showPage("authPage");
+  setAuthMode("register");
+}
+function setAuthMode(mode){
+  document.getElementById("registerForm").style.display=mode==="register"?"block":"none";
+  document.getElementById("loginForm").style.display=mode==="login"?"block":"none";
+  document.getElementById("authMessage").textContent="";
+}
+document.getElementById("registerForm").addEventListener("submit",function(e){
+  e.preventDefault();
+  const user={
+    name:document.getElementById("regName").value.trim(),
+    nick:document.getElementById("regNick").value.trim(),
+    phone:document.getElementById("regPhone").value.trim(),
+    email:document.getElementById("regEmail").value.trim(),
+    photo:""
   };
-
-  reader.readAsDataURL(file);
-}
-
-function removePhoto(){
-  selectedPhoto=null;
-  document.getElementById('photoInput').value='';
-  showEditPhoto(null);
-  document.getElementById('accountMessage').textContent=
-    'عکس برای حذف انتخاب شد؛ تغییرات را ذخیره کن.';
-}
-
-function saveProfile(){
-  const user=getDemoUser();
-  if(!user)return;
-
-  const nickname=document.getElementById('editNickname').value.trim();
-
-  if(nickname.length<2){
-    document.getElementById('accountMessage').textContent=
-      'نام مستعار باید دست‌کم ۲ حرف داشته باشد.';
-    return;
+  if(!user.name||!user.nick||!user.phone||!user.email)return;
+  if(saveUser(user)){
+    updateHeader();
+    renderProfile();
+    showProfile();
   }
-
-  user.nickname=nickname;
-  user.photo=selectedPhoto;
-
-  if(!saveUser(user)){
-    document.getElementById('accountMessage').textContent=
-      'فضای ذخیره‌سازی کافی نیست. یک عکس کوچک‌تر انتخاب کن.';
-    return;
-  }
-
-  document.getElementById('accountTitle').textContent='پروفایل من';
-  renderAccount();
-  document.getElementById('accountMessage').textContent=
-    'تغییرات ذخیره شد! 💜';
-}
-
-function cancelEdit(){
-  selectedPhoto=null;
-  document.getElementById('photoInput').value='';
-  renderAccount();
-}
-
-function logoutDemo(){
-  localStorage.removeItem('pashmakDemoUser');
-  renderAccount();
-  document.getElementById('accountMessage').textContent=
-    'از پروفایلت خارج شدی.';
-}
-
-function setCategory(category,button){
-  currentCategory=category;
-
-  document.querySelectorAll('.categories button').forEach(btn=>{
-    btn.classList.remove('active');
-  });
-
-  button.classList.add('active');
-  document.getElementById('mangaHeading').textContent='مانگاها';
-  filterMangas();
-}
-
-function filterMangas(){
-  const search=document.getElementById('searchInput').value.trim().toLowerCase();
-
-  document.querySelectorAll('.manga-card').forEach(card=>{
-    const title=card.querySelector('h3').textContent.toLowerCase();
-    const category=card.dataset.category;
-
-    card.style.display=
-      (currentCategory==='همه'||category===currentCategory)&&title.includes(search)
-      ?'block':'none';
-  });
-}
-
-function toggleFavorite(button,name){
-  if(favorites.includes(name)){
-    favorites=favorites.filter(item=>item!==name);
-  }else{
-    favorites.push(name);
-  }
-
-  saveFavorites();
-  updateFavoriteButtons();
-}
-
-function showFavorites(){
-  document.getElementById('searchInput').value='';
-  currentCategory='همه';
-
-  document.querySelectorAll('.categories button').forEach(btn=>{
-    btn.classList.remove('active');
-  });
-
-  document.getElementById('mangaHeading').textContent='علاقه‌مندی‌های من';
-
-  document.querySelectorAll('.manga-card').forEach(card=>{
-    const name=card.querySelector('h3').textContent;
-    card.style.display=favorites.includes(name)?'block':'none';
-  });
-
-  document.getElementById('reader').style.display='none';
-}
-
-function showMangas(){
-  currentCategory='همه';
-  document.getElementById('searchInput').value='';
-
-  document.querySelectorAll('.categories button').forEach(btn=>{
-    btn.classList.toggle('active',btn.textContent.trim()==='همه');
-  });
-
-  document.getElementById('mangaHeading').textContent='مانگاها';
-  filterMangas();
-  document.getElementById('reader').style.display='none';
-}
-
-function readManga(name){
-  document.getElementById('readerTitle').textContent=name;
-  document.getElementById('reader').style.display='block';
-  document.getElementById('reader').scrollIntoView({behavior:'smooth'});
-}
-
-function closeReader(){
-  document.getElementById('reader').style.display='none';
-}
-
-document.querySelectorAll('.favorite-btn').forEach(button=>{
-  const card=button.closest('.manga-card');
-  button.dataset.name=card.querySelector('h3').textContent;
 });
-
-loadFavorites();
+document.getElementById("loginForm").addEventListener("submit",function(e){
+  e.preventDefault();
+  const user=getUser();
+  const phone=document.getElementById("loginPhone").value.trim();
+  const email=document.getElementById("loginEmail").value.trim();
+  if(user&&user.phone===phone&&user.email.toLowerCase()===email.toLowerCase()){
+    document.getElementById("authMessage").textContent="";
+    updateHeader();
+    renderProfile();
+    showProfile();
+  }else{
+    document.getElementById("authMessage").textContent="اطلاعات با حساب آزمایشی ذخیره‌شده مطابقت ندارد.";
+  }
+});
+function showProfile(){
+  const user=getUser();
+  if(!user){showAuth();return}
+  renderProfile();
+  showPage("profilePage");
+}
+function goProfile(){getUser()?showProfile():showAuth()}
+function renderProfile(){
+  const user=getUser();
+  if(!user)return;
+  document.getElementById("profileNick").textContent=user.nick;
+  document.getElementById("showName").textContent=user.name;
+  document.getElementById("showNick").textContent=user.nick;
+  document.getElementById("showPhone").textContent=user.phone;
+  document.getElementById("showEmail").textContent=user.email;
+  document.getElementById("profileAvatar").src=user.photo||"";
+  document.getElementById("profileAvatar").style.visibility=user.photo?"visible":"hidden";
+  const favs=getFavorites();
+  const area=document.getElementById("profileFavorites");
+  area.innerHTML=favs.length?favs.map(name=>"<div class='info'>💜 "+escapeHTML(name)+"</div>").join(""):"هنوز مانگایی اضافه نکردی.";
+}
+function escapeHTML(value){
+  return String(value).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+}
+function showEdit(){
+  const u=getUser();if(!u)return;
+  document.getElementById("editName").value=u.name;
+  document.getElementById("editNick").value=u.nick;
+  document.getElementById("editPhone").value=u.phone;
+  document.getElementById("editEmail").value=u.email;
+  document.getElementById("editArea").style.display="block";
+}
+function hideEdit(){document.getElementById("editArea").style.display="none"}
+function saveEdit(){
+  const u=getUser();if(!u)return;
+  u.name=document.getElementById("editName").value.trim();
+  u.nick=document.getElementById("editNick").value.trim();
+  u.phone=document.getElementById("editPhone").value.trim();
+  u.email=document.getElementById("editEmail").value.trim();
+  if(!u.name||!u.nick||!u.phone||!u.email){alert("همه فیلدها را کامل کن.");return}
+  if(saveUser(u)){renderProfile();hideEdit();alert("اطلاعات آزمایشی ذخیره شد.");}
+}
+document.getElementById("photoInput").addEventListener("change",function(e){
+  const file=e.target.files[0];if(!file)return;
+  if(!file.type.startsWith("image/")){alert("لطفاً یک عکس انتخاب کن.");return}
+  if(file.size>2*1024*1024){alert("حجم عکس باید کمتر از ۲ مگابایت باشد.");return}
+  const reader=new FileReader();
+  reader.onload=function(){
+    const u=getUser();if(!u)return;
+    u.photo=reader.result;
+    if(saveUser(u))renderProfile();
+  };
+  reader.readAsDataURL(file);
+  e.target.value="";
+});
+function deletePhoto(){
+  const u=getUser();if(!u)return;
+  u.photo="";
+  if(saveUser(u))renderProfile();
+}
+function logout(){
+  localStorage.removeItem(USER_KEY);
+  updateHeader();
+  showHome();
+}
+function toggleFavorite(name){
+  let favs=getFavorites();
+  if(favs.includes(name))favs=favs.filter(x=>x!==name);
+  else favs.push(name);
+  localStorage.setItem(FAV_KEY,JSON.stringify(favs));
+  updateFavoriteButtons();
+  renderProfile();
+}
+function updateFavoriteButtons(){
+  const favs=getFavorites();
+  document.querySelectorAll(".card").forEach(card=>{
+    const name=card.dataset.name;
+    const btn=card.querySelector(".favorite");
+    btn.textContent=favs.includes(name)?"♥ ذخیره شده":"♡ علاقه‌مندی";
+  });
+}
+function showFavorites(){
+  showHome();
+  document.getElementById("searchBox").value="";
+  currentCategory="همه";
+  document.querySelectorAll(".card").forEach(card=>{
+    card.style.display=getFavorites().includes(card.dataset.name)?"block":"none";
+  });
+  document.getElementById("mangaList").scrollIntoView();
+}
+function filterCategory(category){
+  currentCategory=category;
+  filterManga();
+}
+function filterManga(){
+  const query=document.getElementById("searchBox").value.trim().toLowerCase();
+  document.querySelectorAll(".card").forEach(card=>{
+    const name=card.dataset.name.toLowerCase();
+    const category=card.dataset.category;
+    card.style.display=(name.includes(query)&&(currentCategory==="همه"||category===currentCategory))?"block":"none";
+  });
+}
+updateHeader();
 updateFavoriteButtons();
 </script>
-
 </body>
 </html>
