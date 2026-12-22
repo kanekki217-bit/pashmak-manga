@@ -8,31 +8,35 @@
 <style>
 *{box-sizing:border-box}
 body{margin:0;font-family:Tahoma,Arial;background:linear-gradient(145deg,#100b20,#24113e,#130d25);color:#fff;min-height:100vh}
-button,input{font:inherit}
+button,input,textarea,select{font:inherit}
 button{cursor:pointer;border:0}
-header{padding:18px 5%;display:flex;align-items:center;justify-content:space-between;background:#160e29;border-bottom:1px solid #55327b}
+header{padding:18px 5%;display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap;background:#160e29;border-bottom:1px solid #55327b}
 .logo{font-size:23px;font-weight:bold;color:#d9a8ff}
 .btn{background:linear-gradient(120deg,#9b4de0,#6733b5);color:white;padding:11px 17px;border-radius:12px}
 .secondary{background:#392451;color:#fff;padding:10px 15px;border-radius:10px}
+.danger{background:#8c294f;color:white;padding:10px 14px;border-radius:10px}
 main{max-width:1000px;margin:auto;padding:20px}
 .hero{background:linear-gradient(90deg,#24113e,#4b2470);border-radius:20px;padding:20px;display:flex;align-items:center;gap:20px;min-height:190px}
 .hero img{width:125px;height:145px;object-fit:cover;border-radius:15px}
 .hero h1{color:#e4baff}
 .section-title{color:#e0b5ff;margin:28px 0 15px}
-input{width:100%;padding:13px;border-radius:10px;border:1px solid #67458c;background:#1c1230;color:white;margin:7px 0}
-input::placeholder{color:#bba8ce}
+input,textarea,select{width:100%;padding:13px;border-radius:10px;border:1px solid #67458c;background:#1c1230;color:white;margin:7px 0}
+textarea{min-height:90px;resize:vertical}
+select option{background:#211533}
+input::placeholder,textarea::placeholder{color:#bba8ce}
 .search{margin-top:20px}
 .categories{display:flex;gap:9px;flex-wrap:wrap;margin:15px 0}
 .category{background:#392451;color:white;padding:9px 14px;border-radius:20px}
 .cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(145px,1fr));gap:14px}
-.card{background:#211533;border:1px solid #51346d;border-radius:15px;padding:14px}
+.card{background:#211533;border:1px solid #51346d;border-radius:15px;padding:14px;min-width:0}
 .card h3{margin:8px 0;color:#e3c2ff}
-.card p{color:#c6b5d8;font-size:13px}
+.card p{color:#c6b5d8;font-size:13px;overflow-wrap:anywhere}
+.card img{width:100%;height:180px;object-fit:cover;border-radius:10px}
 .favorite{background:#51306e;color:white;border-radius:9px;padding:8px 10px}
 .page{display:none}
 .page.active{display:block}
-.auth-box,.profile-box{max-width:520px;margin:25px auto;background:#211533;border:1px solid #63418a;border-radius:20px;padding:22px}
-.auth-box h2,.profile-box h2{color:#e0b5ff;text-align:center}
+.auth-box,.profile-box,.admin-box{max-width:700px;margin:25px auto;background:#211533;border:1px solid #63418a;border-radius:20px;padding:22px}
+.auth-box h2,.profile-box h2,.admin-box h2{color:#e0b5ff;text-align:center}
 .tabs{display:flex;gap:10px;margin:15px 0}
 .tabs button{flex:1}
 .notice{font-size:12px;color:#c5b2d8;line-height:1.9}
@@ -42,7 +46,7 @@ input::placeholder{color:#bba8ce}
 .info strong{color:#ddb5ff}
 .actions{display:flex;gap:9px;flex-wrap:wrap;margin-top:15px}
 .actions button{flex:1}
-.bottom{position:sticky;bottom:0;background:#160e29;border-top:1px solid #55327b;display:flex;justify-content:space-around;padding:12px;gap:5px}
+.bottom{position:sticky;bottom:0;background:#160e29;border-top:1px solid #55327b;display:flex;justify-content:space-around;padding:12px;gap:5px;z-index:5}
 .bottom button{background:transparent;color:#e0b5ff;font-size:13px}
 .empty{color:#bca9ce;text-align:center;padding:15px}
 #photoInput{display:none}
@@ -50,12 +54,19 @@ input::placeholder{color:#bba8ce}
 .subscription-option{background:linear-gradient(120deg,#392451,#59317c);border:1px solid #a66bd1;border-radius:16px;padding:22px;text-align:center}
 .subscription-option h3{color:#e7c4ff;margin:0 0 12px}
 .subscription-price{font-size:23px;font-weight:bold;color:#fff}
-.message{font-size:13px;line-height:1.9;color:#e4baff}
+.message{font-size:13px;line-height:1.9;color:#e4baff;overflow-wrap:anywhere}
+.admin-section{background:#302044;border:1px solid #63418a;border-radius:15px;padding:16px;margin:18px 0}
+.admin-item{background:#211533;border:1px solid #51346d;border-radius:12px;padding:12px;margin:10px 0;overflow-wrap:anywhere}
+.admin-item .actions{margin-top:10px}
+.admin-item button{margin:3px}
+.small{font-size:12px;color:#c5b2d8;line-height:1.8}
+hr{border:0;border-top:1px solid #63418a;margin:20px 0}
 @media(max-width:500px){
 .hero{gap:12px}
 .hero img{width:100px;height:125px}
 .hero h1{font-size:20px}
 .bottom button{font-size:11px}
+.logo{font-size:19px}
 }
 </style>
 </head>
@@ -65,6 +76,7 @@ input::placeholder{color:#bba8ce}
   <div class="logo">🍡 پشمک مانگا</div>
   <button class="btn" id="headerAuth" onclick="showAuth()">ورود / ثبت‌نام</button>
   <button class="btn" id="headerProfile" onclick="showProfile()" style="display:none">پروفایل</button>
+  <button class="btn" id="headerAdmin" onclick="showAdminPanel()" style="display:none">⚙️ مدیریت</button>
 </header>
 
 <main>
@@ -190,6 +202,77 @@ input::placeholder{color:#bba8ce}
     <button class="secondary" style="width:100%;margin-top:20px" onclick="showHome()">بازگشت به صفحه اصلی</button>
   </div>
 </section>
+
+<!-- پنل مدیریت -->
+<section id="adminPage" class="page">
+  <div class="admin-box">
+    <h2>⚙️ پنل مدیریت پشمک مانگا</h2>
+    <p id="adminWelcome" class="notice"></p>
+    <p id="adminMessage" class="message" aria-live="polite"></p>
+
+    <div class="admin-section">
+      <h3 class="section-title" id="mangaFormTitle">➕ افزودن مانگا</h3>
+      <input type="hidden" id="editMangaId">
+      <input id="adminMangaTitle" placeholder="عنوان مانگا">
+      <textarea id="adminMangaDescription" placeholder="توضیحات مانگا"></textarea>
+      <input id="adminMangaCover" placeholder="لینک تصویر جلد (اختیاری)">
+      <select id="adminMangaCategory">
+        <option value="اکشن">اکشن</option>
+        <option value="فانتزی">فانتزی</option>
+        <option value="عاشقانه">عاشقانه</option>
+        <option value="درام">درام</option>
+        <option value="ترسناک">ترسناک</option>
+        <option value="ماجراجویی">ماجراجویی</option>
+        <option value="سایر">سایر</option>
+      </select>
+      <div class="actions">
+        <button class="btn" onclick="saveManga()">ذخیره مانگا</button>
+        <button class="secondary" onclick="resetMangaForm()">پاک کردن فرم</button>
+      </div>
+      <p class="small">برای جلد، می‌توانی لینک مستقیم تصویر را وارد کنی.</p>
+    </div>
+
+    <div class="admin-section">
+      <h3 class="section-title">📚 فهرست مانگاها</h3>
+      <div id="adminMangaList" class="empty">در حال بارگذاری...</div>
+    </div>
+
+    <div class="admin-section">
+      <h3 class="section-title">📖 مدیریت فصل‌ها</h3>
+      <label for="chapterMangaSelect">انتخاب مانگا</label>
+      <select id="chapterMangaSelect" onchange="loadChapters()">
+        <option value="">ابتدا یک مانگا انتخاب کن</option>
+      </select>
+      <input type="hidden" id="editChapterId">
+      <input id="chapterTitle" placeholder="عنوان فصل">
+      <input id="chapterNumber" type="number" min="1" placeholder="شماره فصل">
+      <input id="chapterUrl" placeholder="لینک محتوای فصل (اختیاری)">
+      <div class="actions">
+        <button class="btn" onclick="saveChapter()">ذخیره فصل</button>
+        <button class="secondary" onclick="resetChapterForm()">پاک کردن فرم</button>
+      </div>
+      <div id="adminChapterList" class="empty">یک مانگا انتخاب کن.</div>
+    </div>
+
+    <div class="admin-section" id="adminUsersSection" style="display:none">
+      <h3 class="section-title">👑 مدیریت ادمین‌ها</h3>
+      <p class="small">فقط مالک سایت می‌تواند ادمین اضافه یا حذف کند. برای افزودن کاربر، شناسه UUID حساب او را وارد کن.</p>
+      <input id="newAdminUUID" placeholder="شناسه کاربر (UUID)">
+      <select id="newAdminRole">
+        <option value="admin">ادمین</option>
+        <option value="editor">ویراستار</option>
+      </select>
+      <button class="btn" onclick="addAdmin()">افزودن ادمین</button>
+      <hr>
+      <div id="adminUsersList" class="empty">در حال بارگذاری...</div>
+    </div>
+
+    <div class="actions">
+      <button class="secondary" onclick="showHome()">بازگشت به سایت</button>
+      <button class="secondary" onclick="refreshAdminPanel()">بارگذاری مجدد</button>
+    </div>
+  </div>
+</section>
 </main>
 
 <nav class="bottom">
@@ -210,6 +293,9 @@ let currentUser = null;
 let profileData = null;
 let favoriteNames = [];
 let mangaIds = {};
+let currentRole = null;
+let adminMangas = [];
+let adminChapters = [];
 
 function showPage(id){
   document.querySelectorAll(".page").forEach(p=>p.classList.remove("active"));
@@ -218,11 +304,15 @@ function showPage(id){
 }
 function showHome(){showPage("homePage");filterManga()}
 function showSubscription(){showPage("subscriptionPage")}
-function setMessage(id,message){document.getElementById(id).textContent=message}
+function setMessage(id,message){
+  const el=document.getElementById(id);
+  if(el)el.textContent=message;
+}
 function updateHeader(){
   const loggedIn=!!currentUser;
   document.getElementById("headerAuth").style.display=loggedIn?"none":"block";
   document.getElementById("headerProfile").style.display=loggedIn?"block":"none";
+  document.getElementById("headerAdmin").style.display=currentRole?"block":"none";
 }
 function showAuth(){
   if(currentUser){showProfile();return}
@@ -259,13 +349,12 @@ document.getElementById("registerForm").addEventListener("submit",async function
       options:{data:{name,nickname,phone}}
     });
     if(error)throw error;
-
     if(data.session){
       await loadAccount(data.user);
       setMessage("authMessage","حساب ساخته شد! خوش اومدی 💜");
       showProfile();
     }else{
-      setMessage("authMessage","ثبت‌نام انجام شد. اگر تأیید ایمیل فعال است، ایمیلت را بررسی کن و بعد از تأیید از بخش ورود وارد شو.");
+      setMessage("authMessage","ثبت‌نام انجام شد. ایمیلت را بررسی کن و بعد از تأیید وارد شو.");
       setAuthMode("login");
     }
   }catch(error){
@@ -294,10 +383,7 @@ document.getElementById("loginForm").addEventListener("submit",async function(e)
 async function loadAccount(user){
   currentUser=user;
   const {data,error}=await supabaseClient
-    .from("profiles")
-    .select("*")
-    .eq("id",user.id)
-    .maybeSingle();
+    .from("profiles").select("*").eq("id",user.id).maybeSingle();
   if(error)throw error;
   profileData=data||{
     id:user.id,
@@ -306,9 +392,21 @@ async function loadAccount(user){
     phone:user.user_metadata?.phone||"",
     subscription_status:"none"
   };
+  await loadUserRole();
   await loadFavorites();
   updateHeader();
   renderProfile();
+}
+
+async function loadUserRole(){
+  currentRole=null;
+  if(!currentUser)return;
+  const {data,error}=await supabaseClient
+    .from("admin_users").select("role")
+    .eq("user_id",currentUser.id).maybeSingle();
+  if(error)throw error;
+  currentRole=data?.role||null;
+  updateHeader();
 }
 
 async function loadFavorites(){
@@ -320,8 +418,7 @@ async function loadFavorites(){
 
   if(!currentUser)return;
   const {data,error}=await supabaseClient
-    .from("favorites")
-    .select("manga_id,manga(title)")
+    .from("favorites").select("manga_id,manga(title)")
     .eq("user_id",currentUser.id);
   if(error)throw error;
   favoriteNames=(data||[]).map(row=>row.manga?.title).filter(Boolean);
@@ -360,7 +457,7 @@ function renderProfile(){
   updateFavoriteButtons();
 }
 function escapeHTML(value){
-  return String(value).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+  return String(value??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 }
 
 function showEdit(){
@@ -381,14 +478,8 @@ async function saveEdit(){
 
   setMessage("profileMessage","در حال ذخیره...");
   const {data,error}=await supabaseClient.from("profiles")
-    .update({name,nickname,phone})
-    .eq("id",currentUser.id)
-    .select()
-    .single();
-  if(error){
-    setMessage("profileMessage","ذخیره نشد: "+error.message);
-    return;
-  }
+    .update({name,nickname,phone}).eq("id",currentUser.id).select().single();
+  if(error){setMessage("profileMessage","ذخیره نشد: "+error.message);return}
   profileData=data;
   renderProfile();
   hideEdit();
@@ -422,6 +513,7 @@ async function logout(){
   currentUser=null;
   profileData=null;
   favoriteNames=[];
+  currentRole=null;
   updateHeader();
   updateFavoriteButtons();
   showHome();
@@ -430,7 +522,7 @@ async function logout(){
 async function toggleFavorite(name){
   if(!currentUser){showAuth();setMessage("authMessage","برای ذخیره علاقه‌مندی اول وارد حساب شو.");return}
   const id=mangaIds[name];
-  if(!id){alert("این مانگا در دیتابیس پیدا نشد.");return}
+  if(!id){alert("این مانگا هنوز در دیتابیس ثبت نشده است.");return}
 
   const exists=favoriteNames.includes(name);
   let result;
@@ -451,7 +543,7 @@ function updateFavoriteButtons(){
   document.querySelectorAll(".card").forEach(card=>{
     const name=card.dataset.name;
     const btn=card.querySelector(".favorite");
-    btn.textContent=favoriteNames.includes(name)?"♥ ذخیره شده":"♡ علاقه‌مندی";
+    if(btn)btn.textContent=favoriteNames.includes(name)?"♥ ذخیره شده":"♡ علاقه‌مندی";
   });
 }
 function showFavorites(){
@@ -471,31 +563,343 @@ function filterManga(){
   const box=document.getElementById("searchBox");
   if(!box)return;
   const query=box.value.trim().toLowerCase();
-  document.querySelectorAll(".card").forEach(card=>{
-    const name=card.dataset.name.toLowerCase();
-    const category=card.dataset.category;
+  document.querySelectorAll("#mangaCards .card").forEach(card=>{
+    const name=(card.dataset.name||"").toLowerCase();
+    const category=card.dataset.category||"";
     card.style.display=(name.includes(query)&&(currentCategory==="همه"||category===currentCategory))?"block":"none";
   });
 }
 
+/* نمایش مانگاهای دیتابیس */
+async function loadPublicManga(){
+  const {data,error}=await supabaseClient.from("manga")
+    .select("id,title,description,cover_url,category").order("id",{ascending:false});
+  if(error){console.error("خطا در دریافت مانگاها:",error);return}
+  if(!data||!data.length)return;
+
+  const container=document.getElementById("mangaCards");
+  container.innerHTML="";
+  data.forEach(m=>{
+    const card=document.createElement("article");
+    card.className="card";
+    card.dataset.name=m.title;
+    card.dataset.category=m.category||"سایر";
+
+    let image="";
+    if(m.cover_url){
+      image="<img src='"+escapeHTML(m.cover_url)+"' alt='جلد مانگا' onerror='this.style.display=\"none\"'>";
+    }
+    card.innerHTML=image+
+      "<h3>"+escapeHTML(m.title)+"</h3>"+
+      "<p>ژانر: "+escapeHTML(m.category||"سایر")+"</p>"+
+      "<p>"+escapeHTML(m.description||"")+"</p>"+
+      "<button class='favorite' onclick='toggleFavorite("+JSON.stringify(m.title)+")'>♡ علاقه‌مندی</button>";
+    container.appendChild(card);
+  });
+  await loadFavorites();
+  filterManga();
+}
+
+/* ابزارهای پنل مدیریت */
+function canManage(){return ["owner","admin","editor"].includes(currentRole)}
+function canDelete(){return ["owner","admin"].includes(currentRole)}
+function isOwner(){return currentRole==="owner"}
+
+async function showAdminPanel(){
+  if(!currentUser){showAuth();return}
+  await loadUserRole();
+  if(!canManage()){
+    alert("حساب تو دسترسی مدیریت ندارد.");
+    return;
+  }
+  showPage("adminPage");
+  await refreshAdminPanel();
+}
+
+async function refreshAdminPanel(){
+  if(!canManage())return;
+  setMessage("adminMessage","در حال بارگذاری اطلاعات...");
+  document.getElementById("adminWelcome").textContent=
+    currentRole==="owner"?"خوش اومدی مالک سایت 👑":
+    currentRole==="admin"?"خوش اومدی ادمین 💜":"خوش اومدی ویراستار 💜";
+
+  document.getElementById("adminUsersSection").style.display=isOwner()?"block":"none";
+  await loadAdminMangas();
+  if(isOwner())await loadAdminUsers();
+  setMessage("adminMessage","اطلاعات پنل بارگذاری شد.");
+}
+
+async function loadAdminMangas(){
+  const {data,error}=await supabaseClient.from("manga")
+    .select("id,title,description,cover_url,category").order("id",{ascending:false});
+  if(error){setMessage("adminMessage","خطا در دریافت مانگاها: "+error.message);return}
+  adminMangas=data||[];
+  renderAdminMangas();
+  updateChapterMangaOptions();
+}
+
+function renderAdminMangas(){
+  const area=document.getElementById("adminMangaList");
+  if(!adminMangas.length){
+    area.innerHTML="<p class='empty'>هنوز مانگایی در دیتابیس ثبت نشده است.</p>";
+    return;
+  }
+  area.innerHTML=adminMangas.map(m=>
+    "<div class='admin-item'>"+
+    "<strong>"+escapeHTML(m.title)+"</strong>"+
+    "<p class='small'>شناسه: "+m.id+" | دسته: "+escapeHTML(m.category||"سایر")+"</p>"+
+    "<p class='small'>"+escapeHTML(m.description||"بدون توضیحات")+"</p>"+
+    "<button class='secondary' onclick='editManga("+m.id+")'>ویرایش</button>"+
+    (canDelete()?"<button class='danger' onclick='deleteManga("+m.id+")'>حذف</button>":"")+
+    "</div>"
+  ).join("");
+}
+
+function resetMangaForm(){
+  document.getElementById("editMangaId").value="";
+  document.getElementById("adminMangaTitle").value="";
+  document.getElementById("adminMangaDescription").value="";
+  document.getElementById("adminMangaCover").value="";
+  document.getElementById("adminMangaCategory").value="اکشن";
+  document.getElementById("mangaFormTitle").textContent="➕ افزودن مانگا";
+}
+
+function editManga(id){
+  const m=adminMangas.find(x=>x.id===id);
+  if(!m)return;
+  document.getElementById("editMangaId").value=m.id;
+  document.getElementById("adminMangaTitle").value=m.title||"";
+  document.getElementById("adminMangaDescription").value=m.description||"";
+  document.getElementById("adminMangaCover").value=m.cover_url||"";
+  document.getElementById("adminMangaCategory").value=m.category||"سایر";
+  document.getElementById("mangaFormTitle").textContent="✏️ ویرایش مانگا";
+  document.getElementById("mangaFormTitle").scrollIntoView({behavior:"smooth"});
+}
+
+async function saveManga(){
+  if(!canManage())return;
+  const id=document.getElementById("editMangaId").value;
+  const title=document.getElementById("adminMangaTitle").value.trim();
+  const description=document.getElementById("adminMangaDescription").value.trim();
+  const cover_url=document.getElementById("adminMangaCover").value.trim();
+  const category=document.getElementById("adminMangaCategory").value;
+  if(!title){setMessage("adminMessage","عنوان مانگا را وارد کن.");return}
+
+  const payload={title,description,cover_url,category};
+  setMessage("adminMessage","در حال ذخیره مانگا...");
+  let result;
+  if(id){
+    result=await supabaseClient.from("manga").update(payload).eq("id",id);
+  }else{
+    result=await supabaseClient.from("manga").insert(payload);
+  }
+  if(result.error){setMessage("adminMessage","ذخیره انجام نشد: "+result.error.message);return}
+  resetMangaForm();
+  await loadAdminMangas();
+  await loadPublicManga();
+  setMessage("adminMessage","مانگا با موفقیت ذخیره شد 💜");
+}
+
+async function deleteManga(id){
+  if(!canDelete())return;
+  if(!confirm("از حذف این مانگا مطمئنی؟ فصل‌های آن نیز حذف می‌شوند."))return;
+  const {error}=await supabaseClient.from("manga").delete().eq("id",id);
+  if(error){setMessage("adminMessage","حذف انجام نشد: "+error.message);return}
+  await loadAdminMangas();
+  await loadPublicManga();
+  setMessage("adminMessage","مانگا حذف شد.");
+}
+
+/* مدیریت فصل‌ها */
+function updateChapterMangaOptions(){
+  const select=document.getElementById("chapterMangaSelect");
+  const old=select.value;
+  select.innerHTML="<option value=''>انتخاب مانگا</option>";
+  adminMangas.forEach(m=>{
+    const option=document.createElement("option");
+    option.value=m.id;
+    option.textContent=m.title;
+    select.appendChild(option);
+  });
+  if(adminMangas.some(m=>String(m.id)===old))select.value=old;
+}
+
+async function loadChapters(){
+  resetChapterForm();
+  const mangaId=document.getElementById("chapterMangaSelect").value;
+  const area=document.getElementById("adminChapterList");
+  if(!mangaId){area.innerHTML="یک مانگا انتخاب کن.";return}
+  area.innerHTML="در حال بارگذاری فصل‌ها...";
+  const {data,error}=await supabaseClient.from("chapters")
+    .select("id,manga_id,title,chapter_number,content_url")
+    .eq("manga_id",mangaId).order("chapter_number",{ascending:true});
+  if(error){area.textContent="خطا: "+error.message;return}
+  adminChapters=data||[];
+  renderAdminChapters();
+}
+
+function renderAdminChapters(){
+  const area=document.getElementById("adminChapterList");
+  if(!adminChapters.length){area.innerHTML="<p class='empty'>هنوز فصلی ثبت نشده است.</p>";return}
+  area.innerHTML=adminChapters.map(c=>
+    "<div class='admin-item'>"+
+    "<strong>فصل "+escapeHTML(c.chapter_number)+" : "+escapeHTML(c.title)+"</strong>"+
+    (c.content_url?"<p class='small'>لینک محتوا ثبت شده است.</p>":"")+
+    "<button class='secondary' onclick='editChapter("+c.id+")'>ویرایش</button>"+
+    (canDelete()?"<button class='danger' onclick='deleteChapter("+c.id+")'>حذف</button>":"")+
+    "</div>"
+  ).join("");
+}
+
+function resetChapterForm(){
+  document.getElementById("editChapterId").value="";
+  document.getElementById("chapterTitle").value="";
+  document.getElementById("chapterNumber").value="";
+  document.getElementById("chapterUrl").value="";
+}
+
+function editChapter(id){
+  const c=adminChapters.find(x=>x.id===id);
+  if(!c)return;
+  document.getElementById("editChapterId").value=c.id;
+  document.getElementById("chapterTitle").value=c.title||"";
+  document.getElementById("chapterNumber").value=c.chapter_number;
+  document.getElementById("chapterUrl").value=c.content_url||"";
+}
+
+async function saveChapter(){
+  if(!canManage())return;
+  const manga_id=document.getElementById("chapterMangaSelect").value;
+  const title=document.getElementById("chapterTitle").value.trim();
+  const chapter_number=Number(document.getElementById("chapterNumber").value);
+  const content_url=document.getElementById("chapterUrl").value.trim();
+  const id=document.getElementById("editChapterId").value;
+  if(!manga_id||!title||!Number.isInteger(chapter_number)||chapter_number<1){
+    setMessage("adminMessage","مانگا، عنوان و شماره فصل معتبر را وارد کن.");
+    return;
+  }
+  const payload={manga_id:Number(manga_id),title,chapter_number,content_url};
+  let result;
+  if(id){
+    result=await supabaseClient.from("chapters").update(payload).eq("id",id);
+  }else{
+    result=await supabaseClient.from("chapters").insert(payload);
+  }
+  if(result.error){
+    setMessage("adminMessage","ذخیره فصل انجام نشد: "+result.error.message);
+    return;
+  }
+  resetChapterForm();
+  await loadChapters();
+  setMessage("adminMessage","فصل با موفقیت ذخیره شد 💜");
+}
+
+async function deleteChapter(id){
+  if(!canDelete())return;
+  if(!confirm("این فصل حذف شود؟"))return;
+  const {error}=await supabaseClient.from("chapters").delete().eq("id",id);
+  if(error){setMessage("adminMessage","حذف فصل انجام نشد: "+error.message);return}
+  await loadChapters();
+  setMessage("adminMessage","فصل حذف شد.");
+}
+
+/* مدیریت کاربران ادمین - فقط مالک */
+async function loadAdminUsers(){
+  if(!isOwner())return;
+  const area=document.getElementById("adminUsersList");
+  area.innerHTML="در حال بارگذاری...";
+  const {data,error}=await supabaseClient.from("admin_users")
+    .select("user_id,role,created_at").order("created_at",{ascending:true});
+  if(error){area.textContent="خطا در دریافت ادمین‌ها: "+error.message;return}
+  if(!data||!data.length){area.innerHTML="<p class='empty'>ادمینی ثبت نشده است.</p>";return}
+
+  area.innerHTML=data.map(a=>
+    "<div class='admin-item'>"+
+    "<strong>"+(a.role==="owner"?"👑 مالک":a.role==="admin"?"ادمین":"ویراستار")+"</strong>"+
+    "<p class='small'>شناسه کاربر: "+escapeHTML(a.user_id)+"</p>"+
+    (a.role!=="owner"?
+      "<select id='role_"+escapeHTML(a.user_id)+"'>"+
+      "<option value='admin' "+(a.role==="admin"?"selected":"")+">ادمین</option>"+
+      "<option value='editor' "+(a.role==="editor"?"selected":"")+">ویراستار</option>"+
+      "</select>"+
+      "<button class='secondary' onclick='changeAdminRole("+JSON.stringify(a.user_id)+")'>ذخیره نقش</button>"+
+      "<button class='danger' onclick='removeAdmin("+JSON.stringify(a.user_id)+")'>حذف دسترسی</button>"
+      :"<p class='small'>حساب مالک اصلی سایت</p>")+
+    "</div>"
+  ).join("");
+}
+
+async function addAdmin(){
+  if(!isOwner())return;
+  const user_id=document.getElementById("newAdminUUID").value.trim();
+  const role=document.getElementById("newAdminRole").value;
+  const uuidPattern=/^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i;
+  if(!uuidPattern.test(user_id)){
+    setMessage("adminMessage","شناسه UUID معتبر وارد کن.");
+    return;
+  }
+  if(user_id===currentUser.id){
+    setMessage("adminMessage","نمی‌توانی نقش مالک خودت را تغییر بدهی.");
+    return;
+  }
+  const {error}=await supabaseClient.from("admin_users").insert({user_id,role});
+  if(error){setMessage("adminMessage","افزودن ادمین انجام نشد: "+error.message);return}
+  document.getElementById("newAdminUUID").value="";
+  await loadAdminUsers();
+  setMessage("adminMessage","دسترسی ادمین اضافه شد.");
+}
+
+async function changeAdminRole(userId){
+  if(!isOwner()||userId===currentUser.id)return;
+  const role=document.getElementById("role_"+userId).value;
+  if(!["admin","editor"].includes(role))return;
+  const {error}=await supabaseClient.from("admin_users")
+    .update({role}).eq("user_id",userId).neq("role","owner");
+  if(error){setMessage("adminMessage","تغییر نقش انجام نشد: "+error.message);return}
+  await loadAdminUsers();
+  setMessage("adminMessage","نقش کاربر تغییر کرد.");
+}
+
+async function removeAdmin(userId){
+  if(!isOwner()||userId===currentUser.id)return;
+  if(!confirm("دسترسی مدیریتی این کاربر حذف شود؟"))return;
+  const {error}=await supabaseClient.from("admin_users")
+    .delete().eq("user_id",userId).neq("role","owner");
+  if(error){setMessage("adminMessage","حذف دسترسی انجام نشد: "+error.message);return}
+  await loadAdminUsers();
+  setMessage("adminMessage","دسترسی مدیریتی حذف شد.");
+}
+
+/* شروع سایت */
 async function initialize(){
   const {data,error}=await supabaseClient.auth.getSession();
   if(error){console.error(error);return}
-  if(data.session){
-    try{await loadAccount(data.session.user)}
-    catch(e){console.error(e);setMessage("profileMessage","بارگذاری پروفایل با خطا روبه‌رو شد: "+e.message)}
-  }else{
+  try{
+    if(data.session){
+      await loadAccount(data.session.user);
+    }else{
+      currentUser=null;
+      currentRole=null;
+      updateHeader();
+      updateFavoriteButtons();
+    }
+    await loadPublicManga();
+  }catch(e){
+    console.error(e);
+  }
+}
+
+supabaseClient.auth.onAuthStateChange((event,session)=>{
+  if(event==="SIGNED_OUT"){
     currentUser=null;
+    profileData=null;
+    favoriteNames=[];
+    currentRole=null;
     updateHeader();
     updateFavoriteButtons();
   }
-}
-supabaseClient.auth.onAuthStateChange((event,session)=>{
-  if(event==="SIGNED_OUT"){
-    currentUser=null;profileData=null;favoriteNames=[];
-    updateHeader();updateFavoriteButtons();
-  }
 });
+
 initialize();
 </script>
 </body>
