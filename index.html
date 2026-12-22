@@ -432,7 +432,40 @@ let mangaIds = {};
 let currentRole = null;
 let adminMangas = [];
 let adminChapters = [];
+// Pashmak Manga Theme System
+function applyPashmakTheme(theme) {
+  const allowedThemes = ["purple", "white", "blue", "red", "sakura"];
 
+  if (!allowedThemes.includes(theme)) theme = "purple";
+
+  if (theme === "purple") {
+    document.body.removeAttribute("data-pashmak-theme");
+  } else {
+    document.body.setAttribute("data-pashmak-theme", theme);
+  }
+
+  const selector = document.getElementById("themeSelect");
+  if (selector) selector.value = theme;
+}
+
+function setPashmakTheme(theme) {
+  const allowedThemes = ["purple", "white", "blue", "red", "sakura"];
+  if (!allowedThemes.includes(theme)) return;
+
+  applyPashmakTheme(theme);
+
+  if (currentUser) {
+    localStorage.setItem("pashmakTheme_" + currentUser.id, theme);
+  }
+}
+
+function loadPashmakTheme() {
+  const savedTheme = currentUser
+    ? localStorage.getItem("pashmakTheme_" + currentUser.id)
+    : "purple";
+
+  applyPashmakTheme(savedTheme || "purple");
+}
 function showPage(id){
   document.querySelectorAll(".page").forEach(p=>p.classList.remove("active"));
   document.getElementById(id).classList.add("active");
@@ -518,6 +551,7 @@ document.getElementById("loginForm").addEventListener("submit",async function(e)
 
 async function loadAccount(user){
   currentUser=user;
+  loadPashmakTheme();
   const {data,error}=await supabaseClient
     .from("profiles").select("*").eq("id",user.id).maybeSingle();
   if(error)throw error;
@@ -570,6 +604,7 @@ function goProfile(){currentUser?showProfile():showAuth()}
 
 function renderProfile(){
   if(!currentUser||!profileData)return;
+  loadPashmakTheme();
   const meta=currentUser.user_metadata||{};
   const name=profileData.name||meta.name||"";
   const nick=profileData.nickname||meta.nickname||"";
@@ -647,6 +682,7 @@ async function logout(){
   const {error}=await supabaseClient.auth.signOut();
   if(error){alert("خروج انجام نشد: "+error.message);return}
   currentUser=null;
+  applyPashmakTheme("purple");
   profileData=null;
   favoriteNames=[];
   currentRole=null;
