@@ -68,6 +68,135 @@ hr{border:0;border-top:1px solid #63418a;margin:20px 0}
 .bottom button{font-size:11px}
 .logo{font-size:19px}
 }
+  /* Pashmak Manga Themes */
+body[data-pashmak-theme="white"] {
+  background: #eeeeF4;
+  color: #171717;
+}
+body[data-pashmak-theme="white"] header,
+body[data-pashmak-theme="white"] .bottom {
+  background: #ffffff;
+  border-color: #cccccc;
+}
+body[data-pashmak-theme="white"] .hero {
+  background: linear-gradient(120deg,#dddddd,#ffffff);
+}
+body[data-pashmak-theme="white"] .card,
+body[data-pashmak-theme="white"] .auth-box,
+body[data-pashmak-theme="white"] .profile-box,
+body[data-pashmak-theme="white"] .admin-box {
+  background: #ffffff;
+  border-color: #cccccc;
+  color: #171717;
+}
+body[data-pashmak-theme="white"] .info,
+body[data-pashmak-theme="white"] .admin-section,
+body[data-pashmak-theme="white"] .admin-item {
+  background: #eeeeee;
+  color: #171717;
+}
+body[data-pashmak-theme="white"] input,
+body[data-pashmak-theme="white"] textarea,
+body[data-pashmak-theme="white"] select {
+  background: #ffffff;
+  color: #171717;
+  border-color: #bbbbbb;
+}
+body[data-pashmak-theme="white"] .section-title,
+body[data-pashmak-theme="white"] .card h3,
+body[data-pashmak-theme="white"] .logo {
+  color: #333333;
+}
+body[data-pashmak-theme="white"] .bottom button {
+  color: #333333;
+}
+
+body[data-pashmak-theme="blue"] {
+  background: linear-gradient(145deg,#061629,#102f50,#071b32);
+}
+body[data-pashmak-theme="blue"] header,
+body[data-pashmak-theme="blue"] .bottom {
+  background: #09213b;
+  border-color: #24649a;
+}
+body[data-pashmak-theme="blue"] .hero {
+  background: linear-gradient(120deg,#12365d,#17649a);
+}
+body[data-pashmak-theme="blue"] .card,
+body[data-pashmak-theme="blue"] .auth-box,
+body[data-pashmak-theme="blue"] .profile-box,
+body[data-pashmak-theme="blue"] .admin-box {
+  background: #102b49;
+  border-color: #28618c;
+}
+body[data-pashmak-theme="blue"] .info,
+body[data-pashmak-theme="blue"] .admin-section,
+body[data-pashmak-theme="blue"] .admin-item {
+  background: #173b60;
+}
+body[data-pashmak-theme="blue"] .section-title,
+body[data-pashmak-theme="blue"] .logo,
+body[data-pashmak-theme="blue"] .bottom button {
+  color: #8bd3ff;
+}
+
+body[data-pashmak-theme="red"] {
+  background: linear-gradient(145deg,#160707,#350d12,#18090b);
+}
+body[data-pashmak-theme="red"] header,
+body[data-pashmak-theme="red"] .bottom {
+  background: #21090d;
+  border-color: #8e2638;
+}
+body[data-pashmak-theme="red"] .hero {
+  background: linear-gradient(120deg,#3b1019,#761b2c);
+}
+body[data-pashmak-theme="red"] .card,
+body[data-pashmak-theme="red"] .auth-box,
+body[data-pashmak-theme="red"] .profile-box,
+body[data-pashmak-theme="red"] .admin-box {
+  background: #2a1015;
+  border-color: #7d2939;
+}
+body[data-pashmak-theme="red"] .info,
+body[data-pashmak-theme="red"] .admin-section,
+body[data-pashmak-theme="red"] .admin-item {
+  background: #421720;
+}
+body[data-pashmak-theme="red"] .section-title,
+body[data-pashmak-theme="red"] .logo,
+body[data-pashmak-theme="red"] .bottom button {
+  color: #ff9aaa;
+}
+
+body[data-pashmak-theme="sakura"] {
+  background: linear-gradient(145deg,#321b2c,#59334d,#291728);
+}
+body[data-pashmak-theme="sakura"] header,
+body[data-pashmak-theme="sakura"] .bottom {
+  background: #48263e;
+  border-color: #d78bb5;
+}
+body[data-pashmak-theme="sakura"] .hero {
+  background: linear-gradient(120deg,#70405f,#b66f98);
+}
+body[data-pashmak-theme="sakura"] .card,
+body[data-pashmak-theme="sakura"] .auth-box,
+body[data-pashmak-theme="sakura"] .profile-box,
+body[data-pashmak-theme="sakura"] .admin-box {
+  background: #4a2b42;
+  border-color: #bd7ca5;
+}
+body[data-pashmak-theme="sakura"] .info,
+body[data-pashmak-theme="sakura"] .admin-section,
+body[data-pashmak-theme="sakura"] .admin-item {
+  background: #603951;
+}
+body[data-pashmak-theme="sakura"] .section-title,
+body[data-pashmak-theme="sakura"] .logo,
+body[data-pashmak-theme="sakura"] .bottom button {
+  color: #ffc1df;
+}
 </style>
 </head>
 <body>
@@ -165,7 +294,14 @@ hr{border:0;border-top:1px solid #63418a;margin:20px 0}
     <div class="info"><strong>شماره تلفن:</strong> <span id="showPhone"></span></div>
     <div class="info"><strong>ایمیل:</strong> <span id="showEmail"></span></div>
     <div class="info"><strong>وضعیت اشتراک:</strong> <span id="showSubscription">بدون اشتراک</span></div>
-
+<h3 class="section-title">🎨 انتخاب تم سایت</h3>
+<select id="themeSelect" onchange="setPashmakTheme(this.value)">
+  <option value="purple">💜 بنفش (پیش‌فرض)</option>
+  <option value="white">🤍 سفید و مشکی</option>
+  <option value="blue">💙 آبی</option>
+  <option value="red">❤️ قرمز و مشکی</option>
+  <option value="sakura">🌸 ساکورا</option>
+</select>
     <h3 class="section-title">علاقه‌مندی‌های من</h3>
     <div id="profileFavorites" class="empty">هنوز مانگایی اضافه نکردی.</div>
 
