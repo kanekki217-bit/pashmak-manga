@@ -93,7 +93,7 @@ p{line-height:1.9}
   box-shadow:0 0 25px #5624a555;
 }
 .account-box h2{text-align:center;color:#e5a5ff}
-.account-box input{
+.account-box input:not([type=file]){
   width:100%;padding:13px;margin:8px 0;
   border-radius:12px;border:1px solid #6931b4;
   background:#0d0a1c;color:white;font-size:16px;
@@ -109,6 +109,30 @@ p{line-height:1.9}
 .profile-name{
   font-size:23px;color:#e58aff;
   text-align:center;margin:15px 0;
+}
+.avatar-preview{
+  width:105px;height:105px;border-radius:50%;
+  object-fit:cover;border:3px solid #d68aff;
+  display:block;margin:10px auto;
+  background:#33204d;
+}
+.avatar-placeholder{
+  width:105px;height:105px;border-radius:50%;
+  border:3px solid #d68aff;background:#33204d;
+  display:flex;align-items:center;justify-content:center;
+  margin:10px auto;font-size:40px;
+}
+.upload-label{
+  display:block;text-align:center;
+  padding:12px;background:#33234b;
+  border:1px solid #7541a5;border-radius:12px;
+  margin:10px 0;cursor:pointer;
+}
+#photoInput{display:none}
+.subscription{
+  text-align:center;background:#291940;
+  border:1px solid #7541a5;border-radius:12px;
+  padding:12px;margin:15px 0;
 }
 #reader{
   display:none;background:#17102e;
@@ -213,7 +237,7 @@ oninput="filterMangas()">
 
     <div id="accountFormArea">
       <p style="text-align:center">
-        برای ساخت پروفایل فقط یک نام مستعار انتخاب کن.
+        برای ساخت پروفایل یک نام مستعار انتخاب کن.
       </p>
 
       <form onsubmit="registerDemo(event)">
@@ -230,14 +254,56 @@ oninput="filterMangas()">
     </div>
 
     <div id="profileArea" style="display:none">
+
+      <img id="profilePhoto" class="avatar-preview"
+      alt="عکس پروفایل" style="display:none">
+
+      <div id="profilePlaceholder" class="avatar-placeholder">👤</div>
+
       <div class="profile-name" id="profileName"></div>
-      <p style="text-align:center">
-        پروفایل نمایشی تو روی همین مرورگر ذخیره شده است 💜
-      </p>
+
+      <div class="subscription" id="subscriptionStatus">
+        💎 وضعیت اشتراک: بدون اشتراک
+      </div>
+
       <div class="account-actions">
+        <button class="btn" onclick="editProfile()">✏️ ویرایش پروفایل</button>
         <button class="btn secondary" onclick="logoutDemo()">خروج از پروفایل</button>
         <button class="btn" onclick="closeAccount()">بستن</button>
       </div>
+    </div>
+
+    <div id="editArea" style="display:none">
+
+      <h3 style="text-align:center;color:#e5a5ff">ویرایش پروفایل</h3>
+
+      <label class="upload-label" for="photoInput">
+        🖼️ انتخاب عکس از گالری گوشی
+      </label>
+
+      <input id="photoInput" type="file"
+      accept="image/*" onchange="previewPhoto(event)">
+
+      <img id="editPhoto" class="avatar-preview"
+      alt="پیش‌نمایش عکس" style="display:none">
+
+      <div id="editPlaceholder" class="avatar-placeholder">👤</div>
+
+      <input id="editNickname" type="text"
+      maxlength="24" placeholder="نام مستعار">
+
+      <div class="account-actions">
+        <button class="btn" onclick="saveProfile()" type="button">
+          ذخیره تغییرات
+        </button>
+        <button class="btn secondary" onclick="cancelEdit()" type="button">
+          انصراف
+        </button>
+        <button class="btn secondary" onclick="removePhoto()" type="button">
+          حذف عکس
+        </button>
+      </div>
+
     </div>
 
     <div class="account-message" id="accountMessage"
@@ -249,14 +315,13 @@ oninput="filterMangas()">
 <script>
 let currentCategory='همه';
 let favorites=[];
+let selectedPhoto=null;
 
 function loadFavorites(){
   try{
     favorites=JSON.parse(localStorage.getItem('pashmakFavorites')||'[]');
-    if(!Array.isArray(favorites)) favorites=[];
-  }catch(error){
-    favorites=[];
-  }
+    if(!Array.isArray(favorites))favorites=[];
+  }catch(error){favorites=[];}
 }
 
 function saveFavorites(){
@@ -267,7 +332,7 @@ function saveFavorites(){
 
 function updateFavoriteButtons(){
   document.querySelectorAll('.favorite-btn').forEach(button=>{
-    const name=button.getAttribute('onclick').split("'")[3];
+    const name=button.dataset.name;
     button.textContent=favorites.includes(name)?'♥':'♡';
   });
 }
@@ -275,9 +340,14 @@ function updateFavoriteButtons(){
 function getDemoUser(){
   try{
     return JSON.parse(localStorage.getItem('pashmakDemoUser')||'null');
-  }catch(error){
-    return null;
-  }
+  }catch(error){return null;}
+}
+
+function saveUser(user){
+  try{
+    localStorage.setItem('pashmakDemoUser',JSON.stringify(user));
+    return true;
+  }catch(error){return false;}
 }
 
 function openAccount(){
@@ -285,9 +355,7 @@ function openAccount(){
   renderAccount();
 }
 
-function openProfile(){
-  openAccount();
-}
+function openProfile(){openAccount();}
 
 function closeAccount(){
   document.getElementById('accountModal').style.display='none';
@@ -295,20 +363,37 @@ function closeAccount(){
 
 function renderAccount(){
   const user=getDemoUser();
-  const formArea=document.getElementById('accountFormArea');
-  const profileArea=document.getElementById('profileArea');
+  const form=document.getElementById('accountFormArea');
+  const profile=document.getElementById('profileArea');
+  const edit=document.getElementById('editArea');
 
+  form.style.display='none';
+  profile.style.display='none';
+  edit.style.display='none';
   document.getElementById('accountMessage').textContent='';
 
   if(user&&user.nickname){
+    profile.style.display='block';
     document.getElementById('accountTitle').textContent='پروفایل من';
     document.getElementById('profileName').textContent='سلام، '+user.nickname+'! 💜';
-    formArea.style.display='none';
-    profileArea.style.display='block';
+
+    const photo=document.getElementById('profilePhoto');
+    const placeholder=document.getElementById('profilePlaceholder');
+
+    if(user.photo){
+      photo.src=user.photo;
+      photo.style.display='block';
+      placeholder.style.display='none';
+    }else{
+      photo.style.display='none';
+      placeholder.style.display='flex';
+    }
+
+    document.getElementById('subscriptionStatus').textContent=
+      user.subscription?'💎 اشتراک فعال':'💎 وضعیت اشتراک: بدون اشتراک';
   }else{
+    form.style.display='block';
     document.getElementById('accountTitle').textContent='ساخت پروفایل پشمک';
-    formArea.style.display='block';
-    profileArea.style.display='none';
   }
 }
 
@@ -318,24 +403,126 @@ function registerDemo(event){
   const nickname=document.getElementById('nickname').value.trim();
 
   if(nickname.length<2){
-    document.getElementById('accountMessage').textContent='نام مستعار باید دست‌کم ۲ حرف داشته باشد.';
+    document.getElementById('accountMessage').textContent=
+      'نام مستعار باید دست‌کم ۲ حرف داشته باشد.';
     return;
   }
 
-  try{
-    localStorage.setItem('pashmakDemoUser',JSON.stringify({nickname}));
-    document.getElementById('nickname').value='';
-    renderAccount();
-    document.getElementById('accountMessage').textContent='پروفایلت ساخته شد! خوش اومدی 💜';
-  }catch(error){
-    document.getElementById('accountMessage').textContent='ذخیره‌سازی در این مرورگر در دسترس نیست.';
+  if(!saveUser({nickname:nickname,photo:null,subscription:false})){
+    document.getElementById('accountMessage').textContent=
+      'ذخیره‌سازی در مرورگر در دسترس نیست.';
+    return;
   }
+
+  document.getElementById('nickname').value='';
+  renderAccount();
+  document.getElementById('accountMessage').textContent=
+    'پروفایلت ساخته شد! خوش اومدی 💜';
+}
+
+function editProfile(){
+  const user=getDemoUser();
+  if(!user)return;
+
+  document.getElementById('accountTitle').textContent='ویرایش پروفایل';
+  document.getElementById('profileArea').style.display='none';
+  document.getElementById('editArea').style.display='block';
+  document.getElementById('editNickname').value=user.nickname;
+  selectedPhoto=user.photo||null;
+  showEditPhoto(selectedPhoto);
+  document.getElementById('accountMessage').textContent='';
+}
+
+function showEditPhoto(photo){
+  const image=document.getElementById('editPhoto');
+  const placeholder=document.getElementById('editPlaceholder');
+
+  if(photo){
+    image.src=photo;
+    image.style.display='block';
+    placeholder.style.display='none';
+  }else{
+    image.style.display='none';
+    placeholder.style.display='flex';
+  }
+}
+
+function previewPhoto(event){
+  const file=event.target.files[0];
+  if(!file)return;
+
+  if(!file.type.startsWith('image/')){
+    document.getElementById('accountMessage').textContent=
+      'لطفاً یک فایل تصویری انتخاب کن.';
+    event.target.value='';
+    return;
+  }
+
+  if(file.size>2*1024*1024){
+    document.getElementById('accountMessage').textContent=
+      'حجم عکس باید کمتر از ۲ مگابایت باشد.';
+    event.target.value='';
+    return;
+  }
+
+  const reader=new FileReader();
+
+  reader.onload=function(){
+    selectedPhoto=reader.result;
+    showEditPhoto(selectedPhoto);
+    document.getElementById('accountMessage').textContent=
+      'عکس انتخاب شد؛ برای ثبت، ذخیره تغییرات را بزن.';
+  };
+
+  reader.readAsDataURL(file);
+}
+
+function removePhoto(){
+  selectedPhoto=null;
+  document.getElementById('photoInput').value='';
+  showEditPhoto(null);
+  document.getElementById('accountMessage').textContent=
+    'عکس برای حذف انتخاب شد؛ تغییرات را ذخیره کن.';
+}
+
+function saveProfile(){
+  const user=getDemoUser();
+  if(!user)return;
+
+  const nickname=document.getElementById('editNickname').value.trim();
+
+  if(nickname.length<2){
+    document.getElementById('accountMessage').textContent=
+      'نام مستعار باید دست‌کم ۲ حرف داشته باشد.';
+    return;
+  }
+
+  user.nickname=nickname;
+  user.photo=selectedPhoto;
+
+  if(!saveUser(user)){
+    document.getElementById('accountMessage').textContent=
+      'فضای ذخیره‌سازی کافی نیست. یک عکس کوچک‌تر انتخاب کن.';
+    return;
+  }
+
+  document.getElementById('accountTitle').textContent='پروفایل من';
+  renderAccount();
+  document.getElementById('accountMessage').textContent=
+    'تغییرات ذخیره شد! 💜';
+}
+
+function cancelEdit(){
+  selectedPhoto=null;
+  document.getElementById('photoInput').value='';
+  renderAccount();
 }
 
 function logoutDemo(){
   localStorage.removeItem('pashmakDemoUser');
   renderAccount();
-  document.getElementById('accountMessage').textContent='از پروفایلت خارج شدی.';
+  document.getElementById('accountMessage').textContent=
+    'از پروفایلت خارج شدی.';
 }
 
 function setCategory(category,button){
@@ -346,8 +533,8 @@ function setCategory(category,button){
   });
 
   button.classList.add('active');
-  filterMangas();
   document.getElementById('mangaHeading').textContent='مانگاها';
+  filterMangas();
 }
 
 function filterMangas(){
@@ -356,10 +543,10 @@ function filterMangas(){
   document.querySelectorAll('.manga-card').forEach(card=>{
     const title=card.querySelector('h3').textContent.toLowerCase();
     const category=card.dataset.category;
-    const matchesCategory=currentCategory==='همه'||category===currentCategory;
-    const matchesSearch=title.includes(search);
 
-    card.style.display=matchesCategory&&matchesSearch?'block':'none';
+    card.style.display=
+      (currentCategory==='همه'||category===currentCategory)&&title.includes(search)
+      ?'block':'none';
   });
 }
 
@@ -415,7 +602,13 @@ function closeReader(){
   document.getElementById('reader').style.display='none';
 }
 
+document.querySelectorAll('.favorite-btn').forEach(button=>{
+  const card=button.closest('.manga-card');
+  button.dataset.name=card.querySelector('h3').textContent;
+});
+
 loadFavorites();
+updateFavoriteButtons();
 </script>
 
 </body>
