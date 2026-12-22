@@ -1,9 +1,11 @@
+
 <!DOCTYPE html>
 <html lang="fa" dir="rtl">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>پشمک مانگا</title>
+
 <style>
 *{box-sizing:border-box}
 body{
@@ -13,26 +15,19 @@ body{
   background:linear-gradient(145deg,#090719,#1b1035,#100b24);
 }
 header{
-  padding:18px;
-  text-align:center;
-  font-size:25px;
-  font-weight:bold;
-  color:#e4a4ff;
+  padding:18px;text-align:center;
+  font-size:25px;font-weight:bold;color:#e4a4ff;
 }
 .container{max-width:850px;margin:auto;padding:15px}
 .hero{
   background:linear-gradient(135deg,#32145a,#17102e);
-  border:1px solid #7836bd;
-  border-radius:22px;
-  padding:22px;
-  text-align:center;
+  border:1px solid #7836bd;border-radius:22px;
+  padding:22px;text-align:center;
   box-shadow:0 8px 30px #0005;
 }
 .hero-image{
-  width:115px;height:115px;
-  object-fit:cover;
-  border-radius:50%;
-  border:3px solid #d68aff;
+  width:115px;height:115px;object-fit:cover;
+  border-radius:50%;border:3px solid #d68aff;
   box-shadow:0 0 20px #a34ce9;
 }
 h1{color:#e5a5ff;font-size:25px}
@@ -125,8 +120,8 @@ footer{text-align:center;color:#9e8bad;padding:25px;font-size:12px}
 }
 </style>
 </head>
-<body>
 
+<body>
 <header>🍡 پشمک مانگا</header>
 
 <div class="container">
@@ -146,6 +141,7 @@ placeholder="🔍 اسم مانگای مورد علاقه‌ات رو بنویس
 oninput="filterMangas()">
 
 <h3 class="section-title">دسته‌بندی‌ها</h3>
+
 <div class="categories">
   <button class="active" onclick="setCategory('همه',this)">همه</button>
   <button onclick="setCategory('اکشن',this)">اکشن</button>
@@ -155,6 +151,7 @@ oninput="filterMangas()">
 </div>
 
 <h3 class="section-title" id="mangaHeading">مانگاها</h3>
+
 <div class="manga-grid" id="mangaGrid">
 
   <article class="manga-card" data-category="اکشن">
@@ -162,7 +159,7 @@ oninput="filterMangas()">
     <h3>شکارچی سایه</h3>
     <p>اکشن | ماجراجویی</p>
     <button class="btn" onclick="readManga('شکارچی سایه')">مطالعه</button>
-    <button class="btn secondary" onclick="toggleFavorite(this)">♡</button>
+    <button class="btn secondary favorite-btn" onclick="toggleFavorite(this,'شکارچی سایه')">♡</button>
   </article>
 
   <article class="manga-card" data-category="فانتزی">
@@ -170,7 +167,7 @@ oninput="filterMangas()">
     <h3>افسانه اقیانوس</h3>
     <p>فانتزی | ماجراجویی</p>
     <button class="btn" onclick="readManga('افسانه اقیانوس')">مطالعه</button>
-    <button class="btn secondary" onclick="toggleFavorite(this)">♡</button>
+    <button class="btn secondary favorite-btn" onclick="toggleFavorite(this,'افسانه اقیانوس')">♡</button>
   </article>
 
   <article class="manga-card" data-category="فانتزی">
@@ -178,7 +175,7 @@ oninput="filterMangas()">
     <h3>جهان جادو</h3>
     <p>فانتزی | اکشن</p>
     <button class="btn" onclick="readManga('جهان جادو')">مطالعه</button>
-    <button class="btn secondary" onclick="toggleFavorite(this)">♡</button>
+    <button class="btn secondary favorite-btn" onclick="toggleFavorite(this,'جهان جادو')">♡</button>
   </article>
 
   <article class="manga-card" data-category="عاشقانه">
@@ -186,7 +183,7 @@ oninput="filterMangas()">
     <h3>ماه آبی</h3>
     <p>عاشقانه | فانتزی</p>
     <button class="btn" onclick="readManga('ماه آبی')">مطالعه</button>
-    <button class="btn secondary" onclick="toggleFavorite(this)">♡</button>
+    <button class="btn secondary favorite-btn" onclick="toggleFavorite(this,'ماه آبی')">♡</button>
   </article>
 
 </div>
@@ -211,6 +208,7 @@ oninput="filterMangas()">
 
 <div class="account-modal" id="accountModal">
   <div class="account-box">
+
     <h2 id="accountTitle">ساخت پروفایل پشمک</h2>
 
     <div id="accountFormArea">
@@ -237,24 +235,46 @@ oninput="filterMangas()">
         پروفایل نمایشی تو روی همین مرورگر ذخیره شده است 💜
       </p>
       <div class="account-actions">
-        <button class="btn secondary" onclick="logoutDemo()">
-          خروج از پروفایل
-        </button>
+        <button class="btn secondary" onclick="logoutDemo()">خروج از پروفایل</button>
         <button class="btn" onclick="closeAccount()">بستن</button>
       </div>
     </div>
 
     <div class="account-message" id="accountMessage"
     aria-live="polite"></div>
+
   </div>
 </div>
 
 <script>
-let currentCategory = 'همه';
+let currentCategory='همه';
+let favorites=[];
+
+function loadFavorites(){
+  try{
+    favorites=JSON.parse(localStorage.getItem('pashmakFavorites')||'[]');
+    if(!Array.isArray(favorites)) favorites=[];
+  }catch(error){
+    favorites=[];
+  }
+}
+
+function saveFavorites(){
+  try{
+    localStorage.setItem('pashmakFavorites',JSON.stringify(favorites));
+  }catch(error){}
+}
+
+function updateFavoriteButtons(){
+  document.querySelectorAll('.favorite-btn').forEach(button=>{
+    const name=button.getAttribute('onclick').split("'")[3];
+    button.textContent=favorites.includes(name)?'♥':'♡';
+  });
+}
 
 function getDemoUser(){
   try{
-    return JSON.parse(localStorage.getItem('pashmakDemoUser') || 'null');
+    return JSON.parse(localStorage.getItem('pashmakDemoUser')||'null');
   }catch(error){
     return null;
   }
@@ -280,10 +300,9 @@ function renderAccount(){
 
   document.getElementById('accountMessage').textContent='';
 
-  if(user && user.nickname){
+  if(user&&user.nickname){
     document.getElementById('accountTitle').textContent='پروفایل من';
-    document.getElementById('profileName').textContent=
-      'سلام، '+user.nickname+'! 💜';
+    document.getElementById('profileName').textContent='سلام، '+user.nickname+'! 💜';
     formArea.style.display='none';
     profileArea.style.display='block';
   }else{
@@ -299,32 +318,24 @@ function registerDemo(event){
   const nickname=document.getElementById('nickname').value.trim();
 
   if(nickname.length<2){
-    document.getElementById('accountMessage').textContent=
-      'نام مستعار باید دست‌کم ۲ حرف داشته باشد.';
+    document.getElementById('accountMessage').textContent='نام مستعار باید دست‌کم ۲ حرف داشته باشد.';
     return;
   }
 
   try{
-    localStorage.setItem(
-      'pashmakDemoUser',
-      JSON.stringify({nickname:nickname})
-    );
-
+    localStorage.setItem('pashmakDemoUser',JSON.stringify({nickname}));
     document.getElementById('nickname').value='';
     renderAccount();
-    document.getElementById('accountMessage').textContent=
-      'پروفایلت ساخته شد! خوش اومدی 💜';
+    document.getElementById('accountMessage').textContent='پروفایلت ساخته شد! خوش اومدی 💜';
   }catch(error){
-    document.getElementById('accountMessage').textContent=
-      'ذخیره‌سازی در این مرورگر در دسترس نیست.';
+    document.getElementById('accountMessage').textContent='ذخیره‌سازی در این مرورگر در دسترس نیست.';
   }
 }
 
 function logoutDemo(){
   localStorage.removeItem('pashmakDemoUser');
   renderAccount();
-  document.getElementById('accountMessage').textContent=
-    'از پروفایلت خارج شدی.';
+  document.getElementById('accountMessage').textContent='از پروفایلت خارج شدی.';
 }
 
 function setCategory(category,button){
@@ -336,44 +347,59 @@ function setCategory(category,button){
 
   button.classList.add('active');
   filterMangas();
+  document.getElementById('mangaHeading').textContent='مانگاها';
 }
 
 function filterMangas(){
-  const search=document.getElementById('searchInput')
-    .value.trim().toLowerCase();
+  const search=document.getElementById('searchInput').value.trim().toLowerCase();
 
   document.querySelectorAll('.manga-card').forEach(card=>{
     const title=card.querySelector('h3').textContent.toLowerCase();
     const category=card.dataset.category;
-    const matchesCategory=
-      currentCategory==='همه' || category===currentCategory;
+    const matchesCategory=currentCategory==='همه'||category===currentCategory;
     const matchesSearch=title.includes(search);
 
-    card.style.display=
-      matchesCategory && matchesSearch ? 'block' : 'none';
+    card.style.display=matchesCategory&&matchesSearch?'block':'none';
   });
 }
 
-function toggleFavorite(button){
-  button.textContent=
-    button.textContent.trim()==='♡' ? '♥' : '♡';
+function toggleFavorite(button,name){
+  if(favorites.includes(name)){
+    favorites=favorites.filter(item=>item!==name);
+  }else{
+    favorites.push(name);
+  }
+
+  saveFavorites();
+  updateFavoriteButtons();
 }
 
 function showFavorites(){
-  document.querySelectorAll('.manga-card').forEach(card=>{
-    const favorite=card.querySelector('.manga-card button.secondary');
-    card.style.display=
-      favorite.textContent.trim()==='♥' ? 'block' : 'none';
+  document.getElementById('searchInput').value='';
+  currentCategory='همه';
+
+  document.querySelectorAll('.categories button').forEach(btn=>{
+    btn.classList.remove('active');
   });
+
   document.getElementById('mangaHeading').textContent='علاقه‌مندی‌های من';
+
+  document.querySelectorAll('.manga-card').forEach(card=>{
+    const name=card.querySelector('h3').textContent;
+    card.style.display=favorites.includes(name)?'block':'none';
+  });
+
+  document.getElementById('reader').style.display='none';
 }
 
 function showMangas(){
   currentCategory='همه';
   document.getElementById('searchInput').value='';
+
   document.querySelectorAll('.categories button').forEach(btn=>{
-    btn.classList.toggle(btn.textContent==='همه'?'add':'remove','active');
+    btn.classList.toggle('active',btn.textContent.trim()==='همه');
   });
+
   document.getElementById('mangaHeading').textContent='مانگاها';
   filterMangas();
   document.getElementById('reader').style.display='none';
@@ -388,6 +414,8 @@ function readManga(name){
 function closeReader(){
   document.getElementById('reader').style.display='none';
 }
+
+loadFavorites();
 </script>
 
 </body>
