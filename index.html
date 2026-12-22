@@ -1,0 +1,141 @@
+
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>پشمک مانگا | PASHMAK MANGA</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#080713;color:#fff;font-family:Tahoma,Arial,sans-serif}
+header{position:sticky;top:0;z-index:5;background:#0b0918;border-bottom:1px solid #5624a5;padding:14px;display:flex;align-items:center;justify-content:space-between}
+.logo{font-size:23px;font-weight:bold;background:linear-gradient(90deg,#e65bff,#55aaff);color:transparent;background-clip:text}
+.menu{font-size:23px;color:#d9a8ff}
+.hero{margin:12px;border:1px solid #6426bb;border-radius:20px;min-height:290px;padding:25px 16px;text-align:center;display:flex;flex-direction:column;justify-content:center;background:radial-gradient(circle at 20% 20%,#5523a8 0,transparent 35%),radial-gradient(circle at 90% 80%,#123d8d 0,transparent 40%),linear-gradient(135deg,#17102e,#080817)}
+.hero h1{font-size:32px;color:#e58aff;margin:8px}
+.hero p{line-height:2;color:#ddd}
+.btn{border:0;border-radius:30px;padding:13px 22px;background:linear-gradient(90deg,#a000e8,#315eff);color:white;font-size:16px;font-weight:bold;margin:5px;cursor:pointer}
+.btn.secondary{background:#10152b;border:1px solid #397aff}
+.search{display:block;width:calc(100% - 24px);margin:14px auto;padding:14px;border-radius:14px;background:#151225;border:1px solid #6334a0;color:white;font-size:16px}
+.categories{display:flex;gap:9px;overflow:auto;padding:12px}
+.category{white-space:nowrap;border:1px solid #6931b4;background:#151126;color:#e6caff;border-radius:22px;padding:10px 15px;cursor:pointer}
+.category.active{background:#7020b9;color:white}
+h2{font-size:21px;color:#df83ff;margin:22px 15px 12px}
+.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;padding:12px}
+.card{background:#141126;border:1px solid #513080;border-radius:15px;overflow:hidden}
+.cover{height:175px;display:flex;align-items:center;justify-content:center;text-align:center;font-size:24px;font-weight:bold;padding:10px;background:radial-gradient(circle at 30% 20%,#a83cff,transparent 40%),linear-gradient(145deg,#101d55,#170b2c)}
+.cover.two{background:radial-gradient(circle at 70% 20%,#238bff,transparent 40%),linear-gradient(145deg,#101044,#35105a)}
+.cover.three{background:radial-gradient(circle at 40% 40%,#d34aff,transparent 40%),linear-gradient(145deg,#090b22,#35104c)}
+.cover.four{background:radial-gradient(circle at 60% 30%,#2466c9,transparent 40%),linear-gradient(145deg,#17102e,#071c36)}
+.info{padding:11px}
+.info b{display:block;margin-bottom:8px}
+.info small{color:#d58cff}
+.actions{display:flex;gap:6px;margin-top:10px}
+.actions button{flex:1;padding:8px;border-radius:9px;border:1px solid #6235a2;background:#21133a;color:white}
+nav{position:sticky;bottom:0;background:#0c0919;border-top:1px solid #54228d;display:flex;justify-content:space-around;padding:12px 3px}
+nav button{background:none;border:0;color:#d7baff;font-size:12px}
+nav span{display:block;font-size:21px;margin-bottom:5px}
+footer{text-align:center;color:#8f83a7;padding:25px;font-size:12px}
+#reader{display:none;position:fixed;inset:0;background:#080713;z-index:10;padding:25px;overflow:auto}
+#reader button{margin-top:20px}
+</style>
+</head>
+<body>
+<header>
+<div class="menu">☰</div>
+<div class="logo">پشمک مانگا ✦</div>
+<div>⌕</div>
+</header>
+
+<section class="hero">
+<div style="font-size:42px">✦ 漫画 ✦</div>
+<h1>پشمک مانگا</h1>
+<p>دنیای داستان‌ها، ماجراجویی‌ها و خیال‌ها<br>مانگای مورد علاقه‌ات رو پیدا کن!</p>
+<div>
+<button class="btn" onclick="demo('ورود و ثبت‌نام در نسخه آزمایشی فعال نیست.')">ورود / ثبت‌نام</button>
+<button class="btn secondary" onclick="document.getElementById('mangas').scrollIntoView()">شروع مطالعه</button>
+</div>
+</section>
+
+<input class="search" id="search" placeholder="🔍 جست‌وجوی مانگا..." oninput="filterManga()">
+
+<h2>دسته‌بندی‌ها</h2>
+<div class="categories">
+<button class="category active" onclick="choose(this,'همه')">همه</button>
+<button class="category" onclick="choose(this,'اکشن')">⚔️ اکشن</button>
+<button class="category" onclick="choose(this,'فانتزی')">✨ فانتزی</button>
+<button class="category" onclick="choose(this,'عاشقانه')">💜 عاشقانه</button>
+<button class="category" onclick="choose(this,'ماجراجویی')">🐉 ماجراجویی</button>
+</div>
+
+<h2 id="mangas">⭐ جدیدترین مانگاها</h2>
+<div class="grid" id="grid">
+<article class="card" data-category="اکشن">
+<div class="cover">SHADOW<br>HUNTER</div>
+<div class="info"><b>شکارچی سایه</b><small>اکشن · فانتزی</small><div class="actions"><button onclick="read('شکارچی سایه')">مطالعه</button><button onclick="fav(this)">♡</button></div></div>
+</article>
+<article class="card" data-category="ماجراجویی">
+<div class="cover two">OCEAN<br>LEGEND</div>
+<div class="info"><b>افسانه اقیانوس</b><small>ماجراجویی</small><div class="actions"><button onclick="read('افسانه اقیانوس')">مطالعه</button><button onclick="fav(this)">♡</button></div></div>
+</article>
+<article class="card" data-category="فانتزی">
+<div class="cover three">MAGIC<br>WORLD</div>
+<div class="info"><b>جهان جادو</b><small>فانتزی</small><div class="actions"><button onclick="read('جهان جادو')">مطالعه</button><button onclick="fav(this)">♡</button></div></div>
+</article>
+<article class="card" data-category="عاشقانه">
+<div class="cover four">BLUE<br>MOON</div>
+<div class="info"><b>ماه آبی</b><small>عاشقانه</small><div class="actions"><button onclick="read('ماه آبی')">مطالعه</button><button onclick="fav(this)">♡</button></div></div>
+</article>
+</div>
+
+<div id="reader">
+<h2 id="readerTitle">مطالعه مانگا</h2>
+<p>هنوز فصلی برای این عنوان بارگذاری نشده است.</p>
+<p>فصل‌ها و تصویرهای مانگا پس از آماده‌شدن و داشتن اجازه انتشار، اینجا قرار می‌گیرند.</p>
+<button class="btn" onclick="closeReader()">بازگشت</button>
+</div>
+
+<footer>© 2026 PASHMAK MANGA<br>ساخته‌شده با 💜 برای دوست‌داران مانگا</footer>
+
+<nav>
+<button onclick="window.scrollTo(0,0)"><span>⌂</span>خانه</button>
+<button onclick="document.getElementById('mangas').scrollIntoView()"><span>▦</span>مانگاها</button>
+<button onclick="showFavorites()"><span>♡</span>علاقه‌مندی‌ها</button>
+<button onclick="demo('پروفایل در نسخه آزمایشی است.')"><span>♙</span>پروفایل</button>
+<button onclick="demo('اشتراک پولی هنوز فعال نشده است.')"><span>♛</span>اشتراک</button>
+</nav>
+
+<script>
+let category='همه';
+function demo(message){alert(message)}
+function choose(button,value){
+category=value;
+document.querySelectorAll('.category').forEach(x=>x.classList.remove('active'));
+button.classList.add('active');
+filterManga();
+}
+function filterManga(){
+let q=document.getElementById('search').value.trim().toLowerCase();
+document.querySelectorAll('.card').forEach(card=>{
+let matchCategory=category==='همه'||card.dataset.category===category;
+let matchText=card.innerText.toLowerCase().includes(q);
+card.style.display=matchCategory&&matchText?'block':'none';
+});
+}
+function fav(button){
+button.textContent=button.textContent==='♡'?'♥':'♡';
+button.style.color=button.textContent==='♥'?'#ff62d4':'white';
+}
+function showFavorites(){
+let cards=[...document.querySelectorAll('.card')];
+cards.forEach(card=>card.style.display=card.querySelector('.actions button:last-child').textContent==='♥'?'block':'none');
+document.getElementById('mangas').scrollIntoView();
+}
+function read(name){
+document.getElementById('readerTitle').textContent=name;
+document.getElementById('reader').style.display='block';
+}
+function closeReader(){document.getElementById('reader').style.display='none'}
+</script>
+</body>
+</html>
