@@ -42,11 +42,20 @@ input::placeholder{color:#bba8ce}
 .info strong{color:#ddb5ff}
 .actions{display:flex;gap:9px;flex-wrap:wrap;margin-top:15px}
 .actions button{flex:1}
-.bottom{position:sticky;bottom:0;background:#160e29;border-top:1px solid #55327b;display:flex;justify-content:space-around;padding:12px}
-.bottom button{background:transparent;color:#e0b5ff}
+.bottom{position:sticky;bottom:0;background:#160e29;border-top:1px solid #55327b;display:flex;justify-content:space-around;padding:12px;gap:5px}
+.bottom button{background:transparent;color:#e0b5ff;font-size:13px}
 .empty{color:#bca9ce;text-align:center;padding:15px}
 #photoInput{display:none}
-@media(max-width:500px){.hero{gap:12px}.hero img{width:100px;height:125px}.hero h1{font-size:20px}}
+.subscription-options{display:grid;grid-template-columns:1fr;gap:15px;margin-top:20px}
+.subscription-option{background:linear-gradient(120deg,#392451,#59317c);border:1px solid #a66bd1;border-radius:16px;padding:22px;text-align:center}
+.subscription-option h3{color:#e7c4ff;margin:0 0 12px}
+.subscription-price{font-size:23px;font-weight:bold;color:#fff}
+@media(max-width:500px){
+.hero{gap:12px}
+.hero img{width:100px;height:125px}
+.hero h1{font-size:20px}
+.bottom button{font-size:11px}
+}
 </style>
 </head>
 <body>
@@ -129,7 +138,7 @@ input::placeholder{color:#bba8ce}
     </div>
   </section>
 
-  <!-- صفحه جداگانه پروفایل -->
+  <!-- صفحه پروفایل -->
   <section id="profilePage" class="page">
     <div class="profile-box">
       <div class="profile-top">
@@ -167,11 +176,42 @@ input::placeholder{color:#bba8ce}
       </div>
     </div>
   </section>
+
+  <!-- صفحه اشتراک -->
+  <section id="subscriptionPage" class="page">
+    <div class="profile-box">
+      <h2>💜 اشتراک پشمک مانگا</h2>
+      <p class="notice" style="text-align:center">
+        مدت اشتراک مورد نظرت رو انتخاب کن.
+      </p>
+
+      <div class="subscription-options">
+        <div class="subscription-option">
+          <h3>اشتراک یک ماهه</h3>
+          <div class="subscription-price">۴۰ هزار تومان</div>
+        </div>
+
+        <div class="subscription-option">
+          <h3>اشتراک دو ماهه</h3>
+          <div class="subscription-price">۷۵ هزار تومان</div>
+        </div>
+
+        <div class="subscription-option">
+          <h3>اشتراک سه ماهه</h3>
+          <div class="subscription-price">۱۱۰ هزار تومان</div>
+        </div>
+      </div>
+
+      <button class="secondary" style="width:100%;margin-top:20px" onclick="showHome()">بازگشت به صفحه اصلی</button>
+    </div>
+  </section>
 </main>
 
+<!-- نوار پایین -->
 <nav class="bottom">
   <button onclick="showHome()">🏠 خانه</button>
   <button onclick="showFavorites()">💜 علاقه‌مندی‌ها</button>
+  <button onclick="showSubscription()">👑 اشتراک</button>
   <button onclick="goProfile()">👤 پروفایل</button>
 </nav>
 
@@ -200,12 +240,14 @@ function showPage(id){
   document.getElementById(id).classList.add("active");
   window.scrollTo(0,0);
 }
+function showHome(){showPage("homePage")}
+function showSubscription(){showPage("subscriptionPage")}
+
 function updateHeader(){
   const loggedIn=!!getUser();
   document.getElementById("headerAuth").style.display=loggedIn?"none":"block";
   document.getElementById("headerProfile").style.display=loggedIn?"block":"none";
 }
-function showHome(){showPage("homePage")}
 function showAuth(){
   if(getUser()){showProfile();return}
   showPage("authPage");
