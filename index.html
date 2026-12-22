@@ -50,6 +50,7 @@ input::placeholder{color:#bba8ce}
 .subscription-option{background:linear-gradient(120deg,#392451,#59317c);border:1px solid #a66bd1;border-radius:16px;padding:22px;text-align:center}
 .subscription-option h3{color:#e7c4ff;margin:0 0 12px}
 .subscription-price{font-size:23px;font-weight:bold;color:#fff}
+.message{font-size:13px;line-height:1.9;color:#e4baff}
 @media(max-width:500px){
 .hero{gap:12px}
 .hero img{width:100px;height:125px}
@@ -67,147 +68,130 @@ input::placeholder{color:#bba8ce}
 </header>
 
 <main>
-  <!-- صفحه اصلی -->
-  <section id="homePage" class="page active">
-    <div class="hero">
-      <img src="ea1779ce8e3b1c1c4cc7aaea0a2813af.jpg" alt="سوکونا">
-      <div>
-        <h1>به پشمک مانگا خوش اومدی!</h1>
-        <p>دنیای مانگاها اینجاست 💜</p>
-        <button class="btn" onclick="document.getElementById('mangaList').scrollIntoView()">دیدن مانگاها</button>
-      </div>
+<section id="homePage" class="page active">
+  <div class="hero">
+    <img src="ea1779ce8e3b1c1c4cc7aaea0a2813af.jpg" alt="سوکونا">
+    <div>
+      <h1>به پشمک مانگا خوش اومدی!</h1>
+      <p>دنیای مانگاها اینجاست 💜</p>
+      <button class="btn" onclick="document.getElementById('mangaList').scrollIntoView()">دیدن مانگاها</button>
+    </div>
+  </div>
+
+  <input class="search" id="searchBox" placeholder="جست‌وجوی مانگا..." oninput="filterManga()">
+
+  <h2 class="section-title">دسته‌بندی‌ها</h2>
+  <div class="categories">
+    <button class="category" onclick="filterCategory('همه')">همه</button>
+    <button class="category" onclick="filterCategory('اکشن')">اکشن</button>
+    <button class="category" onclick="filterCategory('فانتزی')">فانتزی</button>
+    <button class="category" onclick="filterCategory('عاشقانه')">عاشقانه</button>
+  </div>
+
+  <h2 class="section-title" id="mangaList">مانگاها</h2>
+  <div class="cards" id="mangaCards">
+    <article class="card" data-name="شکارچی سایه" data-category="اکشن">
+      <h3>شکارچی سایه</h3><p>ژانر: اکشن</p>
+      <button class="favorite" onclick="toggleFavorite('شکارچی سایه')">♡ علاقه‌مندی</button>
+    </article>
+    <article class="card" data-name="افسانه اقیانوس" data-category="فانتزی">
+      <h3>افسانه اقیانوس</h3><p>ژانر: فانتزی</p>
+      <button class="favorite" onclick="toggleFavorite('افسانه اقیانوس')">♡ علاقه‌مندی</button>
+    </article>
+    <article class="card" data-name="جهان جادو" data-category="اکشن">
+      <h3>جهان جادو</h3><p>ژانر: اکشن</p>
+      <button class="favorite" onclick="toggleFavorite('جهان جادو')">♡ علاقه‌مندی</button>
+    </article>
+    <article class="card" data-name="ماه آبی" data-category="عاشقانه">
+      <h3>ماه آبی</h3><p>ژانر: عاشقانه</p>
+      <button class="favorite" onclick="toggleFavorite('ماه آبی')">♡ علاقه‌مندی</button>
+    </article>
+  </div>
+</section>
+
+<section id="authPage" class="page">
+  <div class="auth-box">
+    <h2>ورود / ثبت‌نام 💜</h2>
+    <div class="tabs">
+      <button class="btn" onclick="setAuthMode('register')">ثبت‌نام</button>
+      <button class="secondary" onclick="setAuthMode('login')">ورود</button>
     </div>
 
-    <input class="search" id="searchBox" placeholder="جست‌وجوی مانگا..." oninput="filterManga()">
+    <form id="registerForm">
+      <input id="regName" placeholder="نام" required>
+      <input id="regNick" placeholder="نام مستعار" required>
+      <input id="regPhone" type="tel" placeholder="شماره تلفن" required>
+      <input id="regEmail" type="email" placeholder="ایمیل" required>
+      <input id="regPassword" type="password" placeholder="رمز عبور (حداقل ۸ کاراکتر)" minlength="8" required>
+      <button class="btn" id="registerButton" type="submit">ساخت حساب</button>
+    </form>
 
-    <h2 class="section-title">دسته‌بندی‌ها</h2>
-    <div class="categories">
-      <button class="category" onclick="filterCategory('همه')">همه</button>
-      <button class="category" onclick="filterCategory('اکشن')">اکشن</button>
-      <button class="category" onclick="filterCategory('فانتزی')">فانتزی</button>
-      <button class="category" onclick="filterCategory('عاشقانه')">عاشقانه</button>
+    <form id="loginForm" style="display:none">
+      <input id="loginEmail" type="email" placeholder="ایمیل" required>
+      <input id="loginPassword" type="password" placeholder="رمز عبور" required>
+      <button class="btn" id="loginButton" type="submit">ورود به حساب</button>
+    </form>
+
+    <p class="notice">برای آزمایش از اطلاعات ساختگی استفاده کن. ایمیل ممکن است نیاز به تأیید داشته باشد. این سایت هنوز تأیید شماره تلفن پیامکی ندارد.</p>
+    <p id="authMessage" class="message" aria-live="polite"></p>
+    <button class="secondary" onclick="showHome()">بازگشت</button>
+  </div>
+</section>
+
+<section id="profilePage" class="page">
+  <div class="profile-box">
+    <div class="profile-top">
+      <img id="profileAvatar" class="avatar" alt="عکس پروفایل">
+      <h2 id="profileNick">پروفایل من</h2>
+      <button class="secondary" onclick="document.getElementById('photoInput').click()">انتخاب عکس از گالری</button>
+      <input id="photoInput" type="file" accept="image/*">
     </div>
 
-    <h2 class="section-title" id="mangaList">مانگاها</h2>
-    <div class="cards" id="mangaCards">
-      <article class="card" data-name="شکارچی سایه" data-category="اکشن">
-        <h3>شکارچی سایه</h3><p>ژانر: اکشن</p>
-        <button class="favorite" onclick="toggleFavorite('شکارچی سایه')">♡ علاقه‌مندی</button>
-      </article>
-      <article class="card" data-name="افسانه اقیانوس" data-category="فانتزی">
-        <h3>افسانه اقیانوس</h3><p>ژانر: فانتزی</p>
-        <button class="favorite" onclick="toggleFavorite('افسانه اقیانوس')">♡ علاقه‌مندی</button>
-      </article>
-      <article class="card" data-name="جهان جادو" data-category="اکشن">
-        <h3>جهان جادو</h3><p>ژانر: اکشن</p>
-        <button class="favorite" onclick="toggleFavorite('جهان جادو')">♡ علاقه‌مندی</button>
-      </article>
-      <article class="card" data-name="ماه آبی" data-category="عاشقانه">
-        <h3>ماه آبی</h3><p>ژانر: عاشقانه</p>
-        <button class="favorite" onclick="toggleFavorite('ماه آبی')">♡ علاقه‌مندی</button>
-      </article>
+    <h3 class="section-title">اطلاعات حساب</h3>
+    <div class="info"><strong>نام:</strong> <span id="showName"></span></div>
+    <div class="info"><strong>نام مستعار:</strong> <span id="showNick"></span></div>
+    <div class="info"><strong>شماره تلفن:</strong> <span id="showPhone"></span></div>
+    <div class="info"><strong>ایمیل:</strong> <span id="showEmail"></span></div>
+    <div class="info"><strong>وضعیت اشتراک:</strong> <span id="showSubscription">بدون اشتراک</span></div>
+
+    <h3 class="section-title">علاقه‌مندی‌های من</h3>
+    <div id="profileFavorites" class="empty">هنوز مانگایی اضافه نکردی.</div>
+
+    <div class="actions">
+      <button class="btn" onclick="showEdit()">ویرایش اطلاعات</button>
+      <button class="secondary" onclick="showHome()">صفحه اصلی</button>
+      <button class="secondary" onclick="logout()">خروج از حساب</button>
     </div>
-  </section>
 
-  <!-- صفحه ورود و ثبت‌نام -->
-  <section id="authPage" class="page">
-    <div class="auth-box">
-      <h2>ورود / ثبت‌نام 💜</h2>
-      <div class="tabs">
-        <button class="btn" onclick="setAuthMode('register')">ثبت‌نام</button>
-        <button class="secondary" onclick="setAuthMode('login')">ورود</button>
-      </div>
-
-      <form id="registerForm">
-        <input id="regName" placeholder="نام (آزمایشی)" required>
-        <input id="regNick" placeholder="نام مستعار" required>
-        <input id="regPhone" type="tel" placeholder="شماره تلفن آزمایشی" required>
-        <input id="regEmail" type="email" placeholder="جیمیل آزمایشی" required>
-        <button class="btn" type="submit">ساخت حساب آزمایشی</button>
-      </form>
-
-      <form id="loginForm" style="display:none">
-        <input id="loginPhone" type="tel" placeholder="شماره تلفن آزمایشی" required>
-        <input id="loginEmail" type="email" placeholder="جیمیل آزمایشی" required>
-        <button class="btn" type="submit">ورود به حساب</button>
-      </form>
-
-      <p class="notice">این فرم فقط برای نمایش ظاهر ورود و ثبت‌نام است. تأیید واقعی پیامک یا ایمیل انجام نمی‌شود. اطلاعات ساختگی وارد کن.</p>
-      <button class="secondary" onclick="showHome()">بازگشت</button>
-      <p id="authMessage"></p>
+    <div id="editArea" style="display:none;margin-top:20px">
+      <h3 class="section-title">ویرایش پروفایل</h3>
+      <input id="editName" placeholder="نام">
+      <input id="editNick" placeholder="نام مستعار">
+      <input id="editPhone" type="tel" placeholder="شماره تلفن">
+      <p class="notice">تغییر ایمیل از تنظیمات احراز هویت انجام می‌شود و ممکن است نیاز به تأیید ایمیل جدید داشته باشد.</p>
+      <button class="btn" onclick="saveEdit()">ذخیره تغییرات</button>
+      <button class="secondary" onclick="hideEdit()">لغو</button>
+      <button class="secondary" onclick="deletePhoto()">حذف عکس پروفایل</button>
     </div>
-  </section>
+    <p id="profileMessage" class="message" aria-live="polite"></p>
+  </div>
+</section>
 
-  <!-- صفحه پروفایل -->
-  <section id="profilePage" class="page">
-    <div class="profile-box">
-      <div class="profile-top">
-        <img id="profileAvatar" class="avatar" alt="عکس پروفایل">
-        <h2 id="profileNick">پروفایل من</h2>
-        <button class="secondary" onclick="document.getElementById('photoInput').click()">انتخاب عکس از گالری</button>
-        <input id="photoInput" type="file" accept="image/*">
-      </div>
-
-      <h3 class="section-title">اطلاعات حساب</h3>
-      <div class="info"><strong>نام:</strong> <span id="showName"></span></div>
-      <div class="info"><strong>نام مستعار:</strong> <span id="showNick"></span></div>
-      <div class="info"><strong>شماره تلفن:</strong> <span id="showPhone"></span></div>
-      <div class="info"><strong>جیمیل:</strong> <span id="showEmail"></span></div>
-      <div class="info"><strong>وضعیت اشتراک:</strong> بدون اشتراک</div>
-
-      <h3 class="section-title">علاقه‌مندی‌های من</h3>
-      <div id="profileFavorites" class="empty">هنوز مانگایی اضافه نکردی.</div>
-
-      <div class="actions">
-        <button class="btn" onclick="showEdit()">ویرایش اطلاعات</button>
-        <button class="secondary" onclick="showHome()">صفحه اصلی</button>
-        <button class="secondary" onclick="logout()">خروج از حساب</button>
-      </div>
-
-      <div id="editArea" style="display:none;margin-top:20px">
-        <h3 class="section-title">ویرایش پروفایل</h3>
-        <input id="editName" placeholder="نام">
-        <input id="editNick" placeholder="نام مستعار">
-        <input id="editPhone" type="tel" placeholder="شماره تلفن آزمایشی">
-        <input id="editEmail" type="email" placeholder="جیمیل آزمایشی">
-        <button class="btn" onclick="saveEdit()">ذخیره تغییرات</button>
-        <button class="secondary" onclick="hideEdit()">لغو</button>
-        <button class="secondary" onclick="deletePhoto()">حذف عکس پروفایل</button>
-      </div>
+<section id="subscriptionPage" class="page">
+  <div class="profile-box">
+    <h2>💜 اشتراک پشمک مانگا</h2>
+    <p class="notice" style="text-align:center">مدت اشتراک مورد نظرت رو انتخاب کن.</p>
+    <div class="subscription-options">
+      <div class="subscription-option"><h3>اشتراک یک ماهه</h3><div class="subscription-price">۴۰ هزار تومان</div></div>
+      <div class="subscription-option"><h3>اشتراک دو ماهه</h3><div class="subscription-price">۷۵ هزار تومان</div></div>
+      <div class="subscription-option"><h3>اشتراک سه ماهه</h3><div class="subscription-price">۱۱۰ هزار تومان</div></div>
     </div>
-  </section>
-
-  <!-- صفحه اشتراک -->
-  <section id="subscriptionPage" class="page">
-    <div class="profile-box">
-      <h2>💜 اشتراک پشمک مانگا</h2>
-      <p class="notice" style="text-align:center">
-        مدت اشتراک مورد نظرت رو انتخاب کن.
-      </p>
-
-      <div class="subscription-options">
-        <div class="subscription-option">
-          <h3>اشتراک یک ماهه</h3>
-          <div class="subscription-price">۴۰ هزار تومان</div>
-        </div>
-
-        <div class="subscription-option">
-          <h3>اشتراک دو ماهه</h3>
-          <div class="subscription-price">۷۵ هزار تومان</div>
-        </div>
-
-        <div class="subscription-option">
-          <h3>اشتراک سه ماهه</h3>
-          <div class="subscription-price">۱۱۰ هزار تومان</div>
-        </div>
-      </div>
-
-      <button class="secondary" style="width:100%;margin-top:20px" onclick="showHome()">بازگشت به صفحه اصلی</button>
-    </div>
-  </section>
+    <p class="notice">این قیمت‌ها فعلاً نمایشی هستند و پرداخت یا فعال‌سازی اشتراک انجام نمی‌شود.</p>
+    <button class="secondary" style="width:100%;margin-top:20px" onclick="showHome()">بازگشت به صفحه اصلی</button>
+  </div>
+</section>
 </main>
 
-<!-- نوار پایین -->
 <nav class="bottom">
   <button onclick="showHome()">🏠 خانه</button>
   <button onclick="showFavorites()">💜 علاقه‌مندی‌ها</button>
@@ -215,158 +199,259 @@ input::placeholder{color:#bba8ce}
   <button onclick="goProfile()">👤 پروفایل</button>
 </nav>
 
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 <script>
-const USER_KEY = "pashmakDemoUser";
-const FAV_KEY = "pashmakFavorites";
-let currentCategory = "همه";
+const SUPABASE_URL = "https://wkihlqkasiikaunlmykf.supabase.co";
+const SUPABASE_KEY = "sb_publishable_ZHmXzLSUnyR0zrzBTMszXg_Hm3qJ7mk";
+const supabaseClient = window.supabase.createClient(SUPABASE_URL, SUPABASE_KEY);
 
-function getUser(){
-  try{return JSON.parse(localStorage.getItem(USER_KEY))}catch(e){return null}
-}
-function saveUser(user){
-  try{
-    localStorage.setItem(USER_KEY,JSON.stringify(user));
-    return true;
-  }catch(e){
-    alert("فضای ذخیره‌سازی کافی نیست. لطفاً عکس کوچک‌تری انتخاب کن.");
-    return false;
-  }
-}
-function getFavorites(){
-  try{return JSON.parse(localStorage.getItem(FAV_KEY))||[]}catch(e){return []}
-}
+let currentCategory = "همه";
+let currentUser = null;
+let profileData = null;
+let favoriteNames = [];
+let mangaIds = {};
+
 function showPage(id){
   document.querySelectorAll(".page").forEach(p=>p.classList.remove("active"));
   document.getElementById(id).classList.add("active");
   window.scrollTo(0,0);
 }
-function showHome(){showPage("homePage")}
+function showHome(){showPage("homePage");filterManga()}
 function showSubscription(){showPage("subscriptionPage")}
-
+function setMessage(id,message){document.getElementById(id).textContent=message}
 function updateHeader(){
-  const loggedIn=!!getUser();
+  const loggedIn=!!currentUser;
   document.getElementById("headerAuth").style.display=loggedIn?"none":"block";
   document.getElementById("headerProfile").style.display=loggedIn?"block":"none";
 }
 function showAuth(){
-  if(getUser()){showProfile();return}
+  if(currentUser){showProfile();return}
   showPage("authPage");
   setAuthMode("register");
 }
 function setAuthMode(mode){
   document.getElementById("registerForm").style.display=mode==="register"?"block":"none";
   document.getElementById("loginForm").style.display=mode==="login"?"block":"none";
-  document.getElementById("authMessage").textContent="";
+  setMessage("authMessage","");
 }
-document.getElementById("registerForm").addEventListener("submit",function(e){
+function friendlyError(error){
+  const msg=error?.message||"خطای ناشناخته";
+  if(msg.toLowerCase().includes("invalid login"))return "ایمیل یا رمز عبور اشتباه است.";
+  if(msg.toLowerCase().includes("already registered"))return "این ایمیل قبلاً ثبت‌نام شده است.";
+  if(msg.toLowerCase().includes("password"))return "رمز عبور باید حداقل ۸ کاراکتر باشد.";
+  return "خطا: "+msg;
+}
+
+document.getElementById("registerForm").addEventListener("submit",async function(e){
   e.preventDefault();
-  const user={
-    name:document.getElementById("regName").value.trim(),
-    nick:document.getElementById("regNick").value.trim(),
-    phone:document.getElementById("regPhone").value.trim(),
-    email:document.getElementById("regEmail").value.trim(),
-    photo:""
+  const button=document.getElementById("registerButton");
+  button.disabled=true;
+  setMessage("authMessage","در حال ساخت حساب...");
+  const name=document.getElementById("regName").value.trim();
+  const nickname=document.getElementById("regNick").value.trim();
+  const phone=document.getElementById("regPhone").value.trim();
+  const email=document.getElementById("regEmail").value.trim();
+  const password=document.getElementById("regPassword").value;
+
+  try{
+    const {data,error}=await supabaseClient.auth.signUp({
+      email,password,
+      options:{data:{name,nickname,phone}}
+    });
+    if(error)throw error;
+
+    if(data.session){
+      await loadAccount(data.user);
+      setMessage("authMessage","حساب ساخته شد! خوش اومدی 💜");
+      showProfile();
+    }else{
+      setMessage("authMessage","ثبت‌نام انجام شد. اگر تأیید ایمیل فعال است، ایمیلت را بررسی کن و بعد از تأیید از بخش ورود وارد شو.");
+      setAuthMode("login");
+    }
+  }catch(error){
+    setMessage("authMessage",friendlyError(error));
+  }finally{button.disabled=false}
+});
+
+document.getElementById("loginForm").addEventListener("submit",async function(e){
+  e.preventDefault();
+  const button=document.getElementById("loginButton");
+  button.disabled=true;
+  setMessage("authMessage","در حال ورود...");
+  try{
+    const {data,error}=await supabaseClient.auth.signInWithPassword({
+      email:document.getElementById("loginEmail").value.trim(),
+      password:document.getElementById("loginPassword").value
+    });
+    if(error)throw error;
+    await loadAccount(data.user);
+    showProfile();
+  }catch(error){
+    setMessage("authMessage",friendlyError(error));
+  }finally{button.disabled=false}
+});
+
+async function loadAccount(user){
+  currentUser=user;
+  const {data,error}=await supabaseClient
+    .from("profiles")
+    .select("*")
+    .eq("id",user.id)
+    .maybeSingle();
+  if(error)throw error;
+  profileData=data||{
+    id:user.id,
+    name:user.user_metadata?.name||"",
+    nickname:user.user_metadata?.nickname||"",
+    phone:user.user_metadata?.phone||"",
+    subscription_status:"none"
   };
-  if(!user.name||!user.nick||!user.phone||!user.email)return;
-  if(saveUser(user)){
-    updateHeader();
-    renderProfile();
-    showProfile();
-  }
-});
-document.getElementById("loginForm").addEventListener("submit",function(e){
-  e.preventDefault();
-  const user=getUser();
-  const phone=document.getElementById("loginPhone").value.trim();
-  const email=document.getElementById("loginEmail").value.trim();
-  if(user&&user.phone===phone&&user.email.toLowerCase()===email.toLowerCase()){
-    document.getElementById("authMessage").textContent="";
-    updateHeader();
-    renderProfile();
-    showProfile();
-  }else{
-    document.getElementById("authMessage").textContent="اطلاعات با حساب آزمایشی ذخیره‌شده مطابقت ندارد.";
-  }
-});
+  await loadFavorites();
+  updateHeader();
+  renderProfile();
+}
+
+async function loadFavorites(){
+  favoriteNames=[];
+  mangaIds={};
+  const {data:mangas,error:mangaError}=await supabaseClient.from("manga").select("id,title");
+  if(mangaError)throw mangaError;
+  (mangas||[]).forEach(m=>{mangaIds[m.title]=m.id});
+
+  if(!currentUser)return;
+  const {data,error}=await supabaseClient
+    .from("favorites")
+    .select("manga_id,manga(title)")
+    .eq("user_id",currentUser.id);
+  if(error)throw error;
+  favoriteNames=(data||[]).map(row=>row.manga?.title).filter(Boolean);
+  updateFavoriteButtons();
+}
+
 function showProfile(){
-  const user=getUser();
-  if(!user){showAuth();return}
+  if(!currentUser){showAuth();return}
   renderProfile();
   showPage("profilePage");
 }
-function goProfile(){getUser()?showProfile():showAuth()}
+function goProfile(){currentUser?showProfile():showAuth()}
+
 function renderProfile(){
-  const user=getUser();
-  if(!user)return;
-  document.getElementById("profileNick").textContent=user.nick;
-  document.getElementById("showName").textContent=user.name;
-  document.getElementById("showNick").textContent=user.nick;
-  document.getElementById("showPhone").textContent=user.phone;
-  document.getElementById("showEmail").textContent=user.email;
-  document.getElementById("profileAvatar").src=user.photo||"";
-  document.getElementById("profileAvatar").style.visibility=user.photo?"visible":"hidden";
-  const favs=getFavorites();
+  if(!currentUser||!profileData)return;
+  const meta=currentUser.user_metadata||{};
+  const name=profileData.name||meta.name||"";
+  const nick=profileData.nickname||meta.nickname||"";
+  document.getElementById("profileNick").textContent=nick||"پروفایل من";
+  document.getElementById("showName").textContent=name;
+  document.getElementById("showNick").textContent=nick;
+  document.getElementById("showPhone").textContent=profileData.phone||meta.phone||"ثبت نشده";
+  document.getElementById("showEmail").textContent=currentUser.email||"";
+  document.getElementById("showSubscription").textContent=
+    profileData.subscription_status==="active"?"فعال":"بدون اشتراک";
+
+  const photo=localStorage.getItem("pashmakPhoto_"+currentUser.id)||"";
+  const avatar=document.getElementById("profileAvatar");
+  avatar.src=photo;
+  avatar.style.visibility=photo?"visible":"hidden";
+
   const area=document.getElementById("profileFavorites");
-  area.innerHTML=favs.length?favs.map(name=>"<div class='info'>💜 "+escapeHTML(name)+"</div>").join(""):"هنوز مانگایی اضافه نکردی.";
+  area.innerHTML=favoriteNames.length
+    ?favoriteNames.map(n=>"<div class='info'>💜 "+escapeHTML(n)+"</div>").join("")
+    :"هنوز مانگایی اضافه نکردی.";
+  updateFavoriteButtons();
 }
 function escapeHTML(value){
   return String(value).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 }
+
 function showEdit(){
-  const u=getUser();if(!u)return;
-  document.getElementById("editName").value=u.name;
-  document.getElementById("editNick").value=u.nick;
-  document.getElementById("editPhone").value=u.phone;
-  document.getElementById("editEmail").value=u.email;
+  if(!profileData)return;
+  document.getElementById("editName").value=profileData.name||"";
+  document.getElementById("editNick").value=profileData.nickname||"";
+  document.getElementById("editPhone").value=profileData.phone||"";
   document.getElementById("editArea").style.display="block";
 }
 function hideEdit(){document.getElementById("editArea").style.display="none"}
-function saveEdit(){
-  const u=getUser();if(!u)return;
-  u.name=document.getElementById("editName").value.trim();
-  u.nick=document.getElementById("editNick").value.trim();
-  u.phone=document.getElementById("editPhone").value.trim();
-  u.email=document.getElementById("editEmail").value.trim();
-  if(!u.name||!u.nick||!u.phone||!u.email){alert("همه فیلدها را کامل کن.");return}
-  if(saveUser(u)){renderProfile();hideEdit();alert("اطلاعات آزمایشی ذخیره شد.");}
+
+async function saveEdit(){
+  if(!currentUser)return;
+  const name=document.getElementById("editName").value.trim();
+  const nickname=document.getElementById("editNick").value.trim();
+  const phone=document.getElementById("editPhone").value.trim();
+  if(!name||!nickname||!phone){setMessage("profileMessage","همه فیلدها را کامل کن.");return}
+
+  setMessage("profileMessage","در حال ذخیره...");
+  const {data,error}=await supabaseClient.from("profiles")
+    .update({name,nickname,phone})
+    .eq("id",currentUser.id)
+    .select()
+    .single();
+  if(error){
+    setMessage("profileMessage","ذخیره نشد: "+error.message);
+    return;
+  }
+  profileData=data;
+  renderProfile();
+  hideEdit();
+  setMessage("profileMessage","اطلاعات ذخیره شد 💜");
 }
+
 document.getElementById("photoInput").addEventListener("change",function(e){
-  const file=e.target.files[0];if(!file)return;
+  const file=e.target.files[0];
+  if(!file||!currentUser)return;
   if(!file.type.startsWith("image/")){alert("لطفاً یک عکس انتخاب کن.");return}
   if(file.size>2*1024*1024){alert("حجم عکس باید کمتر از ۲ مگابایت باشد.");return}
   const reader=new FileReader();
   reader.onload=function(){
-    const u=getUser();if(!u)return;
-    u.photo=reader.result;
-    if(saveUser(u))renderProfile();
+    try{
+      localStorage.setItem("pashmakPhoto_"+currentUser.id,reader.result);
+      renderProfile();
+    }catch(error){alert("فضای ذخیره‌سازی کافی نیست. عکس کوچک‌تری انتخاب کن.")}
   };
   reader.readAsDataURL(file);
   e.target.value="";
 });
 function deletePhoto(){
-  const u=getUser();if(!u)return;
-  u.photo="";
-  if(saveUser(u))renderProfile();
-}
-function logout(){
-  localStorage.removeItem(USER_KEY);
-  updateHeader();
-  showHome();
-}
-function toggleFavorite(name){
-  let favs=getFavorites();
-  if(favs.includes(name))favs=favs.filter(x=>x!==name);
-  else favs.push(name);
-  localStorage.setItem(FAV_KEY,JSON.stringify(favs));
-  updateFavoriteButtons();
+  if(!currentUser)return;
+  localStorage.removeItem("pashmakPhoto_"+currentUser.id);
   renderProfile();
 }
+
+async function logout(){
+  const {error}=await supabaseClient.auth.signOut();
+  if(error){alert("خروج انجام نشد: "+error.message);return}
+  currentUser=null;
+  profileData=null;
+  favoriteNames=[];
+  updateHeader();
+  updateFavoriteButtons();
+  showHome();
+}
+
+async function toggleFavorite(name){
+  if(!currentUser){showAuth();setMessage("authMessage","برای ذخیره علاقه‌مندی اول وارد حساب شو.");return}
+  const id=mangaIds[name];
+  if(!id){alert("این مانگا در دیتابیس پیدا نشد.");return}
+
+  const exists=favoriteNames.includes(name);
+  let result;
+  if(exists){
+    result=await supabaseClient.from("favorites").delete()
+      .eq("user_id",currentUser.id).eq("manga_id",id);
+  }else{
+    result=await supabaseClient.from("favorites").insert({
+      user_id:currentUser.id,manga_id:id
+    });
+  }
+  if(result.error){alert("ذخیره علاقه‌مندی انجام نشد: "+result.error.message);return}
+  await loadFavorites();
+  renderProfile();
+}
+
 function updateFavoriteButtons(){
-  const favs=getFavorites();
   document.querySelectorAll(".card").forEach(card=>{
     const name=card.dataset.name;
     const btn=card.querySelector(".favorite");
-    btn.textContent=favs.includes(name)?"♥ ذخیره شده":"♡ علاقه‌مندی";
+    btn.textContent=favoriteNames.includes(name)?"♥ ذخیره شده":"♡ علاقه‌مندی";
   });
 }
 function showFavorites(){
@@ -374,7 +459,7 @@ function showFavorites(){
   document.getElementById("searchBox").value="";
   currentCategory="همه";
   document.querySelectorAll(".card").forEach(card=>{
-    card.style.display=getFavorites().includes(card.dataset.name)?"block":"none";
+    card.style.display=favoriteNames.includes(card.dataset.name)?"block":"none";
   });
   document.getElementById("mangaList").scrollIntoView();
 }
@@ -383,15 +468,35 @@ function filterCategory(category){
   filterManga();
 }
 function filterManga(){
-  const query=document.getElementById("searchBox").value.trim().toLowerCase();
+  const box=document.getElementById("searchBox");
+  if(!box)return;
+  const query=box.value.trim().toLowerCase();
   document.querySelectorAll(".card").forEach(card=>{
     const name=card.dataset.name.toLowerCase();
     const category=card.dataset.category;
     card.style.display=(name.includes(query)&&(currentCategory==="همه"||category===currentCategory))?"block":"none";
   });
 }
-updateHeader();
-updateFavoriteButtons();
+
+async function initialize(){
+  const {data,error}=await supabaseClient.auth.getSession();
+  if(error){console.error(error);return}
+  if(data.session){
+    try{await loadAccount(data.session.user)}
+    catch(e){console.error(e);setMessage("profileMessage","بارگذاری پروفایل با خطا روبه‌رو شد: "+e.message)}
+  }else{
+    currentUser=null;
+    updateHeader();
+    updateFavoriteButtons();
+  }
+}
+supabaseClient.auth.onAuthStateChange((event,session)=>{
+  if(event==="SIGNED_OUT"){
+    currentUser=null;profileData=null;favoriteNames=[];
+    updateHeader();updateFavoriteButtons();
+  }
+});
+initialize();
 </script>
 </body>
 </html>
