@@ -1130,7 +1130,110 @@ async function refreshAdminPanel(){
   await loadSubscriptionRequests();
   setMessage("adminMessage","اطلاعات پنل بارگذاری شد.");
 }
+async function loadSubscriptionRequests(){
+  const area=document.getElementById("subscriptionRequestsList");
+  if(!area)return;
 
+  if(!["owner","admin"].includes(currentRole)){
+    area.textContent="فقط مالک یا ادمین می‌تواند درخواست‌ها را ببیند.";
+    return;
+  }
+
+  area.textContent="در حال بارگذاری درخواست‌ها...";
+
+  const {data,error}=await supabaseClient
+    .from("subscription_requests")
+    .select("id,user_id,plan_name,plan_price,receipt_path,description,status,created_at")
+    .order("created_at",{ascending:false});
+
+  if(error){
+    area.textContent="خطا در دریافت درخواست‌ها: "+error.message;
+    return;
+  }
+
+  if(!data || !data.length){
+    area.textContent="هنوز درخواست پرداختی ثبت نشده است.";
+    return;
+  }
+
+  const userIds=[...new Set(data.map(r=>r.user_id).filter(Boolean))];
+  const profiles={};
+
+  if(userIds.length){
+    const {data:users}=await supabaseClient
+      .from("profiles")
+      .select("id,name,nickname")
+      .in("id",userIds);
+
+    (users||[]).forEach(u=>profiles[u.id]=u);
+  }
+
+  const cards=await Promise.all(data.map(async req=>{
+    let receiptUrl="";
+
+    if(req.receipt_path){
+      const {data:signed,error:signedError}=await supabaseClient
+        .storage.from("payment-receipts")
+        .createSignedUrl(req.receipt_path,300);
+
+      if(!signedError)receiptUrl=signed?.signedUrl||"";
+    }
+
+    const user=profiles[req.user_id]||{};
+    const userName=user.nickname||user.name||"نام ثبت‌نشده";
+    const statusText={
+      pending:"در انتظار بررسی",
+      approved:"تأیید شده",
+      rejected:"رد شده"
+    }[req.status]||req.status||"نامشخص";
+
+    return `
+      <div class="admin-item">
+        <h3>${escapeHTML(req.plan_name||"اشتراک")}</h3>
+        <p>مبلغ: ${Number(req.plan_price||0).toLocaleString("fa-IR")} تومان</p>
+        <p>نام کاربر: ${escapeHTML(userName)}</p>
+        <p>شناسه کاربر: ${escapeHTML(req.user_id)}</p>
+        <p>تاریخ: ${req.created_at?new Date(req.created_at).toLocaleString("fa-IR"):"نامشخص"}</p>
+        <p>وضعیت: ${escapeHTML(statusText)}</p>
+        <p>توضیحات: ${escapeHTML(req.description||"بدون توضیحات")}</p>
+        ${
+          receiptUrl
+          ? `<p><a href="${receiptUrl}" target="_blank" rel="noopener">مشاهده عکس رسید</a></p>`
+          : "<p>امکان نمایش رسید وجود ندارد.</p>"
+        }
+        ${
+          req.status==="pending"
+          ? `
+            <button class="btn" onclick="updateSubscriptionRequest(${Number(req.id)},'approved')">تأیید پرداخت</button>
+            <button class="secondary" onclick="updateSubscriptionRequest(${Number(req.id)},'rejected')">رد پرداخت</button>
+          `
+          : ""
+        }
+      </div>
+    `;
+  }));
+
+  area.innerHTML=cards.join("");
+}
+
+async function updateSubscriptionRequest(id,status){
+  if(!["approved","rejected"].includes(status))return;
+
+  if(!confirm(status==="approved"?"این پرداخت تأیید شود؟":"این درخواست رد شود؟"))return;
+
+  const {error}=await supabaseClient
+    .from("subscription_requests")
+    .update({status:status})
+    .eq("id",id);
+
+  if(error){
+    alert("خطا در تغییر وضعیت: "+error.message);
+    return;
+  }
+
+  alert("وضعیت درخواست تغییر کرد.");
+  await loadSubscriptionRequests();
+        }
 async function loadAdminMangas(){
   const {data,error}=await supabaseClient.from("manga")
     .select("id,title,description,cover_url,category").order("id",{ascending:false});
