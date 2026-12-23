@@ -1429,7 +1429,108 @@ async function saveChapter(){
   await loadChapters();
   setMessage("adminMessage","فصل با موفقیت ذخیره شد 💜");
 }
+function chooseChapterForPages(chapterId){
+  const select = document.getElementById("selectedPageChapter");
+  if (!select) return;
+  select.value = String(chapterId);
+  setMessage("chapterPageMessage", "فصل برای آپلود انتخاب شد.");
+}
 
+async function uploadChapterPages(){
+  if (!canManage()) return;
+
+  const chapterId = document.getElementById("selectedPageChapter").value;
+  const files = Array.from(document.getElementById("chapterPageFiles").files);
+  const urls = document.getElementById("chapterPageUrls").value
+    .split("\n").map(x => x.trim()).filter(Boolean);
+
+  if (!chapterId) {
+    setMessage("chapterPageMessage", "اول یک فصل انتخاب کن.");
+    return;
+  }
+
+  if (!files.length && !urls.length) {
+    setMessage("chapterPageMessage", "عکس یا لینک عکس انتخاب کن.");
+    return;
+  }
+
+  setMessage("chapterPageMessage", "در حال ثبت صفحات...");
+
+  const { data: oldPages, error: readError } = await supabaseClient
+    .from("chapter_pages")
+    .select("page_number")
+    .eq("chapter_id", Number(chapterId))
+    .order("page_number", { ascending: false })
+    .limit(1);
+
+  if (readError) {
+    setMessage("chapterPageMessage", "خطا: " + readError.message);
+    return;
+  }
+
+  let pageNumber = (oldPages?.[0]?.page_number || 0) + 1;
+
+  for (const file of files) {
+    if (!["image/jpeg", "image/png", "image/webp"].includes(file.type) || file.size > 5 * 1024 * 1024) {
+      setMessage("chapterPageMessage", "فرمت عکس باید JPG، PNG یا WebP و حداکثر ۵ مگابایت باشد.");
+      return;
+    }
+
+    const ext = file.type === "image/png" ? "png" :
+                file.type === "image/webp" ? "webp" : "jpg";
+    const path = `${chapterId}/${Date.now()}_${pageNumber}.${ext}`;
+
+    const { error: uploadError } = await supabaseClient.storage
+      .from("manga-pages").upload(path, file);
+
+    if (uploadError) {
+      setMessage("خطای آپلود: " + uploadError.message);
+      return;
+    }
+
+    const { data: publicData } = supabaseClient.storage
+      .from("manga-pages").getPublicUrl(path);
+
+    const { error: insertError } = await supabaseClient
+      .from("chapter_pages")
+      .insert({
+        chapter_id: Number(chapterId),
+        page_number: pageNumber,
+        image_url: publicData.publicUrl
+      });
+
+    if (insertError) {
+      setMessage("خطای ثبت صفحه: " + insertError.message);
+      return;
+    }
+
+    pageNumber++;
+  }
+
+  for (const url of urls) {
+    if (!/^https?:\/\//i.test(url)) {
+      setMessage("یکی از لینک‌ها معتبر نیست.");
+      return;
+    }
+
+    const { error } = await supabaseClient.from("chapter_pages").insert({
+      chapter_id: Number(chapterId),
+      page_number: pageNumber,
+      image_url: url
+    });
+
+    if (error) {
+      setMessage("خطای ثبت لینک: " + error.message);
+      return;
+    }
+
+    pageNumber++;
+  }
+
+  document.getElementById("chapterPageFiles").value = "";
+  document.getElementById("chapterPageUrls").value = "";
+  setMessage("chapterPageMessage", "همه صفحات با موفقیت ثبت شدند.");
+}
 async function deleteChapter(id){
   if(!canDelete())return;
   if(!confirm("این فصل حذف شود؟"))return;
