@@ -1863,7 +1863,8 @@ const subscriptionCard = document.getElementById("profileSubscription");
 function renderProfile(){
   if(!currentUser||!profileData)return;
   loadPashmakTheme();
-  const meta=currentUser.user_metadata||{};
+loadProfileFrame();
+const meta=currentUser.user_metadata||{};
   const name=profileData.name||meta.name||"";
   const nick=profileData.nickname||meta.nickname||"";
   document.getElementById("profileNick").textContent=nick||"پروفایل من";
