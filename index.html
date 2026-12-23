@@ -554,7 +554,63 @@ body[data-pashmak-theme="sakura"] .sakura-petals {
     display: none;
   }
 }
+/* فریم های پیکسلی پروفایل */
 
+.frame-fire {
+  background:
+    repeating-conic-gradient(#ffb000 0 25%, #b52b16 0 50%)
+    0 0 / 12px 12px !important;
+  border: 2px solid #ff7b00 !important;
+  color: #fff !important;
+  animation: fireGlow 1s infinite alternate;
+}
+
+.frame-water {
+  background:
+    repeating-conic-gradient(#38d9ff 0 25%, #0755a8 0 50%)
+    0 0 / 12px 12px !important;
+  border: 2px solid #48dfff !important;
+  color: white !important;
+  animation: waterMove 2s linear infinite;
+}
+
+.frame-smoke {
+  background:
+    repeating-conic-gradient(#d8a1ff 0 25%, #54218a 0 50%)
+    0 0 / 12px 12px !important;
+  border: 2px solid #d59aff !important;
+  color: white !important;
+  animation: smokeGlow 2s infinite alternate;
+}
+
+.frame-meteor {
+  background:
+    repeating-conic-gradient(#ffcf70 0 25%, #39205f 0 50%)
+    0 0 / 12px 12px !important;
+  border: 2px solid #ffc66e !important;
+  color: white !important;
+  animation: meteorMove 1.5s linear infinite;
+}
+
+@keyframes fireGlow {
+  from { box-shadow: 0 0 5px #ff5a00; }
+  to { box-shadow: 0 0 20px #ffb000; }
+}
+
+@keyframes waterMove {
+  from { background-position: 0 0; }
+  to { background-position: 24px 12px; }
+}
+
+@keyframes smokeGlow {
+  from { box-shadow: 0 0 5px #873bcb; }
+  to { box-shadow: 0 0 20px #d8a1ff; }
+}
+
+@keyframes meteorMove {
+  from { background-position: 0 0; }
+  to { background-position: 24px 24px; }
+}
 </style>
 </head>
 <body>
