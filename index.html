@@ -1274,7 +1274,7 @@ if (badges) {
   document.getElementById("showEmail").textContent=currentUser.email||"";
   document.getElementById("showSubscription").textContent=
     profileData.subscription_status==="active"?"فعال":"بدون اشتراک";
-
+loadSubscriptionBadge();
   const photo=localStorage.getItem("pashmakPhoto_"+currentUser.id)||"";
   const avatar=document.getElementById("profileAvatar");
   avatar.src=photo;
