@@ -1377,6 +1377,13 @@ if (badges) {
       ? '<span class="role-badge">🛡️ مدیر سایت</span>'
       : "";
 }
+  document.getElementById("profileFavoriteCount").textContent =
+    favoriteNames.length.toLocaleString("fa-IR");
+
+  document.getElementById("profileRole").textContent =
+    currentRole === "owner" ? "مالک" :
+    currentRole === "admin" ? "مدیر" :
+    currentRole === "editor" ? "ویرایشگر" : "کاربر";
   document.getElementById("showName").textContent=name;
   document.getElementById("showNick").textContent=nick;
   document.getElementById("showPhone").textContent=profileData.phone||meta.phone||"ثبت نشده";
