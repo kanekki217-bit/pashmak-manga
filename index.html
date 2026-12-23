@@ -738,6 +738,7 @@ async function savePreferredGenres(){
 }
 
 function renderRecommendedManga(){
+function renderRecommendedManga(){
   const section=document.getElementById("recommendationSection");
   const container=document.getElementById("recommendedCards");
 
@@ -751,9 +752,17 @@ function renderRecommendedManga(){
     return;
   }
 
+  const addedManga=new Set();
+
   genres.forEach(genre=>{
-    const manga=publicMangaData.find(m=>m.category===genre);
+    const manga=publicMangaData.find(m=>{
+      const categories=(m.category||"سایر")
+        .split(",").map(x=>x.trim());
+      return categories.includes(genre)&&!addedManga.has(m.id);
+    });
+
     if(!manga)return;
+    addedManga.add(manga.id);
 
     const card=document.createElement("article");
     card.className="card";
