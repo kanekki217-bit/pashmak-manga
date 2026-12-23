@@ -388,14 +388,73 @@ body[data-pashmak-theme="sakura"] .bottom button {
 <section id="subscriptionPage" class="page">
   <div class="profile-box">
     <h2>💜 اشتراک پشمک مانگا</h2>
-    <p class="notice" style="text-align:center">مدت اشتراک مورد نظرت رو انتخاب کن.</p>
+    <p class="notice" style="text-align:center">
+      اشتراک مورد نظرت رو انتخاب کن.
+    </p>
+
     <div class="subscription-options">
-      <div class="subscription-option"><h3>اشتراک یک ماهه</h3><div class="subscription-price">۴۰ هزار تومان</div></div>
-      <div class="subscription-option"><h3>اشتراک دو ماهه</h3><div class="subscription-price">۷۵ هزار تومان</div></div>
-      <div class="subscription-option"><h3>اشتراک سه ماهه</h3><div class="subscription-price">۱۱۰ هزار تومان</div></div>
+      <div class="subscription-option">
+        <h3>اشتراک ۱ ماهه</h3>
+        <div class="subscription-price">۲۰٬۰۰۰ تومان</div>
+        <button class="btn" onclick="selectSubscription('۱ ماهه',20000)">
+          انتخاب اشتراک
+        </button>
+      </div>
+
+      <div class="subscription-option">
+        <h3>اشتراک ۳ ماهه</h3>
+        <div class="subscription-price">۵۰٬۰۰۰ تومان</div>
+        <button class="btn" onclick="selectSubscription('۳ ماهه',50000)">
+          انتخاب اشتراک
+        </button>
+      </div>
+
+      <div class="subscription-option">
+        <h3>اشتراک ۶ ماهه</h3>
+        <div class="subscription-price">۹۰٬۰۰۰ تومان</div>
+        <button class="btn" onclick="selectSubscription('۶ ماهه',90000)">
+          انتخاب اشتراک
+        </button>
+      </div>
     </div>
-    <p class="notice">این قیمت‌ها فعلاً نمایشی هستند و پرداخت یا فعال‌سازی اشتراک انجام نمی‌شود.</p>
-    <button class="secondary" style="width:100%;margin-top:20px" onclick="showHome()">بازگشت به صفحه اصلی</button>
+
+    <button class="secondary" style="width:100%;margin-top:20px"
+      onclick="showHome()">بازگشت به صفحه اصلی</button>
+  </div>
+</section>
+
+<section id="paymentPage" class="page">
+  <div class="profile-box">
+    <h2>💳 پرداخت اشتراک</h2>
+    <h3 id="selectedPlanName"></h3>
+    <div class="subscription-price" id="selectedPlanPrice"></div>
+
+    <p>شماره کارت جهت پرداخت:</p>
+    <div class="subscription-option">
+      <strong dir="ltr">6219 8619 5439 2121</strong>
+    </div>
+
+    <label>عکس رسید پرداخت را بارگذاری کنید:</label>
+    <input id="paymentReceipt" type="file"
+      accept="image/jpeg,image/png,image/webp">
+
+    <p class="notice">
+      ادمین به‌زودی رسید شما را بررسی خواهد کرد.
+    </p>
+
+    <label for="paymentDescription">توضیحات اختیاری:</label>
+    <textarea id="paymentDescription"
+      placeholder="اگر توضیحی برای ادمین داری اینجا بنویس..."></textarea>
+
+    <button class="btn" style="width:100%;margin-top:15px"
+      onclick="submitSubscriptionRequest()">
+      ارسال درخواست پرداخت
+    </button>
+
+    <p id="paymentMessage" class="message"></p>
+
+    <button class="secondary" style="width:100%;margin-top:10px"
+      onclick="showSubscription()">بازگشت</button>
   </div>
 </section>
 
