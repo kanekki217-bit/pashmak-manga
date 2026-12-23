@@ -1383,17 +1383,6 @@ function renderAdminChapters(){
     "</div>"
   ).join("");
 }
-  const area=document.getElementById("adminChapterList");
-  if(!adminChapters.length){area.innerHTML="<p class='empty'>هنوز فصلی ثبت نشده است.</p>";return}
-  area.innerHTML=adminChapters.map(c=>
-    "<div class='admin-item'>"+
-    "<strong>فصل "+escapeHTML(c.chapter_number)+" : "+escapeHTML(c.title)+"</strong>"+
-    (c.content_url?"<p class='small'>لینک محتوا ثبت شده است.</p>":"")+
-    "<button class='secondary' onclick='editChapter("+c.id+")'>ویرایش</button>"+
-    (canDelete()?"<button class='danger' onclick='deleteChapter("+c.id+")'>حذف</button>":"")+
-    "</div>"
-  ).join("");
-}
 
 function resetChapterForm(){
   document.getElementById("editChapterId").value="";
