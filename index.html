@@ -1354,7 +1354,19 @@ async function loadSubscriptionBadge(){
 
   document.getElementById("showSubscription").textContent =
     active ? "فعال" : "بدون اشتراک";
+const subscriptionCard = document.getElementById("profileSubscription");
 
+  if (active) {
+    const remainingMs = new Date(data.expires_at) - new Date();
+    const remainingDays = Math.ceil(
+      remainingMs / (1000 * 60 * 60 * 24)
+    );
+
+    subscriptionCard.textContent =
+      remainingDays + " روز باقی‌مانده 💎";
+  } else {
+    subscriptionCard.textContent = "بدون اشتراک";
+  }
   if (active) {
     badges.innerHTML +=
       ' <span class="role-badge">💎 اشتراک‌دار</span>';
