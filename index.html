@@ -496,12 +496,27 @@ body[data-pashmak-theme="sakura"] .bottom button {
 
 <section id="profilePage" class="page">
   <div class="profile-box">
-    <div class="profile-top">
-      <img id="profileAvatar" class="avatar" alt="عکس پروفایل">
-      <h2 id="profileNick">پروفایل من</h2>
-      <div id="profileBadges"></div>
-      <button class="secondary" onclick="document.getElementById('photoInput').click()">انتخاب عکس از گالری</button>
-      <input id="photoInput" type="file" accept="image/*">
+    <div class="profile-hero">
+  <div class="profile-banner"></div>
+
+  <div class="profile-avatar-frame">
+    <img id="profileAvatar" class="avatar" alt="عکس پروفایل">
+  </div>
+
+  <h2 id="profileNick" class="profile-user-name">پروفایل من</h2>
+
+  <p class="profile-user-meta">
+    ✨ عضو خانواده پشمک مانگا
+  </p>
+
+  <div id="profileBadges"></div>
+
+  <button class="secondary"
+    onclick="document.getElementById('photoInput').click()">
+    📷 تغییر عکس پروفایل
+  </button>
+
+  <input id="photoInput" type="file" accept="image/*">
     </div>
 
     <h3 class="section-title">اطلاعات حساب</h3>
