@@ -1600,7 +1600,10 @@ async function saveManga(){
     setMessage("adminMessage","عنوان مانگا را وارد کن.");
     return;
   }
-
+if(!category){
+  setMessage("adminMessage","حداقل یک ژانر انتخاب کن.");
+  return;
+}
   if(file && (!["image/jpeg","image/png","image/webp"].includes(file.type) || file.size > 5*1024*1024)){
     setMessage("adminMessage","عکس باید JPG، PNG یا WebP و حداکثر ۵ مگابایت باشد.");
     return;
