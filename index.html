@@ -909,6 +909,8 @@ async function loadPublicManga(){
   const {data,error}=await supabaseClient.from("manga")
     .select("id,title,description,cover_url,category").order("id",{ascending:false});
   if(error){console.error("خطا در دریافت مانگاها:",error);return}
+  publicMangaData=data||[];
+renderRecommendedManga();
   if(!data||!data.length)return;
 
   const container=document.getElementById("mangaCards");
