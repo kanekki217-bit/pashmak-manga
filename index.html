@@ -280,7 +280,27 @@ body[data-pashmak-theme="sakura"] .bottom button {
     </article>
   </div>
 </section>
+<section id="genrePage" class="page">
+  <div class="genre-box">
+    <h2 class="section-title">چه ژانرهایی از مانگا رو دوست داری؟ 💜</h2>
+    <p>حداکثر ۷ ژانر انتخاب کن.</p>
 
+    <div class="genre-grid">
+      <label class="genre-option"><input type="checkbox" class="genre-check" value="فانتزی" onchange="updateGenreSelection()"> فانتزی ✨</label>
+      <label class="genre-option"><input type="checkbox" class="genre-check" value="ترسناک" onchange="updateGenreSelection()"> ترسناک 👻</label>
+      <label class="genre-option"><input type="checkbox" class="genre-check" value="ماجراجویی" onchange="updateGenreSelection()"> ماجراجویی 🧭</label>
+      <label class="genre-option"><input type="checkbox" class="genre-check" value="خشن" onchange="updateGenreSelection()"> خشن</label>
+      <label class="genre-option"><input type="checkbox" class="genre-check" value="اکشن" onchange="updateGenreSelection()"> اکشن ⚡</label>
+      <label class="genre-option"><input type="checkbox" class="genre-check" value="کمدی" onchange="updateGenreSelection()"> کمدی 😂</label>
+      <label class="genre-option"><input type="checkbox" class="genre-check" value="معمایی" onchange="updateGenreSelection()"> معمایی 🔎</label>
+      <label class="genre-option"><input type="checkbox" class="genre-check" value="علمی‌تخیلی" onchange="updateGenreSelection()"> علمی‌تخیلی 🚀</label>
+    </div>
+
+    <p class="genre-count" id="genreCount">۰ از ۷ ژانر انتخاب شده</p>
+    <button class="btn" onclick="savePreferredGenres()">تمام 💜</button>
+    <p id="genreMessage"></p>
+  </div>
+</section>
 <section id="authPage" class="page">
   <div class="auth-box">
     <h2>ورود / ثبت‌نام 💜</h2>
