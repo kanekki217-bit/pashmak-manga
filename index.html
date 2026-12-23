@@ -1127,6 +1127,7 @@ async function refreshAdminPanel(){
   document.getElementById("adminUsersSection").style.display=isOwner()?"block":"none";
   await loadAdminMangas();
   if(isOwner())await loadAdminUsers();
+  await loadSubscriptionRequests();
   setMessage("adminMessage","اطلاعات پنل بارگذاری شد.");
 }
 
