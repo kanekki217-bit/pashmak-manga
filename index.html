@@ -509,7 +509,12 @@ body[data-pashmak-theme="sakura"] .bottom button {
       <input type="hidden" id="editMangaId">
       <input id="adminMangaTitle" placeholder="عنوان مانگا">
       <textarea id="adminMangaDescription" placeholder="توضیحات مانگا"></textarea>
-      <input id="adminMangaCover" placeholder="لینک تصویر جلد (اختیاری)">
+      <label for="adminMangaCover">انتخاب عکس جلد مانگا از گالری:</label>
+<input
+  id="adminMangaCover"
+  type="file"
+  accept="image/jpeg,image/png,image/webp"
+>
       <select id="adminMangaCategory">
         <option value="اکشن">اکشن</option>
         <option value="فانتزی">فانتزی</option>
