@@ -289,6 +289,45 @@ body[data-pashmak-theme="sakura"] .bottom button {
     </article>
   </div>
 </section>
+  <section id="mangaDetailPage" class="page">
+  <div class="profile-box">
+
+    <button class="secondary" onclick="showHome()">
+      ← بازگشت به مانگاها
+    </button>
+
+    <h2 id="detailMangaTitle" class="section-title">
+      عنوان مانگا
+    </h2>
+
+    <img
+      id="detailMangaCover"
+      src=""
+      alt="جلد مانگا"
+      style="width:100%;max-width:260px;max-height:350px;object-fit:cover;border-radius:15px;display:none"
+    >
+
+    <div class="info">
+      <strong>ژانر:</strong>
+      <span id="detailMangaCategory">—</span>
+    </div>
+
+    <h3 class="section-title">خلاصه داستان</h3>
+    <p id="detailMangaDescription" class="notice">
+      توضیحات مانگا اینجا نمایش داده می‌شود.
+    </p>
+
+    <h3 class="section-title">فصل‌ها</h3>
+    <p id="detailChapterCount" class="notice">تعداد فصل‌ها: ۰</p>
+
+    <div id="detailChapterList">
+      <p class="empty">فصل‌های این مانگا اینجا نمایش داده می‌شوند.</p>
+    </div>
+
+    <p id="detailMessage" class="message"></p>
+
+  </div>
+  </section>
 <section id="genrePage" class="page">
   <div class="genre-box">
     <h2 class="section-title">چه ژانرهایی از مانگا رو دوست داری؟ 💜</h2>
