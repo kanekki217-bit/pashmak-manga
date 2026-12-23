@@ -705,7 +705,7 @@ document.getElementById("loginForm").addEventListener("submit",async function(e)
     });
     if(error)throw error;
     await loadAccount(data.user);
-    showProfile();
+    showGenreSetupIfNeeded();
   }catch(error){
     setMessage("authMessage",friendlyError(error));
   }finally{button.disabled=false}
