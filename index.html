@@ -1387,6 +1387,493 @@ function renderAdminChapters(){
   ).join("");
 }
 
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+  <meta name="google-site-verification" content="-dszQNI-wnwwRCzkAqHmb94O9TLO4l-1YYh4ofE0Lno" />
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>پشمک مانگا</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;font-family:Tahoma,Arial;background:linear-gradient(145deg,#100b20,#24113e,#130d25);color:#fff;min-height:100vh}
+button,input,textarea,select{font:inherit}
+button{cursor:pointer;border:0}
+header{padding:18px 5%;display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap;background:#160e29;border-bottom:1px solid #55327b}
+.logo{font-size:23px;font-weight:bold;color:#d9a8ff}
+.btn{background:linear-gradient(120deg,#9b4de0,#6733b5);color:white;padding:11px 17px;border-radius:12px}
+.secondary{background:#392451;color:#fff;padding:10px 15px;border-radius:10px}
+.danger{background:#8c294f;color:white;padding:10px 14px;border-radius:10px}
+main{max-width:1000px;margin:auto;padding:20px}
+.hero{background:linear-gradient(90deg,#24113e,#4b2470);border-radius:20px;padding:20px;display:flex;align-items:center;gap:20px;min-height:190px}
+.hero img{width:125px;height:145px;object-fit:cover;border-radius:15px}
+.hero h1{color:#e4baff}
+.section-title{color:#e0b5ff;margin:28px 0 15px}
+input,textarea,select{width:100%;padding:13px;border-radius:10px;border:1px solid #67458c;background:#1c1230;color:white;margin:7px 0}
+textarea{min-height:90px;resize:vertical}
+select option{background:#211533}
+input::placeholder,textarea::placeholder{color:#bba8ce}
+.search{margin-top:20px}
+.categories{display:flex;gap:9px;flex-wrap:wrap;margin:15px 0}
+.category{background:#392451;color:white;padding:9px 14px;border-radius:20px}
+.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(145px,1fr));gap:14px}
+.card{background:#211533;border:1px solid #51346d;border-radius:15px;padding:14px;min-width:0}
+.card h3{margin:8px 0;color:#e3c2ff}
+.card p{color:#c6b5d8;font-size:13px;overflow-wrap:anywhere}
+.card img{width:100%;height:180px;object-fit:cover;border-radius:10px}
+.favorite{background:#51306e;color:white;border-radius:9px;padding:8px 10px}
+.page{display:none}
+.page.active{display:block}
+.auth-box,.profile-box,.admin-box{max-width:700px;margin:25px auto;background:#211533;border:1px solid #63418a;border-radius:20px;padding:22px}
+.auth-box h2,.profile-box h2,.admin-box h2{color:#e0b5ff;text-align:center}
+.tabs{display:flex;gap:10px;margin:15px 0}
+.tabs button{flex:1}
+.notice{font-size:12px;color:#c5b2d8;line-height:1.9}
+.profile-top{text-align:center;padding:15px}
+.avatar{width:115px;height:115px;border-radius:50%;object-fit:cover;border:3px solid #bd80f4;background:#392451}
+.info{background:#302044;border-radius:12px;padding:12px;margin:9px 0;overflow-wrap:anywhere}
+.info strong{color:#ddb5ff}
+.actions{display:flex;gap:9px;flex-wrap:wrap;margin-top:15px}
+.actions button{flex:1}
+.bottom{position:sticky;bottom:0;background:#160e29;border-top:1px solid #55327b;display:flex;justify-content:space-around;padding:12px;gap:5px;z-index:5}
+.bottom button{background:transparent;color:#e0b5ff;font-size:13px}
+.empty{color:#bca9ce;text-align:center;padding:15px}
+#photoInput{display:none}
+.subscription-options{display:grid;grid-template-columns:1fr;gap:15px;margin-top:20px}
+.subscription-option{background:linear-gradient(120deg,#392451,#59317c);border:1px solid #a66bd1;border-radius:16px;padding:22px;text-align:center}
+.subscription-option h3{color:#e7c4ff;margin:0 0 12px}
+.subscription-price{font-size:23px;font-weight:bold;color:#fff}
+.message{font-size:13px;line-height:1.9;color:#e4baff;overflow-wrap:anywhere}
+.admin-section{background:#302044;border:1px solid #63418a;border-radius:15px;padding:16px;margin:18px 0}
+.admin-item{background:#211533;border:1px solid #51346d;border-radius:12px;padding:12px;margin:10px 0;overflow-wrap:anywhere}
+.admin-item .actions{margin-top:10px}
+.admin-item button{margin:3px}
+.small{font-size:12px;color:#c5b2d8;line-height:1.8}
+hr{border:0;border-top:1px solid #63418a;margin:20px 0}
+@media(max-width:500px){
+.hero{gap:12px}
+.hero img{width:100px;height:125px}
+.hero h1{font-size:20px}
+.bottom button{font-size:11px}
+.logo{font-size:19px}
+}
+  /* Pashmak Manga Themes */
+body[data-pashmak-theme="white"] {
+  background: #eeeeF4;
+  color: #171717;
+}
+body[data-pashmak-theme="white"] header,
+body[data-pashmak-theme="white"] .bottom {
+  background: #ffffff;
+  border-color: #cccccc;
+}
+body[data-pashmak-theme="white"] .hero {
+  background: linear-gradient(120deg,#dddddd,#ffffff);
+}
+body[data-pashmak-theme="white"] .card,
+body[data-pashmak-theme="white"] .auth-box,
+body[data-pashmak-theme="white"] .profile-box,
+body[data-pashmak-theme="white"] .admin-box {
+  background: #ffffff;
+  border-color: #cccccc;
+  color: #171717;
+}
+body[data-pashmak-theme="white"] .info,
+body[data-pashmak-theme="white"] .admin-section,
+body[data-pashmak-theme="white"] .admin-item {
+  background: #eeeeee;
+  color: #171717;
+}
+body[data-pashmak-theme="white"] input,
+body[data-pashmak-theme="white"] textarea,
+body[data-pashmak-theme="white"] select {
+  background: #ffffff;
+  color: #171717;
+  border-color: #bbbbbb;
+}
+body[data-pashmak-theme="white"] .section-title,
+body[data-pashmak-theme="white"] .card h3,
+body[data-pashmak-theme="white"] .logo {
+  color: #333333;
+}
+body[data-pashmak-theme="white"] .bottom button {
+  color: #333333;
+}
+
+body[data-pashmak-theme="blue"] {
+  background: linear-gradient(145deg,#061629,#102f50,#071b32);
+}
+body[data-pashmak-theme="blue"] header,
+body[data-pashmak-theme="blue"] .bottom {
+  background: #09213b;
+  border-color: #24649a;
+}
+body[data-pashmak-theme="blue"] .hero {
+  background: linear-gradient(120deg,#12365d,#17649a);
+}
+body[data-pashmak-theme="blue"] .card,
+body[data-pashmak-theme="blue"] .auth-box,
+body[data-pashmak-theme="blue"] .profile-box,
+body[data-pashmak-theme="blue"] .admin-box {
+  background: #102b49;
+  border-color: #28618c;
+}
+body[data-pashmak-theme="blue"] .info,
+body[data-pashmak-theme="blue"] .admin-section,
+body[data-pashmak-theme="blue"] .admin-item {
+  background: #173b60;
+}
+body[data-pashmak-theme="blue"] .section-title,
+body[data-pashmak-theme="blue"] .logo,
+body[data-pashmak-theme="blue"] .bottom button {
+  color: #8bd3ff;
+}
+
+body[data-pashmak-theme="red"] {
+  background: linear-gradient(145deg,#160707,#350d12,#18090b);
+}
+body[data-pashmak-theme="red"] header,
+body[data-pashmak-theme="red"] .bottom {
+  background: #21090d;
+  border-color: #8e2638;
+}
+body[data-pashmak-theme="red"] .hero {
+  background: linear-gradient(120deg,#3b1019,#761b2c);
+}
+body[data-pashmak-theme="red"] .card,
+body[data-pashmak-theme="red"] .auth-box,
+body[data-pashmak-theme="red"] .profile-box,
+body[data-pashmak-theme="red"] .admin-box {
+  background: #2a1015;
+  border-color: #7d2939;
+}
+body[data-pashmak-theme="red"] .info,
+body[data-pashmak-theme="red"] .admin-section,
+body[data-pashmak-theme="red"] .admin-item {
+  background: #421720;
+}
+body[data-pashmak-theme="red"] .section-title,
+body[data-pashmak-theme="red"] .logo,
+body[data-pashmak-theme="red"] .bottom button {
+  color: #ff9aaa;
+}
+
+body[data-pashmak-theme="sakura"] {
+  background: linear-gradient(145deg,#321b2c,#59334d,#291728);
+}
+body[data-pashmak-theme="sakura"] header,
+body[data-pashmak-theme="sakura"] .bottom {
+  background: #48263e;
+  border-color: #d78bb5;
+}
+body[data-pashmak-theme="sakura"] .hero {
+  background: linear-gradient(120deg,#70405f,#b66f98);
+}
+body[data-pashmak-theme="sakura"] .card,
+body[data-pashmak-theme="sakura"] .auth-box,
+body[data-pashmak-theme="sakura"] .profile-box,
+body[data-pashmak-theme="sakura"] .admin-box {
+  background: #4a2b42;
+  border-color: #bd7ca5;
+}
+body[data-pashmak-theme="sakura"] .info,
+body[data-pashmak-theme="sakura"] .admin-section,
+body[data-pashmak-theme="sakura"] .admin-item {
+  background: #603951;
+}
+body[data-pashmak-theme="sakura"] .section-title,
+body[data-pashmak-theme="sakura"] .logo,
+body[data-pashmak-theme="sakura"] .bottom button {
+  color: #ffc1df;
+}
+  .genre-box{
+  background:#211533;
+  border:1px solid #67458c;
+  border-radius:18px;
+  padding:22px;
+  margin:20px auto;
+  max-width:650px;
+}
+.genre-grid{
+  display:grid;
+  grid-template-columns:repeat(2,minmax(0,1fr));
+  gap:12px;
+  margin:20px 0;
+}
+.genre-option{
+  background:#392451;
+  border:1px solid #67458c;
+  border-radius:12px;
+  padding:15px;
+  display:flex;
+  align-items:center;
+  gap:10px;
+}
+.genre-option input{
+  width:auto;
+  margin:0;
+}
+.genre-count{
+  color:#e0b5ff;
+  margin:12px 0;
+}
+</style>
+</head>
+<body>
+
+<header>
+  <div class="logo">🍡 پشمک مانگا</div>
+  <button class="btn" id="headerAuth" onclick="showAuth()">ورود / ثبت‌نام</button>
+  <button class="btn" id="headerProfile" onclick="showProfile()" style="display:none">پروفایل</button>
+  <button class="btn" id="headerAdmin" onclick="showAdminPanel()" style="display:none">⚙️ مدیریت</button>
+</header>
+
+<main>
+<section id="homePage" class="page active">
+  <div class="hero">
+    <img src="ea1779ce8e3b1c1c4cc7aaea0a2813af.jpg" alt="سوکونا">
+    <div>
+      <h1>به پشمک مانگا خوش اومدی!</h1>
+      <p>دنیای مانگاها اینجاست 💜</p>
+      <button class="btn" onclick="document.getElementById('mangaList').scrollIntoView()">دیدن مانگاها</button>
+    </div>
+  </div>
+
+  <input class="search" id="searchBox" placeholder="جست‌وجوی مانگا..." oninput="filterManga()">
+<section id="recommendationSection" style="display:none">
+  <h2 class="section-title">✨ پیشنهادی برای تو</h2>
+  <div class="cards" id="recommendedCards"></div>
+</section>
+  <h2 class="section-title">دسته‌بندی‌ها</h2>
+  <div class="categories">
+  <button class="category" onclick="filterCategory('همه')">همه</button>
+  <button class="category" onclick="filterCategory('فانتزی')">فانتزی</button>
+  <button class="category" onclick="filterCategory('ترسناک')">ترسناک</button>
+  <button class="category" onclick="filterCategory('ماجراجویی')">ماجراجویی</button>
+  <button class="category" onclick="filterCategory('خشن')">خشن</button>
+  <button class="category" onclick="filterCategory('اکشن')">اکشن</button>
+  <button class="category" onclick="filterCategory('کمدی')">کمدی</button>
+  <button class="category" onclick="filterCategory('معمایی')">معمایی</button>
+  <button class="category" onclick="filterCategory('علمی‌تخیلی')">علمی‌تخیلی</button>
+    </div>
+
+  <h2 class="section-title" id="mangaList">مانگاها</h2>
+  <div class="cards" id="mangaCards">
+    <article class="card" data-name="شکارچی سایه" data-category="اکشن">
+      <h3>شکارچی سایه</h3><p>ژانر: اکشن</p>
+      <button class="favorite" onclick="toggleFavorite('شکارچی سایه')">♡ علاقه‌مندی</button>
+    </article>
+    <article class="card" data-name="افسانه اقیانوس" data-category="فانتزی">
+      <h3>افسانه اقیانوس</h3><p>ژانر: فانتزی</p>
+      <button class="favorite" onclick="toggleFavorite('افسانه اقیانوس')">♡ علاقه‌مندی</button>
+    </article>
+    <article class="card" data-name="جهان جادو" data-category="اکشن">
+      <h3>جهان جادو</h3><p>ژانر: اکشن</p>
+      <button class="favorite" onclick="toggleFavorite('جهان جادو')">♡ علاقه‌مندی</button>
+    </article>
+    <article class="card" data-name="ماه آبی" data-category="عاشقانه">
+      <h3>ماه آبی</h3><p>ژانر: عاشقانه</p>
+      <button class="favorite" onclick="toggleFavorite('ماه آبی')">♡ علاقه‌مندی</button>
+    </article>
+  </div>
+</section>
+<section id="genrePage" class="page">
+  <div class="genre-box">
+    <h2 class="section-title">چه ژانرهایی از مانگا رو دوست داری؟ 💜</h2>
+    <p>حداکثر ۷ ژانر انتخاب کن.</p>
+
+    <div class="genre-grid">
+      <label class="genre-option"><input type="checkbox" class="genre-check" value="فانتزی" onchange="updateGenreSelection()"> فانتزی ✨</label>
+      <label class="genre-option"><input type="checkbox" class="genre-check" value="ترسناک" onchange="updateGenreSelection()"> ترسناک 👻</label>
+      <label class="genre-option"><input type="checkbox" class="genre-check" value="ماجراجویی" onchange="updateGenreSelection()"> ماجراجویی 🧭</label>
+      <label class="genre-option"><input type="checkbox" class="genre-check" value="خشن" onchange="updateGenreSelection()"> خشن</label>
+      <label class="genre-option"><input type="checkbox" class="genre-check" value="اکشن" onchange="updateGenreSelection()"> اکشن ⚡</label>
+      <label class="genre-option"><input type="checkbox" class="genre-check" value="کمدی" onchange="updateGenreSelection()"> کمدی 😂</label>
+      <label class="genre-option"><input type="checkbox" class="genre-check" value="معمایی" onchange="updateGenreSelection()"> معمایی 🔎</label>
+      <label class="genre-option"><input type="checkbox" class="genre-check" value="علمی‌تخیلی" onchange="updateGenreSelection()"> علمی‌تخیلی 🚀</label>
+    </div>
+
+    <p class="genre-count" id="genreCount">۰ از ۷ ژانر انتخاب شده</p>
+    <button class="btn" onclick="savePreferredGenres()">تمام 💜</button>
+    <p id="genreMessage"></p>
+  </div>
+</section>
+<section id="authPage" class="page">
+  <div class="auth-box">
+    <h2>ورود / ثبت‌نام 💜</h2>
+    <div class="tabs">
+      <button class="btn" onclick="setAuthMode('register')">ثبت‌نام</button>
+      <button class="secondary" onclick="setAuthMode('login')">ورود</button>
+    </div>
+
+    <form id="registerForm">
+      <input id="regName" placeholder="نام" required>
+      <input id="regNick" placeholder="نام مستعار" required>
+      <input id="regPhone" type="tel" placeholder="شماره تلفن" required>
+      <input id="regEmail" type="email" placeholder="ایمیل" required>
+      <input id="regPassword" type="password" placeholder="رمز عبور (حداقل ۸ کاراکتر)" minlength="8" required>
+      <button class="btn" id="registerButton" type="submit">ساخت حساب</button>
+    </form>
+
+    <form id="loginForm" style="display:none">
+      <input id="loginEmail" type="email" placeholder="ایمیل" required>
+      <input id="loginPassword" type="password" placeholder="رمز عبور" required>
+      <button class="btn" id="loginButton" type="submit">ورود به حساب</button>
+    </form>
+
+    <p class="notice">برای آزمایش از اطلاعات ساختگی استفاده کن. ایمیل ممکن است نیاز به تأیید داشته باشد. این سایت هنوز تأیید شماره تلفن پیامکی ندارد.</p>
+    <p id="authMessage" class="message" aria-live="polite"></p>
+    <button class="secondary" onclick="showHome()">بازگشت</button>
+  </div>
+</section>
+
+<section id="profilePage" class="page">
+  <div class="profile-box">
+    <div class="profile-top">
+      <img id="profileAvatar" class="avatar" alt="عکس پروفایل">
+      <h2 id="profileNick">پروفایل من</h2>
+      <button class="secondary" onclick="document.getElementById('photoInput').click()">انتخاب عکس از گالری</button>
+      <input id="photoInput" type="file" accept="image/*">
+    </div>
+
+    <h3 class="section-title">اطلاعات حساب</h3>
+    <div class="info"><strong>نام:</strong> <span id="showName"></span></div>
+    <div class="info"><strong>نام مستعار:</strong> <span id="showNick"></span></div>
+    <div class="info"><strong>شماره تلفن:</strong> <span id="showPhone"></span></div>
+    <div class="info"><strong>ایمیل:</strong> <span id="showEmail"></span></div>
+    <div class="info"><strong>وضعیت اشتراک:</strong> <span id="showSubscription">بدون اشتراک</span></div>
+<h3 class="section-title">🎨 انتخاب تم سایت</h3>
+<select id="themeSelect" onchange="setPashmakTheme(this.value)">
+  <option value="purple">💜 بنفش (پیش‌فرض)</option>
+  <option value="white">🤍 سفید و مشکی</option>
+  <option value="blue">💙 آبی</option>
+  <option value="red">❤️ قرمز و مشکی</option>
+  <option value="sakura">🌸 ساکورا</option>
+</select>
+    <h3 class="section-title">علاقه‌مندی‌های من</h3>
+    <div id="profileFavorites" class="empty">هنوز مانگایی اضافه نکردی.</div>
+
+    <div class="actions">
+      <button class="btn" onclick="showEdit()">ویرایش اطلاعات</button>
+      <button class="secondary" onclick="showHome()">صفحه اصلی</button>
+      <button class="secondary" onclick="logout()">خروج از حساب</button>
+    </div>
+
+    <div id="editArea" style="display:none;margin-top:20px">
+      <h3 class="section-title">ویرایش پروفایل</h3>
+      <input id="editName" placeholder="نام">
+      <input id="editNick" placeholder="نام مستعار">
+      <input id="editPhone" type="tel" placeholder="شماره تلفن">
+      <p class="notice">تغییر ایمیل از تنظیمات احراز هویت انجام می‌شود و ممکن است نیاز به تأیید ایمیل جدید داشته باشد.</p>
+      <button class="btn" onclick="saveEdit()">ذخیره تغییرات</button>
+      <button class="secondary" onclick="hideEdit()">لغو</button>
+      <button class="secondary" onclick="deletePhoto()">حذف عکس پروفایل</button>
+    </div>
+    <p id="profileMessage" class="message" aria-live="polite"></p>
+  </div>
+</section>
+
+<section id="subscriptionPage" class="page">
+  <div class="profile-box">
+    <h2>💜 اشتراک پشمک مانگا</h2>
+    <p class="notice" style="text-align:center">
+      اشتراک مورد نظرت رو انتخاب کن.
+    </p>
+
+    <div class="subscription-options">
+      <div class="subscription-option">
+        <h3>اشتراک ۱ ماهه</h3>
+        <div class="subscription-price">۲۰٬۰۰۰ تومان</div>
+        <button class="btn" onclick="selectSubscription('۱ ماهه',20000)">
+          انتخاب اشتراک
+        </button>
+      </div>
+
+      <div class="subscription-option">
+        <h3>اشتراک ۳ ماهه</h3>
+        <div class="subscription-price">۵۰٬۰۰۰ تومان</div>
+        <button class="btn" onclick="selectSubscription('۳ ماهه',50000)">
+          انتخاب اشتراک
+        </button>
+      </div>
+
+      <div class="subscription-option">
+        <h3>اشتراک ۶ ماهه</h3>
+        <div class="subscription-price">۹۰٬۰۰۰ تومان</div>
+        <button class="btn" onclick="selectSubscription('۶ ماهه',90000)">
+          انتخاب اشتراک
+        </button>
+      </div>
+    </div>
+
+    <button class="secondary" style="width:100%;margin-top:20px"
+      onclick="showHome()">بازگشت به صفحه اصلی</button>
+  </div>
+</section>
+
+<section id="paymentPage" class="page">
+  <div class="profile-box">
+    <h2>💳 پرداخت اشتراک</h2>
+    <h3 id="selectedPlanName"></h3>
+    <div class="subscription-price" id="selectedPlanPrice"></div>
+
+    <p>شماره کارت جهت پرداخت:</p>
+    <div class="subscription-option">
+      <strong dir="ltr">6219 8619 5439 2121</strong>
+    </div>
+
+    <label>عکس رسید پرداخت را بارگذاری کنید:</label>
+    <input id="paymentReceipt" type="file"
+      accept="image/jpeg,image/png,image/webp">
+
+    <p class="notice">
+      ادمین به‌زودی رسید شما را بررسی خواهد کرد.
+    </p>
+
+    <label for="paymentDescription">توضیحات اختیاری:</label>
+    <textarea id="paymentDescription"
+      placeholder="اگر توضیحی برای ادمین داری اینجا بنویس..."></textarea>
+
+    <button class="btn" style="width:100%;margin-top:15px"
+      onclick="submitSubscriptionRequest()">
+      ارسال درخواست پرداخت
+    </button>
+
+    <p id="paymentMessage" class="message"></p>
+
+    <button class="secondary" style="width:100%;margin-top:10px"
+      onclick="showSubscription()">بازگشت</button>
+  </div>
+</section>
+
+<!-- پنل مدیریت -->
+<section id="adminPage" class="page">
+  <div class="admin-box">
+    <h2>⚙️ پنل مدیریت پشمک مانگا</h2>
+    <p id="adminWelcome" class="notice"></p>
+    <p id="adminMessage" class="message" aria-live="polite"></p>
+
+    <div class="admin-section">
+      <h3 class="section-title" id="mangaFormTitle">➕ افزودن مانگا</h3>
+      <input type="hidden" id="editMangaId">
+      <input id="adminMangaTitle" placeholder="عنوان مانگا">
+      <textarea id="adminMangaDescription" placeholder="توضیحات مانگا"></textarea>
+      <input id="adminMangaCover" placeholder="لینک تصویر جلد (اختیاری)">
+      <select id="adminMangaCategory">
+        <option value="اکشن">اکشن</option>
+        <option value="فانتزی">فانتزی</option>
+        <option value="عاشقانه">عاشقانه</option>
+        <option value="درام">درام</option>
+        <option value="ترسناک">ترسناک</option>
+        <option value="ماجراجویی">ماجراجویی</option>
+<option value="خشن">خشن</option>
+<option value="کمدی">کمدی</option>
+<option value="معمایی">معمایی</option>
+<option value="علمی‌تخیلی">علمی‌تخیلی</option>
+<option value="سایر">سایر</option>
+      </select>
+      <div class="actions">
+        <but
 function resetChapterForm(){
   document.getElementById("editChapterId").value="";
   document.getElementById("chapterTitle").value="";
