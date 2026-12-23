@@ -704,6 +704,99 @@ function showPage(id){
 }
 function showHome(){showPage("homePage");filterManga()}
 function showSubscription(){showPage("subscriptionPage")}
+  let selectedSubscriptionPlanName = "";
+let selectedSubscriptionPrice = 0;
+
+function selectSubscription(planName, planPrice) {
+  if (!currentUser) {
+    alert("برای خرید اشتراک ابتدا وارد حساب کاربری شو.");
+    showAuth();
+    return;
+  }
+
+  selectedSubscriptionPlanName = planName;
+  selectedSubscriptionPrice = planPrice;
+
+  document.getElementById("selectedPlanName").textContent =
+    "اشتراک " + planName;
+
+  document.getElementById("selectedPlanPrice").textContent =
+    planPrice.toLocaleString("fa-IR") + " تومان";
+
+  document.getElementById("paymentReceipt").value = "";
+  document.getElementById("paymentDescription").value = "";
+  setMessage("paymentMessage", "");
+  showPage("paymentPage");
+}
+
+async function submitSubscriptionRequest() {
+  if (!currentUser) {
+    setMessage("paymentMessage", "ابتدا وارد حساب کاربری شو.");
+    return;
+  }
+
+  const file = document.getElementById("paymentReceipt").files[0];
+  const description =
+    document.getElementById("paymentDescription").value.trim();
+
+  if (!file) {
+    setMessage("paymentMessage", "لطفاً عکس رسید را انتخاب کن.");
+    return;
+  }
+
+  if (!["image/jpeg", "image/png", "image/webp"].includes(file.type)) {
+    setMessage("paymentMessage", "فقط عکس JPG، PNG یا WEBP مجاز است.");
+    return;
+  }
+
+  if (file.size > 5 * 1024 * 1024) {
+    setMessage("paymentMessage", "حجم عکس باید کمتر از ۵ مگابایت باشد.");
+    return;
+  }
+
+  if (!selectedSubscriptionPlanName || !selectedSubscriptionPrice) {
+    setMessage("paymentMessage", "لطفاً دوباره اشتراک را انتخاب کن.");
+    return;
+  }
+
+  setMessage("paymentMessage", "در حال ارسال درخواست...");
+
+  const extension = file.type === "image/png" ? "png" :
+    file.type === "image/webp" ? "webp" : "jpg";
+
+  const filePath = currentUser.id + "/" + Date.now() + "." + extension;
+
+  try {
+    const { error: uploadError } = await supabaseClient.storage
+      .from("payment-receipts")
+      .upload(filePath, file, { contentType: file.type });
+
+    if (uploadError) throw uploadError;
+
+    const { error: insertError } = await supabaseClient
+      .from("subscription_requests")
+      .insert({
+        user_id: currentUser.id,
+        plan_name: selectedSubscriptionPlanName,
+        plan_price: selectedSubscriptionPrice,
+        receipt_path: filePath,
+        description: description,
+        status: "pending"
+      });
+
+    if (insertError) {
+      await supabaseClient.storage
+        .from("payment-receipts")
+        .remove([filePath]);
+      throw insertError;
+    }
+
+    setMessage("paymentMessage", "درخواستت با موفقیت ارسال شد و منتظر بررسی ادمین است.");
+  } catch (error) {
+    console.error(error);
+    setMessage("paymentMessage", "ارسال انجام نشد: " + (error.message || "خطای نامشخص"));
+  }
+}
 function setMessage(id,message){
   const el=document.getElementById(id);
   if(el)el.textContent=message;
