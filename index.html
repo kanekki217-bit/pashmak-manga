@@ -486,6 +486,114 @@ let mangaIds = {};
 let currentRole = null;
 let adminMangas = [];
 let adminChapters = [];
+  const PASHMAK_GENRES = [
+  "فانتزی","ترسناک","ماجراجویی","خشن",
+  "اکشن","کمدی","معمایی","علمی‌تخیلی"
+];
+
+let publicMangaData = [];
+
+function showGenreSetupIfNeeded(){
+  const saved = currentUser?.user_metadata?.preferred_genres;
+
+  if(Array.isArray(saved) && saved.length){
+    showHome();
+  }else{
+    document.querySelectorAll(".genre-check").forEach(c=>c.checked=false);
+    updateGenreSelection();
+    showPage("genrePage");
+  }
+}
+
+function updateGenreSelection(){
+  const checks=[...document.querySelectorAll(".genre-check")];
+  const selected=checks.filter(c=>c.checked);
+
+  if(selected.length>7){
+    selected[selected.length-1].checked=false;
+    alert("حداکثر ۷ ژانر می‌تونی انتخاب کنی.");
+  }
+
+  const count=document.querySelectorAll(".genre-check:checked").length;
+  document.getElementById("genreCount").textContent=
+    count+" از ۷ ژانر انتخاب شده";
+}
+
+async function savePreferredGenres(){
+  if(!currentUser){
+    showAuth();
+    return;
+  }
+
+  const selected=[...document.querySelectorAll(".genre-check:checked")]
+    .map(c=>c.value);
+
+  if(!selected.length){
+    document.getElementById("genreMessage").textContent=
+      "حداقل یک ژانر انتخاب کن.";
+    return;
+  }
+
+  const button=document.querySelector("#genrePage .btn");
+  button.disabled=true;
+
+  try{
+    const {data,error}=await supabaseClient.auth.updateUser({
+      data:{preferred_genres:selected}
+    });
+
+    if(error)throw error;
+
+    currentUser=data.user;
+    renderRecommendedManga();
+    showHome();
+  }catch(error){
+    document.getElementById("genreMessage").textContent=
+      "ذخیره انجام نشد: "+error.message;
+  }finally{
+    button.disabled=false;
+  }
+}
+
+function renderRecommendedManga(){
+  const section=document.getElementById("recommendationSection");
+  const container=document.getElementById("recommendedCards");
+
+  if(!section||!container)return;
+
+  const genres=currentUser?.user_metadata?.preferred_genres||[];
+  container.innerHTML="";
+
+  if(!genres.length){
+    section.style.display="none";
+    return;
+  }
+
+  genres.forEach(genre=>{
+    const manga=publicMangaData.find(m=>m.category===genre);
+    if(!manga)return;
+
+    const card=document.createElement("article");
+    card.className="card";
+
+    let image="";
+    if(manga.cover_url){
+      image="<img src='"+escapeHTML(manga.cover_url)+
+        "' alt='جلد مانگا' onerror='this.style.display=\"none\"'>";
+    }
+
+    card.innerHTML=image+
+      "<h3>"+escapeHTML(manga.title)+"</h3>"+
+      "<p>ژانر پیشنهادی: "+escapeHTML(genre)+"</p>"+
+      "<p>"+escapeHTML(manga.description||"")+"</p>"+
+      "<button class='favorite' onclick='toggleFavorite("+
+      JSON.stringify(manga.title)+")'>♡ علاقه‌مندی</button>";
+
+    container.appendChild(card);
+  });
+
+  section.style.display=container.children.length?"block":"none";
+}
 // Pashmak Manga Theme System
 function applyPashmakTheme(theme) {
   const allowedThemes = ["purple", "white", "blue", "red", "sakura"];
