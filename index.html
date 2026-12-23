@@ -264,6 +264,89 @@ body[data-pashmak-theme="sakura"] .bottom button {
   height:100%;
   border:3px solid #241333;
 }
+  
+/* افکت فریم دور عکس پروفایل */
+.profile-avatar-frame {
+  isolation: isolate;
+}
+
+.profile-avatar-frame .avatar {
+  position: relative;
+  z-index: 1;
+}
+
+.profile-avatar-frame::before {
+  content: "";
+  position: absolute;
+  inset: -7px;
+  border-radius: 50%;
+  z-index: 0;
+  pointer-events: none;
+  background: repeating-conic-gradient(
+    from 0deg,
+    #a34cff 0deg 12deg,
+    #44206c 12deg 24deg
+  );
+}
+
+/* فریم آتشین */
+.profile-frame-fire::before {
+  background: repeating-conic-gradient(
+    #ffdf45 0deg 10deg,
+    #ff5a00 10deg 20deg,
+    #a51d10 20deg 30deg
+  );
+  animation: fireFrame 0.7s infinite alternate;
+}
+
+/* فریم آبی */
+.profile-frame-water::before {
+  background: repeating-conic-gradient(
+    #8af3ff 0deg 10deg,
+    #168cff 10deg 20deg,
+    #063c91 20deg 30deg
+  );
+  animation: waterFrame 2s linear infinite;
+}
+
+/* فریم دود بنفش */
+.profile-frame-smoke::before {
+  background: repeating-conic-gradient(
+    #f0c5ff 0deg 10deg,
+    #a34cff 10deg 20deg,
+    #492078 20deg 30deg
+  );
+  animation: smokeFrame 2s infinite alternate;
+}
+
+/* فریم شهاب‌سنگی */
+.profile-frame-meteor::before {
+  background: repeating-conic-gradient(
+    #fff0a8 0deg 10deg,
+    #ff9d42 10deg 20deg,
+    #512a83 20deg 30deg
+  );
+  animation: meteorFrame 3s linear infinite;
+}
+
+@keyframes fireFrame {
+  from { filter: brightness(0.8); }
+  to { filter: brightness(1.5); }
+}
+
+@keyframes waterFrame {
+  to { transform: rotate(360deg); }
+}
+
+@keyframes smokeFrame {
+  from { opacity: 0.6; }
+  to { opacity: 1; }
+}
+
+@keyframes meteorFrame {
+  to { transform: rotate(360deg); }
+}
+
 .profile-user-name{
   color:#f0d7ff;
   font-size:23px;
