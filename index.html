@@ -864,39 +864,53 @@ body[data-pashmak-theme="sakura"] .sakura-petals {
     <button class="secondary" onclick="showPage('profilePage')">← بازگشت</button>
     <h2 class="section-title">🎨 ظاهر سایت</h2>
     
-<h3 class="section-title">تم مورد علاقه‌ات رو انتخاب کن 💜</h3>
 
-<div class="theme-options">
+<div class="themes-panel">
+  <h3 class="themes-heading">🎨 تم‌ها</h3>
 
-  <button class="theme-option" onclick="setPashmakTheme('purple')">
-    💜
-    <strong>بنفش</strong>
-    <span>تم اصلی پشمک</span>
-  </button>
+  <div class="theme-options">
 
-  <button class="theme-option" onclick="setPashmakTheme('white')">
-    🤍
-    <strong>سفید و مشکی</strong>
-    <span>تم روشن</span>
-  </button>
+    <button class="theme-option theme-purple"
+      onclick="setPashmakTheme('purple')">
+      <span class="theme-emoji">💜</span>
+      <strong>بنفش</strong>
+    </button>
 
-  <button class="theme-option" onclick="setPashmakTheme('blue')">
-    💙
-    <strong>آبی</strong>
-    <span>تم آبی</span>
-  </button>
+    <button class="theme-option theme-white"
+      onclick="setPashmakTheme('white')">
+      <span class="theme-emoji">🤍</span>
+      <strong>سفید و مشکی</strong>
+    </button>
 
-  <button class="theme-option" onclick="setPashmakTheme('red')">
-    ❤️
-    <strong>قرمز و مشکی</strong>
-    <span>تم قرمز</span>
-  </button>
+    <button class="theme-option theme-blue"
+      onclick="setPashmakTheme('blue')">
+      <span class="theme-emoji">💙</span>
+      <strong>آبی</strong>
+    </button>
 
-  <button class="theme-option" onclick="setPashmakTheme('sakura')">
-    🌸
-    <strong>ساکورا</strong>
-    <span>تم شکوفه گیلاس</span>
-  </button>
+    <button class="theme-option theme-red"
+      onclick="setPashmakTheme('red')">
+      <span class="theme-emoji">❤️</span>
+      <strong>قرمز و مشکی</strong>
+    </button>
+
+    <button class="theme-option theme-sakura"
+      onclick="setPashmakTheme('sakura')">
+
+      <div class="preview-petals" aria-hidden="true">
+        <span>✿</span>
+        <span>❀</span>
+        <span>✿</span>
+        <span>❀</span>
+      </div>
+
+      <span class="theme-emoji">🌸</span>
+      <strong>ساکورا</strong>
+    </button>
+
+  </div>
+</div>
+
 
 </div>
 
