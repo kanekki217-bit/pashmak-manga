@@ -683,7 +683,7 @@ document.getElementById("registerForm").addEventListener("submit",async function
     if(data.session){
       await loadAccount(data.user);
       setMessage("authMessage","حساب ساخته شد! خوش اومدی 💜");
-      showProfile();
+      showGenreSetupIfNeeded();
     }else{
       setMessage("authMessage","ثبت‌نام انجام شد. ایمیلت را بررسی کن و بعد از تأیید وارد شو.");
       setAuthMode("login");
