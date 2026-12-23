@@ -1212,8 +1212,9 @@ async function initialize(){
   if(error){console.error(error);return}
   try{
     if(data.session){
-      await loadAccount(data.session.user);
-    }else{
+  await loadAccount(data.session.user);
+  showGenreSetupIfNeeded();
+}else{
       currentUser=null;
       currentRole=null;
       updateHeader();
