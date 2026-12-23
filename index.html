@@ -265,22 +265,11 @@ body[data-pashmak-theme="sakura"] .bottom button {
   border:3px solid #241333;
 }
   
-/* افکت فریم دور عکس پروفایل */
+
+/* فریم‌های تصویری پروفایل */
 .profile-avatar-frame {
   isolation: isolate;
-}
-
-.profile-avatar-frame .avatar {
   position: relative;
-  z-index: 1;
-}
-
-.profile-avatar-frame::before {
-  content: "";
-
-/* نمایش تصویر واقعی فریم‌های پروفایل */
-.profile-avatar-frame {
-  isolation: isolate;
 }
 
 .profile-avatar-frame .avatar {
@@ -293,7 +282,7 @@ body[data-pashmak-theme="sakura"] .bottom button {
   position: absolute;
   inset: -12px;
   border-radius: 50%;
-  z-index: 2;
+  z-index: 0;
   pointer-events: none;
   background-image: url("pashmak-profile-frames.png");
   background-repeat: no-repeat;
