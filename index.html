@@ -1378,7 +1378,45 @@ function loadPashmakTheme() {
 
   applyPashmakTheme(savedTheme || "purple");
 }
-  
+  function applyProfileFrame(frame) {
+  const allowedFrames = ["fire", "water", "smoke", "meteor"];
+  if (!allowedFrames.includes(frame)) frame = "default";
+
+  const frameBox = document.querySelector(".profile-avatar-frame");
+  if (!frameBox) return;
+
+  frameBox.classList.remove(
+    "profile-frame-fire",
+    "profile-frame-water",
+    "profile-frame-smoke",
+    "profile-frame-meteor"
+  );
+
+  if (frame !== "default") {
+    frameBox.classList.add("profile-frame-" + frame);
+  }
+}
+
+function setProfileFrame(frame) {
+  const allowedFrames = ["fire", "water", "smoke", "meteor"];
+  if (!allowedFrames.includes(frame)) return;
+
+  if (!currentUser) {
+    alert("برای انتخاب فریم ابتدا وارد حساب شو.");
+    return;
+  }
+
+  localStorage.setItem("pashmakFrame_" + currentUser.id, frame);
+  applyProfileFrame(frame);
+}
+
+function loadProfileFrame() {
+  const savedFrame = currentUser
+    ? localStorage.getItem("pashmakFrame_" + currentUser.id) || "default"
+    : "default";
+
+  applyProfileFrame(savedFrame);
+}
 async function openMangaDetails(mangaTitle){
   const manga = publicMangaData.find(m => m.title === mangaTitle);
 
