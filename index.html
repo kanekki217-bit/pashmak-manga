@@ -552,19 +552,22 @@ body[data-pashmak-theme="sakura"] .bottom button {
   type="file"
   accept="image/jpeg,image/png,image/webp"
 >
-      <select id="adminMangaCategory">
-        <option value="اکشن">اکشن</option>
-        <option value="فانتزی">فانتزی</option>
-        <option value="عاشقانه">عاشقانه</option>
-        <option value="درام">درام</option>
-        <option value="ترسناک">ترسناک</option>
-        <option value="ماجراجویی">ماجراجویی</option>
-<option value="خشن">خشن</option>
-<option value="کمدی">کمدی</option>
-<option value="معمایی">معمایی</option>
-<option value="علمی‌تخیلی">علمی‌تخیلی</option>
-<option value="سایر">سایر</option>
-      </select>
+      
+<div id="adminMangaGenres" class="genre-grid">
+  <label class="genre-option"><input type="checkbox" value="اکشن"> اکشن</label>
+  <label class="genre-option"><input type="checkbox" value="فانتزی"> فانتزی</label>
+  <label class="genre-option"><input type="checkbox" value="عاشقانه"> عاشقانه</label>
+  <label class="genre-option"><input type="checkbox" value="درام"> درام</label>
+  <label class="genre-option"><input type="checkbox" value="ترسناک"> ترسناک</label>
+  <label class="genre-option"><input type="checkbox" value="ماجراجویی"> ماجراجویی</label>
+  <label class="genre-option"><input type="checkbox" value="خشن"> خشن</label>
+  <label class="genre-option"><input type="checkbox" value="کمدی"> کمدی</label>
+  <label class="genre-option"><input type="checkbox" value="معمایی"> معمایی</label>
+  <label class="genre-option"><input type="checkbox" value="علمی‌تخیلی"> علمی‌تخیلی</label>
+  <label class="genre-option"><input type="checkbox" value="روان‌شناختی"> روان‌شناختی</label>
+  <label class="genre-option"><input type="checkbox" value="سایر"> سایر</label>
+</div>
+
       <div class="actions">
         <button class="btn" onclick="saveManga()">ذخیره مانگا</button>
         <button class="secondary" onclick="resetMangaForm()">پاک کردن فرم</button>
