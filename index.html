@@ -1353,11 +1353,18 @@ function filterCategory(category){
 function filterManga(){
   const box=document.getElementById("searchBox");
   if(!box)return;
+
   const query=box.value.trim().toLowerCase();
+
   document.querySelectorAll("#mangaCards .card").forEach(card=>{
     const name=(card.dataset.name||"").toLowerCase();
-    const category=card.dataset.category||"";
-    card.style.display=(name.includes(query)&&(currentCategory==="همه"||category===currentCategory))?"block":"none";
+    const categories=(card.dataset.category||"سایر")
+      .split(",").map(x=>x.trim());
+
+    card.style.display=(
+      name.includes(query)&&
+      (currentCategory==="همه"||categories.includes(currentCategory))
+    )?"block":"none";
   });
 }
 
