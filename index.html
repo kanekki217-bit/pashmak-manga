@@ -512,7 +512,30 @@ body[data-pashmak-theme="sakura"] .bottom button {
       </div>
       <div id="adminChapterList" class="empty">یک مانگا انتخاب کن.</div>
     </div>
+<hr>
+<h3 class="section-title">🖼️ آپلود صفحات فصل</h3>
 
+<p class="small">اول یک مانگا و فصل انتخاب کن، بعد عکس‌ها رو از گالری انتخاب کن. ترتیب انتخاب عکس‌ها، ترتیب صفحات خواهد بود.</p>
+
+<label>انتخاب چند عکس از گالری:</label>
+<input
+  id="chapterPageFiles"
+  type="file"
+  accept="image/jpeg,image/png,image/webp"
+  multiple
+>
+
+<label>یا لینک مستقیم عکس‌ها (هر لینک در یک خط):</label>
+<textarea
+  id="chapterPageUrls"
+  placeholder="https://example.com/page1.jpg&#10;https://example.com/page2.jpg"
+></textarea>
+
+<button class="btn" onclick="uploadChapterPages()">
+  آپلود و ثبت صفحات
+</button>
+
+<p id="chapterPageMessage" class="message"></p>
     <div class="admin-section" id="adminUsersSection" style="display:none">
       <h3 class="section-title">👑 مدیریت ادمین‌ها</h3>
       <p class="small">فقط مالک سایت می‌تواند ادمین اضافه یا حذف کند. برای افزودن کاربر، شناسه UUID حساب او را وارد کن.</p>
