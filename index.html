@@ -328,6 +328,43 @@ body[data-pashmak-theme="sakura"] .bottom button {
 
   </div>
   </section>
+  
+<section id="chapterReaderPage" class="page">
+  <div class="profile-box">
+    <button class="secondary" onclick="showPage('mangaDetailPage')">
+      ← بازگشت به فصل‌ها
+    </button>
+
+    <h2 id="readerChapterTitle" class="section-title">
+      عنوان فصل
+    </h2>
+
+    <p id="readerPageNumber" class="notice">
+      صفحه ۰ از ۰
+    </p>
+
+    <div id="readerLoading" class="notice">
+      در حال بارگذاری صفحات...
+    </div>
+
+    <div id="readerBook" style="display:none;position:relative;text-align:center;">
+      <img
+        id="readerImage"
+        src=""
+        alt="صفحه مانگا"
+        style="width:100%;height:auto;display:block;border-radius:10px;"
+      >
+
+      <div style="display:flex;justify-content:space-between;gap:10px;margin-top:12px;">
+        <button class="secondary" onclick="previousReaderPage()">صفحه قبل</button>
+        <button class="btn" onclick="nextReaderPage()">صفحه بعد</button>
+      </div>
+    </div>
+
+    <p id="readerMessage" class="message"></p>
+  </div>
+</section>
+
 <section id="genrePage" class="page">
   <div class="genre-box">
     <h2 class="section-title">چه ژانرهایی از مانگا رو دوست داری؟ 💜</h2>
