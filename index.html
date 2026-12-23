@@ -1552,12 +1552,26 @@ function renderAdminMangas(){
   ).join("");
 }
 
+function getSelectedMangaGenres(){
+  return Array.from(
+    document.querySelectorAll("#adminMangaGenres input[type='checkbox']:checked")
+  ).map(input => input.value);
+}
+
+function setSelectedMangaGenres(category){
+  const selected = (category || "").split(",").map(x => x.trim());
+
+  document.querySelectorAll("#adminMangaGenres input[type='checkbox']").forEach(input => {
+    input.checked = selected.includes(input.value);
+  });
+}
+
 function resetMangaForm(){
   document.getElementById("editMangaId").value="";
   document.getElementById("adminMangaTitle").value="";
   document.getElementById("adminMangaDescription").value="";
   document.getElementById("adminMangaCover").value="";
-  document.getElementById("adminMangaCategory").value="اکشن";
+  setSelectedMangaGenres("اکشن");
   document.getElementById("mangaFormTitle").textContent="➕ افزودن مانگا";
 }
 
@@ -1568,7 +1582,7 @@ function editManga(id){
   document.getElementById("adminMangaTitle").value=m.title||"";
   document.getElementById("adminMangaDescription").value=m.description||"";
   document.getElementById("adminMangaCover").value="";
-  document.getElementById("adminMangaCategory").value=m.category||"سایر";
+  setSelectedMangaGenres(m.category||"سایر");
   document.getElementById("mangaFormTitle").textContent="✏️ ویرایش مانگا";
   document.getElementById("mangaFormTitle").scrollIntoView({behavior:"smooth"});
 }
