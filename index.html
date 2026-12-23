@@ -1366,6 +1366,16 @@ async function loadChapters(){
     .eq("manga_id",mangaId).order("chapter_number",{ascending:true});
   if(error){area.textContent="خطا: "+error.message;return}
   adminChapters=data||[];
+  const pageSelect = document.getElementById("selectedPageChapter");
+if (pageSelect) {
+  pageSelect.innerHTML = '<option value="">اول یک فصل انتخاب کن</option>';
+  adminChapters.forEach(c => {
+    const option = document.createElement("option");
+    option.value = c.id;
+    option.textContent = "فصل " + c.chapter_number + " - " + c.title;
+    pageSelect.appendChild(option);
+  });
+}
   renderAdminChapters();
 }
 
