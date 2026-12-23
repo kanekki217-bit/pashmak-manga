@@ -765,6 +765,92 @@ function loadPashmakTheme() {
 
   applyPashmakTheme(savedTheme || "purple");
 }
+  
+async function openMangaDetails(mangaTitle){
+  const manga = publicMangaData.find(m => m.title === mangaTitle);
+
+  if(!manga){
+    alert("اطلاعات این مانگا پیدا نشد. صفحه را یک بار تازه‌سازی کن.");
+    return;
+  }
+
+  document.getElementById("detailMangaTitle").textContent = manga.title;
+  document.getElementById("detailMangaCategory").textContent = manga.category || "سایر";
+  document.getElementById("detailMangaDescription").textContent =
+    manga.description || "توضیحی برای این مانگا ثبت نشده است.";
+
+  const cover = document.getElementById("detailMangaCover");
+
+  if(manga.cover_url){
+    cover.src = manga.cover_url;
+    cover.style.display = "block";
+  }else{
+    cover.removeAttribute("src");
+    cover.style.display = "none";
+  }
+
+  showPage("mangaDetailPage");
+
+  const list = document.getElementById("detailChapterList");
+  const count = document.getElementById("detailChapterCount");
+
+  list.textContent = "در حال دریافت فصل‌ها...";
+  count.textContent = "در حال بارگذاری...";
+
+  const {data,error} = await supabaseClient
+    .from("chapters")
+    .select("id,title,chapter_number")
+    .eq("manga_id", manga.id)
+    .order("chapter_number", {ascending:true});
+
+  if(error){
+    list.textContent = "خطا در دریافت فصل‌ها: " + error.message;
+    count.textContent = "";
+    return;
+  }
+
+  count.textContent = "تعداد فصل‌ها: " + (data?.length || 0);
+  list.innerHTML = "";
+
+  if(!data || !data.length){
+    list.textContent = "هنوز فصلی برای این مانگا ثبت نشده است.";
+    return;
+  }
+
+  data.forEach(chapter => {
+    const item = document.createElement("div");
+    item.className = "admin-item";
+
+    const title = document.createElement("strong");
+    title.textContent =
+      "فصل " + chapter.chapter_number + " - " + chapter.title;
+
+    item.appendChild(title);
+    list.appendChild(item);
+  });
+}
+
+function setupMangaCardClicks(){
+  ["mangaCards","recommendedCards"].forEach(containerId => {
+    const container = document.getElementById(containerId);
+    if(!container || container.dataset.clickReady) return;
+
+    container.dataset.clickReady = "yes";
+
+    container.addEventListener("click", event => {
+      if(event.target.closest(".favorite")) return;
+
+      const card = event.target.closest(".card");
+      if(!card) return;
+
+      const title = card.querySelector("h3")?.textContent?.trim();
+      if(title) openMangaDetails(title);
+    });
+  });
+}
+
+setupMangaCardClicks();
+
 function showPage(id){
   document.querySelectorAll(".page").forEach(p=>p.classList.remove("active"));
   document.getElementById(id).classList.add("active");
