@@ -1439,22 +1439,60 @@ function editManga(id){
 
 async function saveManga(){
   if(!canManage())return;
+
   const id=document.getElementById("editMangaId").value;
   const title=document.getElementById("adminMangaTitle").value.trim();
   const description=document.getElementById("adminMangaDescription").value.trim();
-  const cover_url=document.getElementById("adminMangaCover").value.trim();
   const category=document.getElementById("adminMangaCategory").value;
-  if(!title){setMessage("adminMessage","عنوان مانگا را وارد کن.");return}
+  const file=document.getElementById("adminMangaCover").files[0];
+
+  if(!title){
+    setMessage("adminMessage","عنوان مانگا را وارد کن.");
+    return;
+  }
+
+  if(file && (!["image/jpeg","image/png","image/webp"].includes(file.type) || file.size > 5*1024*1024)){
+    setMessage("adminMessage","عکس باید JPG، PNG یا WebP و حداکثر ۵ مگابایت باشد.");
+    return;
+  }
+
+  const oldManga=adminMangas.find(m=>String(m.id)===String(id));
+  let cover_url=oldManga?.cover_url||"";
+
+  setMessage("adminMessage","در حال ذخیره مانگا...");
+
+  if(file){
+    const ext=file.type==="image/png"?"png":file.type==="image/webp"?"webp":"jpg";
+    const path=`covers/${Date.now()}.${ext}`;
+
+    const {error:uploadError}=await supabaseClient.storage
+      .from("manga-pages").upload(path,file);
+
+    if(uploadError){
+      setMessage("adminMessage","خطای آپلود عکس: "+uploadError.message);
+      return;
+    }
+
+    const {data}=supabaseClient.storage
+      .from("manga-pages").getPublicUrl(path);
+
+    cover_url=data.publicUrl;
+  }
 
   const payload={title,description,cover_url,category};
-  setMessage("adminMessage","در حال ذخیره مانگا...");
+
   let result;
   if(id){
     result=await supabaseClient.from("manga").update(payload).eq("id",id);
   }else{
     result=await supabaseClient.from("manga").insert(payload);
   }
-  if(result.error){setMessage("adminMessage","ذخیره انجام نشد: "+result.error.message);return}
+
+  if(result.error){
+    setMessage("adminMessage","ذخیره انجام نشد: "+result.error.message);
+    return;
+  }
+
   resetMangaForm();
   await loadAdminMangas();
   await loadPublicManga();
