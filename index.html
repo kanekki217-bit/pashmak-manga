@@ -1237,6 +1237,16 @@ function renderProfile(){
   const name=profileData.name||meta.name||"";
   const nick=profileData.nickname||meta.nickname||"";
   document.getElementById("profileNick").textContent=nick||"پروفایل من";
+  const badges = document.getElementById("profileBadges");
+
+if (badges) {
+  badges.innerHTML =
+    currentRole === "owner"
+      ? '<span class="role-badge">👑 مالک سایت</span>'
+      : currentRole === "admin"
+      ? '<span class="role-badge">🛡️ مدیر سایت</span>'
+      : "";
+}
   document.getElementById("showName").textContent=name;
   document.getElementById("showNick").textContent=nick;
   document.getElementById("showPhone").textContent=profileData.phone||meta.phone||"ثبت نشده";
