@@ -859,17 +859,26 @@ async function openMangaDetails(mangaTitle){
     return;
   }
 
-  data.forEach(chapter => {
-    const item = document.createElement("div");
-    item.className = "admin-item";
+  
+data.forEach(chapter => {
+  const item = document.createElement("div");
+  item.className = "admin-item";
 
-    const title = document.createElement("strong");
-    title.textContent =
-      "فصل " + chapter.chapter_number + " - " + chapter.title;
+  const title = document.createElement("strong");
+  title.textContent =
+    "فصل " + chapter.chapter_number + " - " + chapter.title;
 
-    item.appendChild(title);
-    list.appendChild(item);
-  });
+  const button = document.createElement("button");
+  button.className = "btn";
+  button.textContent = "📖 خواندن فصل";
+
+  button.onclick = () => openChapterReader(chapter);
+
+  item.appendChild(title);
+  item.appendChild(button);
+  list.appendChild(item);
+});
+
 }
 
 function setupMangaCardClicks(){
