@@ -1628,6 +1628,24 @@ async function updateSubscriptionRequest(id,status){
 }
 
 function renderAdminMangas(){
+  async function loadAdminMangas(){
+  const area = document.getElementById("adminMangaList");
+  area.textContent = "در حال بارگذاری...";
+
+  const {data, error} = await supabaseClient
+    .from("manga")
+    .select("id,title,description,cover_url,category")
+    .order("id", {ascending:false});
+
+  if(error){
+    area.textContent = "خطا در دریافت مانگاها: " + error.message;
+    return;
+  }
+
+  adminMangas = data || [];
+  renderAdminMangas();
+  updateChapterMangaOptions();
+  }
   const area=document.getElementById("adminMangaList");
   if(!adminMangas.length){
     area.innerHTML="<p class='empty'>هنوز مانگایی در دیتابیس ثبت نشده است.</p>";
