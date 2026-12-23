@@ -1528,26 +1528,71 @@ async function updateSubscriptionRequest(id,status){
 
   if(!confirm(status==="approved"?"این پرداخت تأیید شود؟":"این درخواست رد شود؟"))return;
 
+  const {data:req,error:reqError}=await supabaseClient
+    .from("subscription_requests")
+    .select("id,user_id,plan_name")
+    .eq("id",id)
+    .single();
+
+  if(reqError || !req){
+    alert("خطا در دریافت درخواست پرداخت.");
+    return;
+  }
+
+  if(status==="approved"){
+    const months={
+      "۱ ماهه":1,
+      "۳ ماهه":3,
+      "۶ ماهه":6
+    }[req.plan_name];
+
+    if(!months || !req.user_id){
+      alert("اطلاعات اشتراک یا کاربر معتبر نیست.");
+      return;
+    }
+
+    const {data:oldSub}=await supabaseClient
+      .from("user_subscriptions")
+      .select("expires_at")
+      .eq("user_id",req.user_id)
+      .maybeSingle();
+
+    const now=new Date();
+    const oldExpiry=oldSub?.expires_at
+      ? new Date(oldSub.expires_at)
+      : now;
+
+    const startDate=oldExpiry>now?oldExpiry:now;
+    const expiry=new Date(startDate);
+    expiry.setMonth(expiry.getMonth()+months);
+
+    const {error:subError}=await supabaseClient
+      .from("user_subscriptions")
+      .upsert({
+        user_id:req.user_id,
+        status:"active",
+        expires_at:expiry.toISOString(),
+        updated_at:now.toISOString()
+      },{onConflict:"user_id"});
+
+    if(subError){
+      alert("خطا در فعال‌سازی اشتراک: "+subError.message);
+      return;
+    }
+  }
+
   const {error}=await supabaseClient
     .from("subscription_requests")
     .update({status:status})
     .eq("id",id);
 
   if(error){
-    alert("خطا در تغییر وضعیت: "+error.message);
+    alert("اشتراک ثبت شد، اما تغییر وضعیت درخواست ناموفق بود: "+error.message);
     return;
   }
 
-  alert("وضعیت درخواست تغییر کرد.");
+  alert(status==="approved"?"اشتراک کاربر فعال شد 💎":"درخواست پرداخت رد شد.");
   await loadSubscriptionRequests();
-        }
-async function loadAdminMangas(){
-  const {data,error}=await supabaseClient.from("manga")
-    .select("id,title,description,cover_url,category").order("id",{ascending:false});
-  if(error){setMessage("adminMessage","خطا در دریافت مانگاها: "+error.message);return}
-  adminMangas=data||[];
-  renderAdminMangas();
-  updateChapterMangaOptions();
 }
 
 function renderAdminMangas(){
