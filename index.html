@@ -419,6 +419,142 @@ body[data-pashmak-theme="sakura"] .sakura-petals {
   }
 }
 
+/* بخش انتخاب تم ها */
+.themes-panel {
+  background: linear-gradient(145deg, #542477, #32164f);
+  border: 1px solid #9861bd;
+  border-radius: 20px;
+  padding: 18px;
+  margin-top: 18px;
+  box-shadow: 0 5px 18px rgba(0,0,0,.25);
+}
+
+.themes-heading {
+  color: #fff;
+  text-align: center;
+  font-size: 22px;
+  font-weight: bold;
+  margin: 0 0 18px;
+}
+
+.theme-options {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 12px;
+}
+
+.theme-option {
+  position: relative;
+  min-height: 75px;
+  overflow: hidden;
+  border: 2px solid #a875d0;
+  border-radius: 14px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  padding: 12px 7px;
+  color: white;
+  font-size: 15px;
+  font-weight: bold;
+  cursor: pointer;
+  isolation: isolate;
+  transition: transform .2s, border-color .2s;
+}
+
+.theme-option:active {
+  transform: scale(.96);
+}
+
+.theme-option strong,
+.theme-option .theme-emoji {
+  position: relative;
+  z-index: 2;
+}
+
+.theme-purple {
+  background: linear-gradient(135deg, #32164f, #7540a0);
+}
+
+.theme-white {
+  background: linear-gradient(135deg, #ffffff, #c9c9c9);
+  color: #222;
+  border-color: #eeeeee;
+}
+
+.theme-blue {
+  background: linear-gradient(135deg, #102d50, #2879bd);
+}
+
+.theme-red {
+  background: linear-gradient(135deg, #351018, #9b263c);
+}
+
+.theme-sakura {
+  background: linear-gradient(135deg, #48263e, #b66f98);
+  border-color: #ffc1df;
+}
+
+.theme-sakura .preview-petals {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  pointer-events: none;
+}
+
+.preview-petals span {
+  position: absolute;
+  top: -15px;
+  color: #ffd2e7;
+  text-shadow: 0 0 5px #ff9dcc;
+  font-size: 15px;
+  animation: previewPetalFall linear infinite;
+}
+
+.preview-petals span:nth-child(1) {
+  left: 12%;
+  animation-duration: 5s;
+}
+
+.preview-petals span:nth-child(2) {
+  left: 38%;
+  animation-duration: 7s;
+  animation-delay: 1s;
+}
+
+.preview-petals span:nth-child(3) {
+  left: 68%;
+  animation-duration: 6s;
+  animation-delay: 2s;
+}
+
+.preview-petals span:nth-child(4) {
+  left: 88%;
+  animation-duration: 8s;
+  animation-delay: 1.5s;
+}
+
+@keyframes previewPetalFall {
+  0% {
+    transform: translateY(-10px) rotate(0deg);
+    opacity: 0;
+  }
+  20% {
+    opacity: 1;
+  }
+  100% {
+    transform: translateY(100px) rotate(220deg);
+    opacity: 0;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .preview-petals span {
+    animation: none;
+    display: none;
+  }
+}
+
 </style>
 </head>
 <body>
