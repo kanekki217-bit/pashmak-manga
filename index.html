@@ -356,6 +356,69 @@ body[data-pashmak-theme="sakura"] .bottom button {
   font-size: 24px;
 }
 
+/* گلبرگ های متحرک تم ساکورا */
+.sakura-petals {
+  display: none;
+  position: fixed;
+  inset: 0;
+  overflow: hidden;
+  pointer-events: none;
+  z-index: 9999;
+}
+
+body[data-pashmak-theme="sakura"] .sakura-petals {
+  display: block;
+}
+
+.sakura-petals span {
+  position: absolute;
+  top: -40px;
+  color: #ffc1df;
+  font-size: 19px;
+  opacity: .8;
+  text-shadow: 0 0 8px #ff9dcc;
+  animation: sakuraFall linear infinite;
+}
+
+.sakura-petals span:nth-child(1) { left: 5%; animation-duration: 13s; }
+.sakura-petals span:nth-child(2) { left: 13%; animation-duration: 17s; animation-delay: 3s; }
+.sakura-petals span:nth-child(3) { left: 22%; animation-duration: 15s; animation-delay: 6s; }
+.sakura-petals span:nth-child(4) { left: 31%; animation-duration: 19s; animation-delay: 1s; }
+.sakura-petals span:nth-child(5) { left: 40%; animation-duration: 14s; animation-delay: 5s; }
+.sakura-petals span:nth-child(6) { left: 49%; animation-duration: 18s; animation-delay: 2s; }
+.sakura-petals span:nth-child(7) { left: 58%; animation-duration: 16s; animation-delay: 7s; }
+.sakura-petals span:nth-child(8) { left: 67%; animation-duration: 20s; animation-delay: 4s; }
+.sakura-petals span:nth-child(9) { left: 76%; animation-duration: 15s; animation-delay: 8s; }
+.sakura-petals span:nth-child(10) { left: 85%; animation-duration: 18s; animation-delay: 2s; }
+.sakura-petals span:nth-child(11) { left: 94%; animation-duration: 14s; animation-delay: 6s; }
+.sakura-petals span:nth-child(12) { left: 18%; animation-duration: 21s; animation-delay: 9s; }
+.sakura-petals span:nth-child(13) { left: 72%; animation-duration: 17s; animation-delay: 10s; }
+.sakura-petals span:nth-child(14) { left: 90%; animation-duration: 19s; animation-delay: 5s; }
+
+@keyframes sakuraFall {
+  0% {
+    transform: translate(0,-40px) rotate(0deg);
+    opacity: 0;
+  }
+  10% {
+    opacity: .8;
+  }
+  50% {
+    transform: translate(-35px,50vh) rotate(180deg);
+  }
+  100% {
+    transform: translate(35px,110vh) rotate(360deg);
+    opacity: 0;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .sakura-petals span {
+    animation: none;
+    display: none;
+  }
+}
+
 </style>
 </head>
 <body>
