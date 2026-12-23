@@ -1229,7 +1229,28 @@ function showProfile(){
   showPage("profilePage");
 }
 function goProfile(){currentUser?showProfile():showAuth()}
+async function loadSubscriptionBadge(){
+  const badges = document.getElementById("profileBadges");
+  if (!badges || !currentUser) return;
 
+  const {data, error} = await supabaseClient
+    .from("user_subscriptions")
+    .select("status, expires_at")
+    .eq("user_id", currentUser.id)
+    .maybeSingle();
+
+  const active = !error && data &&
+    data.status === "active" &&
+    new Date(data.expires_at) > new Date();
+
+  document.getElementById("showSubscription").textContent =
+    active ? "فعال" : "بدون اشتراک";
+
+  if (active) {
+    badges.innerHTML +=
+      ' <span class="role-badge">💎 اشتراک‌دار</span>';
+  }
+    }
 function renderProfile(){
   if(!currentUser||!profileData)return;
   loadPashmakTheme();
