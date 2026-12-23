@@ -1593,7 +1593,7 @@ async function saveManga(){
   const id=document.getElementById("editMangaId").value;
   const title=document.getElementById("adminMangaTitle").value.trim();
   const description=document.getElementById("adminMangaDescription").value.trim();
-  const category=document.getElementById("adminMangaCategory").value;
+  const category=getSelectedMangaGenres().join(", ");
   const file=document.getElementById("adminMangaCover").files[0];
 
   if(!title){
