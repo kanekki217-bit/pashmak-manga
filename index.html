@@ -1626,9 +1626,7 @@ async function updateSubscriptionRequest(id,status){
   alert(status==="approved"?"اشتراک کاربر فعال شد 💎":"درخواست پرداخت رد شد.");
   await loadSubscriptionRequests();
 }
-
-function renderAdminMangas(){
-  async function loadAdminMangas(){
+async function loadAdminMangas(){
   const area = document.getElementById("adminMangaList");
   area.textContent = "در حال بارگذاری...";
 
@@ -1645,7 +1643,9 @@ function renderAdminMangas(){
   adminMangas = data || [];
   renderAdminMangas();
   updateChapterMangaOptions();
-  }
+}
+function renderAdminMangas(){
+  
   const area=document.getElementById("adminMangaList");
   if(!adminMangas.length){
     area.innerHTML="<p class='empty'>هنوز مانگایی در دیتابیس ثبت نشده است.</p>";
