@@ -881,6 +881,93 @@ data.forEach(chapter => {
 
 }
 
+let readerPages = [];
+let readerPageIndex = 0;
+
+async function openChapterReader(chapter) {
+  showPage("chapterReaderPage");
+
+  document.getElementById("readerChapterTitle").textContent =
+    "فصل " + chapter.chapter_number + " - " + chapter.title;
+
+  document.getElementById("readerLoading").style.display = "block";
+  document.getElementById("readerBook").style.display = "none";
+  document.getElementById("readerMessage").textContent = "";
+
+  const { data, error } = await supabaseClient
+    .from("chapter_pages")
+    .select("page_number,image_url")
+    .eq("chapter_id", chapter.id)
+    .order("page_number", { ascending: true });
+
+  document.getElementById("readerLoading").style.display = "none";
+
+  if (error) {
+    document.getElementById("readerMessage").textContent =
+      "خطا در دریافت صفحات: " + error.message;
+    return;
+  }
+
+  if (!data || !data.length) {
+    document.getElementById("readerMessage").textContent =
+      "هنوز عکسی برای این فصل ثبت نشده است.";
+    return;
+  }
+
+  readerPages = data;
+  readerPageIndex = 0;
+
+  document.getElementById("readerBook").style.display = "block";
+
+  const image = document.getElementById("readerImage");
+
+  image.onclick = function(event) {
+    const rect = image.getBoundingClientRect();
+    const x = event.clientX - rect.left;
+
+    if (x < rect.width / 2) {
+      nextReaderPage();
+    } else {
+      previousReaderPage();
+    }
+  };
+
+  showReaderPage();
+}
+
+function showReaderPage() {
+  if (!readerPages.length) return;
+
+  const page = readerPages[readerPageIndex];
+
+  document.getElementById("readerImage").src = page.image_url;
+
+  document.getElementById("readerPageNumber").textContent =
+    "فصل " +
+    document.getElementById("readerChapterTitle").textContent.replace("فصل ", "") +
+    " | صفحه " +
+    (readerPageIndex + 1) +
+    " از " +
+    readerPages.length;
+}
+
+function nextReaderPage() {
+  if (readerPageIndex < readerPages.length - 1) {
+    readerPageIndex++;
+    showReaderPage();
+  } else {
+    document.getElementById("readerMessage").textContent =
+      "به پایان این فصل رسیدی 💜";
+  }
+}
+
+function previousReaderPage() {
+  if (readerPageIndex > 0) {
+    readerPageIndex--;
+    showReaderPage();
+  }
+}
+
 function setupMangaCardClicks(){
   ["mangaCards","recommendedCards"].forEach(containerId => {
     const container = document.getElementById(containerId);
