@@ -1861,6 +1861,7 @@ async function markChapterCompleted(chapterId) {
 
   if (error) {
     console.error("خطا در ثبت چپتر خوانده‌شده:", error);
+alert("خطای ثبت چپتر: " + error.message);
     return;
   }
 
