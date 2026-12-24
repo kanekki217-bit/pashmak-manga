@@ -3631,5 +3631,56 @@ if ("serviceWorker" in navigator) {
   });
 }
   </script>
+  <script>
+let pashmakInstallPrompt = null;
+
+function isPashmakInstalled() {
+  return window.matchMedia("(display-mode: standalone)").matches ||
+         window.navigator.standalone === true;
+}
+
+function updateAppBanner() {
+  const banner = document.getElementById("appDownloadBanner");
+  if (!banner) return;
+
+  const dismissed = localStorage.getItem("pashmakBannerDismissed");
+
+  if (isPashmakInstalled() || dismissed === "yes") {
+    banner.style.display = "none";
+  } else {
+    banner.style.display = "block";
+  }
+}
+
+window.addEventListener("beforeinstallprompt", (event) => {
+  event.preventDefault();
+  pashmakInstallPrompt = event;
+  updateAppBanner();
+});
+
+window.addEventListener("appinstalled", () => {
+  pashmakInstallPrompt = null;
+  localStorage.setItem("pashmakBannerDismissed", "yes");
+  updateAppBanner();
+});
+
+function dismissAppBanner() {
+  localStorage.setItem("pashmakBannerDismissed", "yes");
+  updateAppBanner();
+}
+
+async function installPashmakApp() {
+  if (!pashmakInstallPrompt) {
+    alert("برای نصب، از منوی مرورگر گزینه Install app یا افزودن به صفحه اصلی را انتخاب کن.");
+    return;
+  }
+
+  pashmakInstallPrompt.prompt();
+  await pashmakInstallPrompt.userChoice;
+  pashmakInstallPrompt = null;
+}
+
+updateAppBanner();
+  </script>
 </body>
 </html>
