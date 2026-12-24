@@ -2986,6 +2986,76 @@ async function loadChapterPagesForManagement() {
     `${pages.length.toLocaleString("fa-IR")} صفحه پیدا شد.`);
 }
 
+async function replaceMangaPage(pageNumber) {
+  if (!canManage()) return;
+
+  const chapterId = document.getElementById("selectedPageChapter").value;
+
+  if (!chapterId) {
+    setMessage("chapterPageMessage", "اول یک فصل انتخاب کن.");
+    return;
+  }
+
+  const fileInput = document.createElement("input");
+  fileInput.type = "file";
+  fileInput.accept = "image/jpeg,image/png,image/webp";
+
+  fileInput.onchange = async () => {
+    const file = fileInput.files[0];
+    if (!file) return;
+
+    if (!["image/jpeg", "image/png", "image/webp"].includes(file.type)) {
+      setMessage("chapterPageMessage", "فقط JPG، PNG یا WebP مجاز است.");
+      return;
+    }
+
+    if (file.size > 5 * 1024 * 1024) {
+      setMessage("chapterPageMessage", "حجم تصویر نباید بیشتر از ۵ مگابایت باشد.");
+      return;
+    }
+
+    try {
+      setMessage("chapterPageMessage", "در حال جایگزینی تصویر...");
+
+      const ext = file.type === "image/png" ? "png" :
+                  file.type === "image/webp" ? "webp" : "jpg";
+
+      const path = `${chapterId}/${Date.now()}_replace_${pageNumber}.${ext}`;
+
+      const { error: uploadError } = await supabaseClient.storage
+        .from("manga-pages")
+        .upload(path, file);
+
+      if (uploadError) throw uploadError;
+
+      const { data: publicData } = supabaseClient.storage
+        .from("manga-pages")
+        .getPublicUrl(path);
+
+      const { data, error: updateError } = await supabaseClient
+        .from("chapter_pages")
+        .update({ image_url: publicData.publicUrl })
+        .eq("chapter_id", Number(chapterId))
+        .eq("page_number", pageNumber)
+        .select("page_number");
+
+      if (updateError) throw updateError;
+      if (!data || !data.length) {
+        throw new Error("صفحه موردنظر پیدا نشد.");
+      }
+
+      setMessage("chapterPageMessage", `تصویر صفحه ${pageNumber} جایگزین شد.`);
+      await loadChapterPagesForManagement();
+
+    } catch (error) {
+      console.error("خطای جایگزینی تصویر:", error);
+      setMessage("chapterPageMessage", "خطا: " + error.message);
+    }
+  };
+
+  fileInput.click();
+}
+
 async function deleteMangaPage(pageNumber) {
   if (!canManage()) return;
 
