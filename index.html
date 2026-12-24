@@ -3643,8 +3643,7 @@ function updateAppBanner() {
   const banner = document.getElementById("appDownloadBanner");
   if (!banner) return;
 
-  const dismissed = localStorage.getItem("pashmakBannerDismissed");
-
+  const dismissed = sessionStorage.getItem("pashmakBannerDismissed");
   if (isPashmakInstalled() || dismissed === "yes") {
     banner.style.display = "none";
   } else {
