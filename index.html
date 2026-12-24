@@ -249,6 +249,25 @@ body[data-pashmak-theme="sakura"] .bottom button {
     linear-gradient(135deg,#682da0,#25113e,#171020);
   border-bottom:1px solid #a65de0;
 }
+  .profile-banner-video{
+  position:absolute;
+  top:0;
+  left:0;
+  width:100%;
+  height:100%;
+  object-fit:cover;
+  z-index:0;
+  pointer-events:none;
+}
+
+.profile-hero > *{
+  position:relative;
+  z-index:1;
+}
+
+.profile-hero{
+  isolation:isolate;
+}
 .profile-avatar-frame{
   width:126px;
   height:126px;
