@@ -1,0 +1,13 @@
+{
+  "name": "پشمک مانگا",
+  "short_name": "پشمک",
+  "description": "دنیای مانگا و انیمه",
+  "lang": "fa",
+  "dir": "rtl",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "portrait",
+  "background_color": "#160d20",
+  "theme_color": "#24113e"
+}
