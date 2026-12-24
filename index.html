@@ -2267,6 +2267,7 @@ if (badges) {
     currentRole === "owner" ? "مالک" :
     currentRole === "admin" ? "مدیر" :
     currentRole === "editor" ? "ویرایشگر" : "کاربر";
+  updateReadChapterCount();
   document.getElementById("showName").textContent=name;
   document.getElementById("showNick").textContent=nick;
   document.getElementById("showPhone").textContent=profileData.phone||meta.phone||"ثبت نشده";
