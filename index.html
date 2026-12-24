@@ -2896,6 +2896,172 @@ function chooseChapterForPages(chapterId){
   setMessage("chapterPageMessage", "فصل برای آپلود انتخاب شد.");
 }
 
+async function uploadChapterArchive() {
+  if (!canManage()) return;
+
+  const chapterId = document.getElementById("selectedPageChapter").value;
+  const file = document.getElementById("chapterArchiveFile").files[0];
+
+  if (!chapterId) {
+    setMessage("chapterPageMessage", "اول یک فصل انتخاب کن.");
+    return;
+  }
+
+  if (!file) {
+    setMessage("chapterPageMessage", "فایل PDF یا ZIP انتخاب کن.");
+    return;
+  }
+
+  if (file.size > 50 * 1024 * 1024) {
+    setMessage("chapterPageMessage", "حجم فایل نباید بیشتر از ۵۰ مگابایت باشد.");
+    return;
+  }
+
+  setMessage("chapterPageMessage", "در حال آماده‌سازی صفحات...");
+
+  try {
+    const { data: oldPages, error: readError } = await supabaseClient
+      .from("chapter_pages")
+      .select("page_number")
+      .eq("chapter_id", Number(chapterId))
+      .order("page_number", { ascending: false })
+      .limit(1);
+
+    if (readError) throw readError;
+
+    let pageNumber = (oldPages?.[0]?.page_number || 0) + 1;
+    let images = [];
+
+    if (file.name.toLowerCase().endsWith(".pdf") ||
+        file.type === "application/pdf") {
+
+      if (!window.pdfjsLib) throw new Error("کتابخانه PDF بارگذاری نشده است.");
+
+      pdfjsLib.GlobalWorkerOptions.workerSrc =
+        "https://cdn.jsdelivr.net/npm/pdfjs-dist@3.11.174/build/pdf.worker.min.js";
+
+      const pdf = await pdfjsLib.getDocument({
+        data: await file.arrayBuffer()
+      }).promise;
+
+      if (pdf.numPages > 100) {
+        throw new Error("هر چپتر حداکثر می‌تواند ۱۰۰ صفحه داشته باشد.");
+      }
+
+      for (let i = 1; i <= pdf.numPages; i++) {
+        setMessage("chapterPageMessage", `در حال تبدیل صفحه ${i} از ${pdf.numPages}...`);
+
+        const page = await pdf.getPage(i);
+        const viewport = page.getViewport({ scale: 1.4 });
+        const canvas = document.createElement("canvas");
+        const context = canvas.getContext("2d");
+
+        canvas.width = viewport.width;
+        canvas.height = viewport.height;
+
+        await page.render({
+          canvasContext: context,
+          viewport
+        }).promise;
+
+        const blob = await new Promise(resolve =>
+          canvas.toBlob(resolve, "image/jpeg", 0.8)
+        );
+
+        canvas.width = 0;
+        canvas.height = 0;
+
+        if (!blob) throw new Error("تبدیل صفحه PDF ناموفق بود.");
+
+        images.push({
+          name: `page-${i}.jpg`,
+          blob
+        });
+      }
+
+    } else if (file.name.toLowerCase().endsWith(".zip") ||
+               file.type === "application/zip" ||
+               file.type === "application/x-zip-compressed") {
+
+      if (!window.JSZip) throw new Error("کتابخانه ZIP بارگذاری نشده است.");
+
+      const zip = await JSZip.loadAsync(file);
+
+      const entries = Object.values(zip.files)
+        .filter(item =>
+          !item.dir && /\.(jpe?g|png|webp)$/i.test(item.name)
+        )
+        .sort((a, b) =>
+          a.name.localeCompare(b.name, undefined, { numeric: true })
+        );
+
+      if (!entries.length) {
+        throw new Error("داخل ZIP هیچ تصویر JPG، PNG یا WebP پیدا نشد.");
+      }
+
+      if (entries.length > 100) {
+        throw new Error("هر چپتر حداکثر می‌تواند ۱۰۰ صفحه داشته باشد.");
+      }
+
+      for (const entry of entries) {
+        const blob = await entry.async("blob");
+        images.push({
+          name: entry.name,
+          blob
+        });
+      }
+
+    } else {
+      throw new Error("فرمت فایل باید PDF یا ZIP باشد.");
+    }
+
+    for (const image of images) {
+      if (image.blob.size > 5 * 1024 * 1024) {
+        throw new Error(`حجم تصویر ${image.name} بیشتر از ۵ مگابایت است.`);
+      }
+
+      const ext = image.name.split(".").pop().toLowerCase();
+      const mime = ext === "png" ? "image/png" :
+                   ext === "webp" ? "image/webp" : "image/jpeg";
+
+      const path = `${chapterId}/${Date.now()}_${pageNumber}.${ext}`;
+      const imageFile = new File([image.blob], `page.${ext}`, { type: mime });
+
+      setMessage("chapterPageMessage",
+        `در حال آپلود صفحه ${pageNumber - (oldPages?.[0]?.page_number || 0)} از ${images.length}...`
+      );
+
+      const { error: uploadError } = await supabaseClient.storage
+        .from("manga-pages")
+        .upload(path, imageFile);
+
+      if (uploadError) throw uploadError;
+
+      const { data: publicData } = supabaseClient.storage
+        .from("manga-pages").getPublicUrl(path);
+
+      const { error: insertError } = await supabaseClient
+        .from("chapter_pages")
+        .insert({
+          chapter_id: Number(chapterId),
+          page_number: pageNumber,
+          image_url: publicData.publicUrl
+        });
+
+      if (insertError) throw insertError;
+
+      pageNumber++;
+    }
+
+    document.getElementById("chapterArchiveFile").value = "";
+    setMessage("chapterPageMessage", "همه صفحات فایل با موفقیت آپلود شدند.");
+
+  } catch (error) {
+    console.error("خطای آپلود فایل چپتر:", error);
+    setMessage("chapterPageMessage", "خطا: " + error.message);
+  }
+}
+
 async function uploadChapterPages(){
   if (!canManage()) return;
 
