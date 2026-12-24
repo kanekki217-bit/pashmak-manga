@@ -1024,6 +1024,32 @@ body.reader-mode .bottom {
 }
 
 
+body.reader-mode,
+body.reader-mode html {
+  overflow: hidden !important;
+  overscroll-behavior: none;
+}
+
+body.reader-mode main,
+body.reader-mode #chapterReaderPage,
+body.reader-mode #chapterReaderPage .profile-box,
+body.reader-mode #readerBook {
+  overflow: hidden !important;
+  overscroll-behavior: none;
+  touch-action: pan-x;
+}
+
+body.reader-mode #readerImage {
+  touch-action: none;
+  user-select: none;
+  -webkit-user-drag: none;
+}
+
+body.reader-mode .bottom {
+  position: fixed !important;
+  bottom: 0 !important;
+}
+
 </style>
 </head>
 <body>
