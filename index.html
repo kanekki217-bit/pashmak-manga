@@ -2969,6 +2969,14 @@ async function loadChapterPagesForManagement() {
               loading="lazy"
               style="display:block;width:110px;max-height:160px;object-fit:contain;margin:10px auto;border-radius:10px;">`
           : `<p class="small">تصویر معتبر نیست.</p>`
+                  <div style="display:flex;gap:8px;justify-content:center;flex-wrap:wrap;">
+          <button class="secondary" onclick="replaceMangaPage(${Number(page.page_number)})">
+            🖼️ جایگزینی تصویر
+          </button>
+          <button class="secondary" onclick="deleteMangaPage(${Number(page.page_number)})">
+            🗑️ حذف صفحه
+          </button>
+        </div>
         }
       </div>
     `;
