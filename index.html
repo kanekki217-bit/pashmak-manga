@@ -2061,39 +2061,35 @@ async function openMangaDetails(mangaTitle){
 
   showPage("mangaDetailPage");
 
-  const list = document.getElementById("detailChapterList");
+  
   const count = document.getElementById("detailChapterCount");
+  const firstLabel = document.getElementById("firstChapterLabel");
 
-  list.textContent = "در حال دریافت فصل‌ها...";
-  count.textContent = "در حال بارگذاری...";
+  count.textContent = "در حال بارگذاری فصل‌ها...";
 
-  const {data,error} = await supabaseClient
+  const { data, error } = await supabaseClient
     .from("chapters")
     .select("id,title,chapter_number,manga_id")
     .eq("manga_id", manga.id)
-    .order("chapter_number", {ascending:true});
+    .order("chapter_number", { ascending: true });
 
-  if(error){
-    list.textContent = "خطا در دریافت فصل‌ها: " + error.message;
-    count.textContent = "";
-    return;
-  }
-readerMangaChapters = data || [];
-  count.textContent = "تعداد فصل‌ها: " + (data?.length || 0);
-  list.innerHTML = "";
-
-  if(!data || !data.length){
-    list.textContent = "هنوز فصلی برای این مانگا ثبت نشده است.";
+  if (error) {
+    count.textContent = "خطا در دریافت فصل‌ها: " + error.message;
+    firstLabel.textContent = "خطا در بارگذاری";
     return;
   }
 
-  
+  readerMangaChapters = data || [];
+  count.textContent =
+    "تعداد فصل‌ها: " + readerMangaChapters.length.toLocaleString("fa-IR");
 
-const firstLabel = document.getElementById("firstChapterLabel");
-if (firstLabel && readerMangaChapters.length) {
-  firstLabel.textContent =
-    "فصل " + readerMangaChapters[0].chapter_number;
-}
+  if (readerMangaChapters.length > 0) {
+    firstLabel.textContent =
+      "فصل " + readerMangaChapters[0].chapter_number;
+  } else {
+    firstLabel.textContent = "هنوز فصلی ثبت نشده";
+  }
+
 
 
 }
