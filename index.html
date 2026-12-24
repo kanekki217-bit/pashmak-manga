@@ -888,23 +888,23 @@ body[data-pashmak-theme="darkSakura"] .dark-sakura-petals {
 }
 /* طراحی تمام‌صفحه مطالعه مانگا */
 #chapterReaderPage {
-  background: #000;
+  background: #08060b;
   width: 100%;
   margin: 0;
-  padding: 0;
+  padding: 10px 0;
 }
 
 #chapterReaderPage .profile-box {
-  width: 100%;
-  max-width: none;
-  min-height: 100vh;
-  margin: 0;
-  padding: 18px 0;
+  width: calc(100% - 16px);
+  max-width: 700px;
+  min-height: auto;
+  margin: 12px auto;
+  padding: 14px 8px;
   box-sizing: border-box;
-  background: #000;
-  border: none;
-  border-radius: 0;
-  box-shadow: none;
+  background: #100d14;
+  border: 1px solid #34283f;
+  border-radius: 16px;
+  box-shadow: 0 5px 20px #0008;
   color: #fff;
 }
 
@@ -912,13 +912,17 @@ body[data-pashmak-theme="darkSakura"] .dark-sakura-petals {
   color: #fff;
   text-align: center;
   font-size: 19px;
-  margin: 18px 12px;
+  margin: 12px 6px;
+}
+
+.reader-chapter-selector {
+  margin: 10px 8px;
 }
 
 #readerPageNumber {
   color: #ccc;
   text-align: center;
-  margin: 12px;
+  margin: 10px;
 }
 
 #readerBook {
@@ -932,7 +936,7 @@ body[data-pashmak-theme="darkSakura"] .dark-sakura-petals {
   max-width: 100% !important;
   height: auto !important;
   display: block;
-  border-radius: 0 !important;
+  border-radius: 5px !important;
   object-fit: contain;
 }
 
