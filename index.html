@@ -3644,7 +3644,11 @@ function updateAppBanner() {
   if (!banner) return;
 
   const dismissed = sessionStorage.getItem("pashmakBannerDismissed");
-  if (isPashmakInstalled() || dismissed === "yes") {
+  if (
+  isPashmakInstalled() ||
+  localStorage.getItem("pashmakAppInstalled") === "yes" ||
+  dismissed === "yes"
+) {
     banner.style.display = "none";
   } else {
     banner.style.display = "block";
