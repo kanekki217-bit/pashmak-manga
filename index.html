@@ -701,6 +701,138 @@ body[data-pashmak-theme="sakura"] .sakura-petals {
   from { background-position: 0 0; }
   to { background-position: 24px 24px; }
 }
+  
+/* طرح و انیمیشن بنرهای پروفایل */
+.profile-banner {
+  position: relative;
+  overflow: hidden;
+  isolation: isolate;
+  background: #21152f;
+}
+
+.profile-banner::before,
+.profile-banner::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+}
+
+/* ساکورا */
+.profile-banner.banner-sakura {
+  background:
+    linear-gradient(180deg,#30204d,#8c568b 65%,#30213c);
+}
+.profile-banner.banner-sakura::before {
+  content: "🌸　🌸　🌳　🌸　🌸";
+  font-size: 45px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  animation: sakuraTree 3s ease-in-out infinite alternate;
+}
+.profile-banner.banner-sakura::after {
+  content: "✿　❀　✿　❀　✿";
+  color: #ffd9ef;
+  font-size: 20px;
+  animation: sakuraPetals 5s linear infinite;
+}
+
+/* آسمان شب */
+.profile-banner.banner-space {
+  background:
+    radial-gradient(circle at 78% 28%,#fff5b5 0 17px,transparent 18px),
+    radial-gradient(circle at 20% 25%,#fff 0 1px,transparent 2px),
+    radial-gradient(circle at 45% 15%,#fff 0 1px,transparent 2px),
+    radial-gradient(circle at 65% 65%,#fff 0 1px,transparent 2px),
+    linear-gradient(150deg,#080d2c,#25174c,#090b20);
+}
+.profile-banner.banner-space::before {
+  content: "☄";
+  color: #fff3bd;
+  font-size: 45px;
+  animation: shootingStar 3s ease-in-out infinite;
+}
+
+/* آبشار */
+.profile-banner.banner-waterfall {
+  background:
+    linear-gradient(90deg,#123d50,#4eb5c8,#123d50,#76d5e0,#163c55),
+    linear-gradient(#173c4c,#8bdde8);
+  background-size: 100% 100%;
+}
+.profile-banner.banner-waterfall::before {
+  background: repeating-linear-gradient(
+    90deg,
+    transparent 0 12px,
+    #d7fbff88 13px 16px,
+    transparent 17px 29px
+  );
+  animation: waterfallFlow 1s linear infinite;
+}
+.profile-banner.banner-waterfall::after {
+  background: radial-gradient(ellipse at 50% 100%,#d7fbff88,transparent 55%);
+}
+
+/* باران */
+.profile-banner.banner-rain {
+  background: linear-gradient(160deg,#111b35,#344d68,#17243c);
+}
+.profile-banner.banner-rain::before {
+  background: repeating-linear-gradient(
+    110deg,
+    transparent 0 13px,
+    #c5eaff99 14px 15px,
+    transparent 16px 27px
+  );
+  animation: rainFall 0.6s linear infinite;
+}
+.profile-banner.banner-rain::after {
+  background: radial-gradient(ellipse at 50% 100%,#91c9e855,transparent 65%);
+}
+
+/* حرکت‌ها */
+@keyframes sakuraTree {
+  from { transform: translateY(2px); }
+  to { transform: translateY(-3px); }
+}
+@keyframes sakuraPetals {
+  from { transform: translate(20px,-25px); opacity: 0.3; }
+  to { transform: translate(-25px,45px); opacity: 1; }
+}
+@keyframes shootingStar {
+  0%, 65% { transform: translate(-35px,-20px); opacity: 0; }
+  75% { opacity: 1; }
+  100% { transform: translate(70px,35px); opacity: 0; }
+}
+@keyframes waterfallFlow {
+  from { background-position: 0 0; }
+  to { background-position: 0 35px; }
+}
+@keyframes rainFall {
+  from { background-position: 0 0; }
+  to { background-position: -20px 35px; }
+}
+
+/* ظاهر کارت‌های انتخاب بنر */
+.banner-option {
+  color: white !important;
+  min-height: 75px;
+  border: 1px solid #a65de0 !important;
+}
+.banner-sakura {
+  background: linear-gradient(135deg,#9b568d,#352044) !important;
+}
+.banner-space {
+  background: linear-gradient(135deg,#101638,#49316c) !important;
+}
+.banner-waterfall {
+  background: linear-gradient(135deg,#167b91,#12394e) !important;
+}
+.banner-rain {
+  background: linear-gradient(135deg,#344d68,#151e36) !important;
+}
+
 </style>
 </head>
 <body>
