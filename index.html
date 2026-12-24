@@ -2158,6 +2158,7 @@ function renderProfile(){
   if(!currentUser||!profileData)return;
   loadPashmakTheme();
 loadProfileFrame();
+  loadProfileBanner();
 const meta=currentUser.user_metadata||{};
   const name=profileData.name||meta.name||"";
   const nick=profileData.nickname||meta.nickname||"";
