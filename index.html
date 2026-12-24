@@ -1927,6 +1927,10 @@ function showReaderPage() {
     (readerPageIndex + 1) +
     " از " +
     readerPages.length;
+
+  if (readerPageIndex === readerPages.length - 1) {
+    markChapterCompleted(currentReaderChapterId);
+  }
 }
 
 function nextReaderPage() {
