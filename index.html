@@ -2220,6 +2220,12 @@ setupMangaCardClicks();
 function showPage(id){
   document.querySelectorAll(".page").forEach(p=>p.classList.remove("active"));
   document.getElementById(id).classList.add("active");
+
+  document.body.classList.toggle(
+    "reader-mode",
+    id === "chapterReaderPage"
+  );
+
   window.scrollTo(0,0);
 }
 function showHome(){showPage("homePage");filterManga()}
