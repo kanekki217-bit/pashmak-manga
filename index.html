@@ -3664,7 +3664,7 @@ window.addEventListener("appinstalled", () => {
 });
 
 function dismissAppBanner() {
-  localStorage.setItem("pashmakBannerDismissed", "yes");
+  sessionStorage.setItem("pashmakBannerDismissed", "yes");
   updateAppBanner();
 }
 
