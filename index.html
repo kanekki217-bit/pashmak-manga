@@ -1666,6 +1666,51 @@ function loadProfileFrame() {
 
   applyProfileFrame(savedFrame);
 }
+  
+/* مدیریت بنر پروفایل */
+
+function applyProfileBanner(banner) {
+  const allowedBanners = ["sakura", "space", "waterfall", "rain"];
+
+  if (!allowedBanners.includes(banner)) {
+    banner = "sakura";
+  }
+
+  const bannerBox = document.querySelector(".profile-banner");
+  if (!bannerBox) return;
+
+  bannerBox.classList.remove(
+    "banner-sakura",
+    "banner-space",
+    "banner-waterfall",
+    "banner-rain"
+  );
+
+  bannerBox.classList.add("banner-" + banner);
+}
+
+function setProfileBanner(banner) {
+  const allowedBanners = ["sakura", "space", "waterfall", "rain"];
+
+  if (!allowedBanners.includes(banner)) return;
+
+  if (!currentUser) {
+    alert("برای انتخاب بنر ابتدا وارد حساب شو.");
+    return;
+  }
+
+  localStorage.setItem("pashmakBanner_" + currentUser.id, banner);
+  applyProfileBanner(banner);
+}
+
+function loadProfileBanner() {
+  const savedBanner = currentUser
+    ? localStorage.getItem("pashmakBanner_" + currentUser.id) || "sakura"
+    : "sakura";
+
+  applyProfileBanner(savedBanner);
+}
+
 async function openMangaDetails(mangaTitle){
   const manga = publicMangaData.find(m => m.title === mangaTitle);
 
