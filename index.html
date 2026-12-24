@@ -2927,6 +2927,98 @@ function chooseChapterForPages(chapterId){
   setMessage("chapterPageMessage", "فصل برای آپلود انتخاب شد.");
 }
 
+async function insertMangaPage() {
+  if (!canManage()) return;
+
+  const chapterId = document.getElementById("selectedPageChapter").value;
+  const position = Number(document.getElementById("insertPageNumber").value);
+  const file = document.getElementById("insertPageFile").files[0];
+
+  if (!chapterId) {
+    setMessage("chapterPageMessage", "اول یک فصل انتخاب کن.");
+    return;
+  }
+
+  if (!Number.isInteger(position) || position < 1) {
+    setMessage("chapterPageMessage", "شماره صفحه معتبر وارد کن.");
+    return;
+  }
+
+  if (!file || !["image/jpeg", "image/png", "image/webp"].includes(file.type)) {
+    setMessage("chapterPageMessage", "یک تصویر JPG، PNG یا WebP انتخاب کن.");
+    return;
+  }
+
+  if (file.size > 5 * 1024 * 1024) {
+    setMessage("chapterPageMessage", "حجم تصویر نباید بیشتر از ۵ مگابایت باشد.");
+    return;
+  }
+
+  setMessage("chapterPageMessage", "در حال آماده‌سازی درج صفحه...");
+
+  try {
+    const { data: pages, error: readError } = await supabaseClient
+      .from("chapter_pages")
+      .select("page_number")
+      .eq("chapter_id", Number(chapterId))
+      .order("page_number", { ascending: false });
+
+    if (readError) throw readError;
+
+    const total = pages.length;
+
+    if (position > total + 1) {
+      throw new Error(`شماره صفحه حداکثر می‌تواند ${total + 1} باشد.`);
+    }
+
+    const ext = file.type === "image/png" ? "png" :
+                file.type === "image/webp" ? "webp" : "jpg";
+
+    const path = `${chapterId}/${Date.now()}_insert.${ext}`;
+
+    const { error: uploadError } = await supabaseClient.storage
+      .from("manga-pages")
+      .upload(path, file);
+
+    if (uploadError) throw uploadError;
+
+    const { data: publicData } = supabaseClient.storage
+      .from("manga-pages")
+      .getPublicUrl(path);
+
+    for (const page of pages) {
+      if (page.page_number >= position) {
+        const { error } = await supabaseClient
+          .from("chapter_pages")
+          .update({ page_number: page.page_number + 1 })
+          .eq("chapter_id", Number(chapterId))
+          .eq("page_number", page.page_number);
+
+        if (error) throw error;
+      }
+    }
+
+    const { error: insertError } = await supabaseClient
+      .from("chapter_pages")
+      .insert({
+        chapter_id: Number(chapterId),
+        page_number: position,
+        image_url: publicData.publicUrl
+      });
+
+    if (insertError) throw insertError;
+
+    document.getElementById("insertPageNumber").value = "";
+    document.getElementById("insertPageFile").value = "";
+
+    setMessage("chapterPageMessage", `صفحه جدید با موفقیت در جایگاه ${position} قرار گرفت.`);
+
+  } catch (error) {
+    console.error("خطای درج صفحه:", error);
+    setMessage("chapterPageMessage", "خطا: " + error.message);
+  }
+}
+
 async function uploadChapterArchive() {
   if (!canManage()) return;
 
