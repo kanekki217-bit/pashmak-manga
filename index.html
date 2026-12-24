@@ -2986,6 +2986,57 @@ async function loadChapterPagesForManagement() {
     `${pages.length.toLocaleString("fa-IR")} صفحه پیدا شد.`);
 }
 
+async function deleteMangaPage(pageNumber) {
+  if (!canManage()) return;
+
+  const chapterId = document.getElementById("selectedPageChapter").value;
+
+  if (!chapterId) {
+    setMessage("chapterPageMessage", "اول یک فصل انتخاب کن.");
+    return;
+  }
+
+  if (!confirm(`صفحه ${pageNumber} حذف شود؟`)) return;
+
+  setMessage("chapterPageMessage", "در حال حذف صفحه...");
+
+  try {
+    const { error: deleteError } = await supabaseClient
+      .from("chapter_pages")
+      .delete()
+      .eq("chapter_id", Number(chapterId))
+      .eq("page_number", pageNumber);
+
+    if (deleteError) throw deleteError;
+
+    const { data: pages, error: readError } = await supabaseClient
+      .from("chapter_pages")
+      .select("page_number")
+      .eq("chapter_id", Number(chapterId))
+      .gt("page_number", pageNumber)
+      .order("page_number", { ascending: true });
+
+    if (readError) throw readError;
+
+    for (const page of pages) {
+      const { error } = await supabaseClient
+        .from("chapter_pages")
+        .update({ page_number: page.page_number - 1 })
+        .eq("chapter_id", Number(chapterId))
+        .eq("page_number", page.page_number);
+
+      if (error) throw error;
+    }
+
+    setMessage("chapterPageMessage", "صفحه حذف شد و شماره صفحات اصلاح شد.");
+    await loadChapterPagesForManagement();
+
+  } catch (error) {
+    console.error("خطای حذف صفحه:", error);
+    setMessage("chapterPageMessage", "خطا: " + error.message);
+  }
+}
+
 async function insertMangaPage() {
   if (!canManage()) return;
 
