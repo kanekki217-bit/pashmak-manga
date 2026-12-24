@@ -2927,6 +2927,57 @@ function chooseChapterForPages(chapterId){
   setMessage("chapterPageMessage", "فصل برای آپلود انتخاب شد.");
 }
 
+async function loadChapterPagesForManagement() {
+  if (!canManage()) return;
+
+  const chapterId = document.getElementById("selectedPageChapter").value;
+  const area = document.getElementById("chapterPagesManagement");
+
+  if (!chapterId) {
+    area.textContent = "اول یک فصل انتخاب کن.";
+    return;
+  }
+
+  area.textContent = "در حال دریافت صفحات...";
+
+  const { data: pages, error } = await supabaseClient
+    .from("chapter_pages")
+    .select("page_number,image_url")
+    .eq("chapter_id", Number(chapterId))
+    .order("page_number", { ascending: true });
+
+  if (error) {
+    area.textContent = "خطا در دریافت صفحات: " + error.message;
+    return;
+  }
+
+  if (!pages || !pages.length) {
+    area.textContent = "هنوز صفحه‌ای برای این فصل ثبت نشده است.";
+    return;
+  }
+
+  area.innerHTML = pages.map(page => {
+    const url = /^https?:\/\//i.test(page.image_url || "")
+      ? escapeHTML(page.image_url)
+      : "";
+
+    return `
+      <div class="admin-section" style="margin:10px 0;padding:12px;">
+        <strong>صفحه ${Number(page.page_number).toLocaleString("fa-IR")}</strong>
+        ${url
+          ? `<img src="${url}" alt="صفحه ${Number(page.page_number)}"
+              loading="lazy"
+              style="display:block;width:110px;max-height:160px;object-fit:contain;margin:10px auto;border-radius:10px;">`
+          : `<p class="small">تصویر معتبر نیست.</p>`
+        }
+      </div>
+    `;
+  }).join("");
+
+  setMessage("chapterPageMessage",
+    `${pages.length.toLocaleString("fa-IR")} صفحه پیدا شد.`);
+}
+
 async function insertMangaPage() {
   if (!canManage()) return;
 
