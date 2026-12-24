@@ -3572,5 +3572,14 @@ supabaseClient.auth.onAuthStateChange((event,session)=>{
 
 initialize();
 </script>
+  <script>
+if ("serviceWorker" in navigator) {
+  window.addEventListener("load", () => {
+    navigator.serviceWorker.register("./service-worker.js")
+      .then(() => console.log("PWA فعال شد"))
+      .catch(error => console.error("خطای PWA:", error));
+  });
+}
+  </script>
 </body>
 </html>
