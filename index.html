@@ -940,15 +940,44 @@ body.reader-mode .bottom {
   margin: 5px;
 }
 
+
 .reader-chapter-selector {
-  margin: 4px 10px;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin: 3px 10px;
   flex-shrink: 0;
+}
+
+.reader-chapter-selector label {
+  color: #fff;
+  white-space: nowrap;
+  font-size: 13px;
+}
+
+#readerChapterSelect {
+  flex: 1;
+  width: 100%;
+  min-width: 0;
+  height: 38px;
+  padding: 0 10px;
+  border: 1px solid #555;
+  border-radius: 9px;
+  background: #111 !important;
+  color: #fff !important;
+  font-size: 13px;
+}
+
+#readerChapterSelect option {
+  background: #111;
+  color: #fff;
 }
 
 #readerPageNumber {
   color: #ccc;
   text-align: center;
-  margin: 4px;
+  margin: 2px;
+  font-size: 12px;
   flex-shrink: 0;
 }
 
@@ -979,21 +1008,23 @@ body.reader-mode .bottom {
 
 .reader-controls {
   display: flex;
-  gap: 12px;
-  margin: 7px 8px;
+  gap: 8px;
+  margin: 4px 8px;
   flex-shrink: 0;
 }
 
 .reader-nav-btn {
   flex: 1;
-  min-height: 45px;
-  border: 1px solid #9252c9;
-  border-radius: 13px;
-  background: linear-gradient(135deg, #512477, #28133f);
-  color: white;
-  font-size: 15px;
+  min-height: 36px;
+  padding: 5px 8px;
+  border: 1px solid #444;
+  border-radius: 9px;
+  background: #111 !important;
+  color: #fff;
+  font-size: 12px;
   font-weight: bold;
 }
+
 </style>
 </head>
 <body>
