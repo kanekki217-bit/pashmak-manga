@@ -1458,7 +1458,23 @@ body[data-pashmak-theme="darkSakura"] .dark-sakura-petals {
   accept="image/jpeg,image/png,image/webp"
   multiple
 >
+<hr>
+<h3 class="section-title">📦 آپلود فایل کامل چپتر</h3>
 
+<p class="small">
+  فایل کامل فصل را با فرمت PDF یا ZIP انتخاب کن.
+</p>
+
+<label for="chapterArchiveFile">انتخاب فایل PDF یا ZIP:</label>
+<input
+  id="chapterArchiveFile"
+  type="file"
+  accept=".pdf,.zip,application/pdf,application/zip"
+>
+
+<button class="btn" onclick="uploadChapterArchive()">
+  آپلود فایل کامل چپتر
+</button>
 <label>یا لینک مستقیم عکس‌ها (هر لینک در یک خط):</label>
 <textarea
   id="chapterPageUrls"
