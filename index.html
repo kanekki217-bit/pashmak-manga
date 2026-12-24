@@ -1451,6 +1451,37 @@ body[data-pashmak-theme="darkSakura"] .dark-sakura-petals {
 <select id="selectedPageChapter">
   <option value="">اول یک فصل انتخاب کن</option>
 </select>
+    
+<hr>
+<h3 class="section-title">🛠️ مدیریت صفحات مانگا</h3>
+
+<label for="insertPageNumber">شماره‌ای که صفحه جدید باید در آن قرار بگیرد:</label>
+<input
+  id="insertPageNumber"
+  type="number"
+  min="1"
+  placeholder="مثلاً ۲۰۱"
+>
+
+<label for="insertPageFile">انتخاب تصویر صفحه جدید:</label>
+<input
+  id="insertPageFile"
+  type="file"
+  accept="image/jpeg,image/png,image/webp"
+>
+
+<button class="btn" onclick="insertMangaPage()">
+  ➕ افزودن صفحه در این شماره
+</button>
+
+<button class="secondary" onclick="loadChapterPagesForManagement()">
+  نمایش و مدیریت صفحات فصل
+</button>
+
+<div id="chapterPagesManagement" class="empty">
+  ابتدا فصل را انتخاب کن.
+</div>
+
 <label>انتخاب چند عکس از گالری:</label>
 <input
   id="chapterPageFiles"
