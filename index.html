@@ -309,6 +309,50 @@ body[data-pashmak-theme="sakura"] .bottom button {
   background-position: 100% 100%;
 }
 
+/* انیمیشن فریم‌های پروفایل */
+
+.profile-frame-fire::before {
+  animation: profileFire 0.8s ease-in-out infinite alternate;
+}
+
+.profile-frame-water::before {
+  animation: profileWater 2.2s ease-in-out infinite alternate;
+}
+
+.profile-frame-smoke::before {
+  animation: profileSmoke 3s ease-in-out infinite alternate;
+}
+
+.profile-frame-meteor::before {
+  animation: profileMeteor 1.8s ease-in-out infinite alternate;
+}
+
+@keyframes profileFire {
+  from { filter: brightness(1) drop-shadow(0 0 3px #ff5a00); }
+  to { filter: brightness(1.5) drop-shadow(0 0 13px #ffb000); }
+}
+
+@keyframes profileWater {
+  from { filter: brightness(1) drop-shadow(0 0 3px #29bfff); }
+  to { filter: brightness(1.4) drop-shadow(0 0 12px #80eaff); }
+}
+
+@keyframes profileSmoke {
+  from { opacity: 0.65; filter: brightness(0.9); }
+  to { opacity: 1; filter: brightness(1.4); }
+}
+
+@keyframes profileMeteor {
+  from { filter: brightness(1) drop-shadow(0 0 3px #a855f7); }
+  to { filter: brightness(1.6) drop-shadow(0 0 14px #e9b5ff); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .profile-avatar-frame::before {
+    animation: none !important;
+  }
+}
+
 
 .profile-user-name{
   color:#f0d7ff;
