@@ -2176,18 +2176,22 @@ async function loadSubscriptionBadge(){
   document.getElementById("showSubscription").textContent =
     active ? "فعال" : "بدون اشتراک";
 const subscriptionCard = document.getElementById("profileSubscription");
+const subscriptionDays = document.getElementById("profileSubscriptionDays");
 
-  if (active) {
-    const remainingMs = new Date(data.expires_at) - new Date();
-    const remainingDays = Math.ceil(
-      remainingMs / (1000 * 60 * 60 * 24)
-    );
+if (active) {
+  const remainingMs = new Date(data.expires_at) - new Date();
+  const remainingDays = Math.ceil(
+    remainingMs / (1000 * 60 * 60 * 24)
+  );
 
-    subscriptionCard.textContent =
-  "💎 روز باقیمانده اشتراک: " + remainingDays + " روز";
-  } else {
-    subscriptionCard.textContent = "بدون اشتراک";
-  }
+  subscriptionCard.textContent = "فعال";
+  subscriptionDays.textContent =
+    "💎 " + remainingDays.toLocaleString("fa-IR") +
+    " روز باقی‌مانده اشتراک";
+} else {
+  subscriptionCard.textContent = "بدون اشتراک";
+  subscriptionDays.textContent = "بدون اشتراک";
+}
   if (active) {
     badges.innerHTML +=
       ' <span class="role-badge">💎 اشتراک‌دار</span>';
