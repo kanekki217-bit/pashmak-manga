@@ -2097,6 +2097,21 @@ if (firstLabel && readerMangaChapters.length) {
 
 
 }
+  function openChapterPicker() {
+  const picker = document.getElementById("chapterPickerList");
+  picker.innerHTML = "";
+
+  readerMangaChapters.forEach(chapter => {
+    const button = document.createElement("button");
+    button.className = "chapter-picker-option";
+    button.textContent =
+      "فصل " + chapter.chapter_number + " - " + chapter.title;
+    button.onclick = () => openChapterReader(chapter);
+    picker.appendChild(button);
+  });
+
+  showPage("chapterPickerPage");
+  }
 let readerMangaChapters = [];
 let readerPages = [];
 let readerPageIndex = 0;
