@@ -3014,8 +3014,7 @@ async function deleteMangaPage(pageNumber) {
       .select("page_number")
       .eq("chapter_id", Number(chapterId))
       .gt("page_number", pageNumber)
-      .order("page_number", { ascending: true });
-
+      .order("page_number", { ascending: false });
     if (readError) throw readError;
 
     for (const page of pages) {
