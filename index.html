@@ -1535,30 +1535,31 @@ function loadProfileFrame() {
   
 /* مدیریت بنر پروفایل */
 
-function applyProfileBanner(banner) {
-  const allowedBanners = ["sakura", "space", "waterfall", "rain"];
+const profileBannerVideos = {
+  sakura: "istockphoto-2159935258-640_adpp_is.mp4",
+  moon: "istockphoto-2072401027-640_adpp_is.mp4",
+  blueFire: "istockphoto-2304904311-640_adpp_is.mp4",
+  meteor: "istockphoto-2276791808-640_adpp_is.mp4"
+};
 
-  if (!allowedBanners.includes(banner)) {
-    banner = "sakura";
+function applyProfileBanner(banner) {
+  if (!profileBannerVideos[banner]) banner = "sakura";
+
+  const video = document.getElementById("profileBannerVideo");
+  if (!video) return;
+
+  const videoUrl = profileBannerVideos[banner];
+
+  if (!video.src.endsWith(videoUrl)) {
+    video.src = videoUrl;
+    video.load();
   }
 
-  const bannerBox = document.querySelector(".profile-banner");
-  if (!bannerBox) return;
-
-  bannerBox.classList.remove(
-    "banner-sakura",
-    "banner-space",
-    "banner-waterfall",
-    "banner-rain"
-  );
-
-  bannerBox.classList.add("banner-" + banner);
+  video.play().catch(() => {});
 }
 
 function setProfileBanner(banner) {
-  const allowedBanners = ["sakura", "space", "waterfall", "rain"];
-
-  if (!allowedBanners.includes(banner)) return;
+  if (!profileBannerVideos[banner]) return;
 
   if (!currentUser) {
     alert("برای انتخاب بنر ابتدا وارد حساب شو.");
