@@ -1893,8 +1893,8 @@ async function openChapterReader(chapter) {
   }
 
   readerPages = data;
-  readerPageIndex = 0;
-
+readerPageIndex = 0;
+currentReaderChapterId = String(chapter.id);
   document.getElementById("readerBook").style.display = "block";
 
   const image = document.getElementById("readerImage");
