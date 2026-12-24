@@ -1825,7 +1825,43 @@ data.forEach(chapter => {
 
 let readerPages = [];
 let readerPageIndex = 0;
+let currentReaderChapterId = null;
 
+function getCompletedChapterIds() {
+  if (!currentUser) return [];
+
+  try {
+    return JSON.parse(
+      localStorage.getItem("pashmakReadChapters_" + currentUser.id) || "[]"
+    );
+  } catch {
+    return [];
+  }
+}
+
+function updateReadChapterCount() {
+  const el = document.getElementById("profileReadChapters");
+  if (el) {
+    el.textContent = getCompletedChapterIds().length.toLocaleString("fa-IR");
+  }
+}
+
+function markChapterCompleted(chapterId) {
+  if (!currentUser || !chapterId) return;
+
+  const ids = getCompletedChapterIds();
+  const id = String(chapterId);
+
+  if (!ids.includes(id)) {
+    ids.push(id);
+    localStorage.setItem(
+      "pashmakReadChapters_" + currentUser.id,
+      JSON.stringify(ids)
+    );
+  }
+
+  updateReadChapterCount();
+}
 async function openChapterReader(chapter) {
   showPage("chapterReaderPage");
 
