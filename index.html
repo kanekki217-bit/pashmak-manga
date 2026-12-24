@@ -2088,24 +2088,13 @@ readerMangaChapters = data || [];
   }
 
   
-data.forEach(chapter => {
-  const item = document.createElement("div");
-  item.className = "admin-item";
 
-  const title = document.createElement("strong");
-  title.textContent =
-    "فصل " + chapter.chapter_number + " - " + chapter.title;
+const firstLabel = document.getElementById("firstChapterLabel");
+if (firstLabel && readerMangaChapters.length) {
+  firstLabel.textContent =
+    "فصل " + readerMangaChapters[0].chapter_number;
+}
 
-  const button = document.createElement("button");
-  button.className = "btn";
-  button.textContent = "📖 خواندن فصل";
-
-  button.onclick = () => openChapterReader(chapter);
-
-  item.appendChild(title);
-  item.appendChild(button);
-  list.appendChild(item);
-});
 
 }
 let readerMangaChapters = [];
