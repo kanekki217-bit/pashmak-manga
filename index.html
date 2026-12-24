@@ -2031,7 +2031,29 @@ async function openChapterReader(chapter) {
 
   document.getElementById("readerChapterTitle").textContent =
     "فصل " + chapter.chapter_number + " - " + chapter.title;
+const chapterSelect = document.getElementById("readerChapterSelect");
 
+chapterSelect.innerHTML = "";
+
+readerMangaChapters.forEach(item => {
+  const option = document.createElement("option");
+  option.value = item.id;
+  option.textContent =
+    "فصل " + item.chapter_number + " - " + item.title;
+  chapterSelect.appendChild(option);
+});
+
+chapterSelect.value = String(chapter.id);
+
+chapterSelect.onchange = () => {
+  const selectedChapter = readerMangaChapters.find(
+    item => String(item.id) === chapterSelect.value
+  );
+
+  if (selectedChapter) {
+    openChapterReader(selectedChapter);
+  }
+};
   document.getElementById("readerLoading").style.display = "block";
   document.getElementById("readerBook").style.display = "none";
   document.getElementById("readerMessage").textContent = "";
