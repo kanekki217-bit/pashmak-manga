@@ -769,6 +769,59 @@ body[data-pashmak-theme="darkSakura"] select {
   color: #f5eaff;
   border-color: #7136a5;
 }
+  /* گلبرگ های پیکسلی ساکورا */
+.dark-sakura-petals {
+  display: none;
+  position: fixed;
+  inset: 0;
+  overflow: hidden;
+  pointer-events: none;
+  z-index: 9998;
+}
+
+body[data-pashmak-theme="darkSakura"] .dark-sakura-petals {
+  display: block;
+}
+
+.dark-sakura-petals span {
+  position: absolute;
+  top: -20px;
+  left: var(--x);
+  width: 6px;
+  height: 6px;
+  background: #ffb6df;
+  box-shadow:
+    6px 0 #ffb6df,
+    0 6px #ffb6df,
+    6px 6px #e978bd,
+    12px 6px #ffb6df,
+    6px 12px #e978bd;
+  animation: pixelSakuraFall var(--speed) linear infinite;
+  animation-delay: var(--delay);
+  opacity: 0;
+}
+
+@keyframes pixelSakuraFall {
+  0% {
+    transform: translate(0, -20px) rotate(0deg);
+    opacity: 0;
+  }
+  10% { opacity: .9; }
+  50% {
+    transform: translate(35px, 50vh) rotate(180deg);
+  }
+  100% {
+    transform: translate(-25px, 105vh) rotate(360deg);
+    opacity: 0;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .dark-sakura-petals span {
+    animation: none;
+    display: none;
+  }
+}
 </style>
 </head>
 <body>
