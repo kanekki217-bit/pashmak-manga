@@ -3063,7 +3063,7 @@ async function insertMangaPage() {
     document.getElementById("insertPageFile").value = "";
 
     setMessage("chapterPageMessage", `صفحه جدید با موفقیت در جایگاه ${position} قرار گرفت.`);
-
+await loadChapterPagesForManagement();
   } catch (error) {
     console.error("خطای درج صفحه:", error);
     setMessage("chapterPageMessage", "خطا: " + error.message);
