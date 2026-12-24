@@ -3659,7 +3659,7 @@ window.addEventListener("beforeinstallprompt", (event) => {
 
 window.addEventListener("appinstalled", () => {
   pashmakInstallPrompt = null;
-  localStorage.setItem("pashmakBannerDismissed", "yes");
+  localStorage.setItem("pashmakAppInstalled", "yes");
   updateAppBanner();
 });
 
