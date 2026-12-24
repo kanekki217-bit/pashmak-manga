@@ -1826,41 +1826,45 @@ data.forEach(chapter => {
 let readerPages = [];
 let readerPageIndex = 0;
 let currentReaderChapterId = null;
-
-function getCompletedChapterIds() {
-  if (!currentUser) return [];
-
-  try {
-    return JSON.parse(
-      localStorage.getItem("pashmakReadChapters_" + currentUser.id) || "[]"
-    );
-  } catch {
-    return [];
-  }
-}
-
-function updateReadChapterCount() {
+  async function updateReadChapterCount() {
   const el = document.getElementById("profileReadChapters");
-  if (el) {
-    el.textContent = getCompletedChapterIds().length.toLocaleString("fa-IR");
+  if (!el || !currentUser) return;
+
+  const { count, error } = await supabaseClient
+    .from("user_read_chapters")
+    .select("*", { count: "exact", head: true })
+    .eq("user_id", currentUser.id);
+
+  if (error) {
+    console.error("خطا در دریافت تعداد چپترها:", error);
+    return;
   }
+
+  el.textContent = (count || 0).toLocaleString("fa-IR");
 }
 
-function markChapterCompleted(chapterId) {
+async function markChapterCompleted(chapterId) {
   if (!currentUser || !chapterId) return;
 
-  const ids = getCompletedChapterIds();
-  const id = String(chapterId);
-
-  if (!ids.includes(id)) {
-    ids.push(id);
-    localStorage.setItem(
-      "pashmakReadChapters_" + currentUser.id,
-      JSON.stringify(ids)
+  const { error } = await supabaseClient
+    .from("user_read_chapters")
+    .upsert(
+      {
+        user_id: currentUser.id,
+        chapter_id: chapterId
+      },
+      {
+        onConflict: "user_id,chapter_id",
+        ignoreDuplicates: true
+      }
     );
+
+  if (error) {
+    console.error("خطا در ثبت چپتر خوانده‌شده:", error);
+    return;
   }
 
-  updateReadChapterCount();
+  await updateReadChapterCount();
 }
 async function openChapterReader(chapter) {
   showPage("chapterReaderPage");
